@@ -1,0 +1,227 @@
+name: lcs-hub
+
+services:
+  # PostgreSQL database
+  db:
+    image: postgres:16-alpine
+    container_name: lcs-db
+    environment:
+      - POSTGRES_USER=${POSTGRES_USER:-lcsuser}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-lcspass}
+      - POSTGRES_DB=${POSTGRES_DB:-lcsdb}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - lcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-lcsuser} -d ${POSTGRES_DB:-lcsdb}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # PDF Alt Text API service
+  pdf-alt-text:
+    build:
+      context: ./services/pdf-alt-text
+      dockerfile: Dockerfile
+    container_name: lcs-pdf-alt-text
+    expose:
+      - "8001"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_S3_REGION:-us-east-1}
+      - S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-pdf-images-extracted}
+      - CORS_ORIGINS=${PDF_ALT_TEXT_CORS_ORIGINS:-*}
+    networks:
+      - lcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+
+  # ePUB Alt Text API service
+  epub-alt-text:
+    build:
+      context: ./services/epub-alt-text
+      dockerfile: Dockerfile
+    container_name: lcs-epub-alt-text
+    expose:
+      - "8080"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_S3_REGION:-us-east-1}
+      - S3_BUCKET=${AWS_S3_BUCKET_NAME:-epub-images-extracted}
+      - MODEL_NAME=${EPUB_ALT_TEXT_MODEL:-gpt-4o-mini}
+      - REVIEW_MODEL_NAME=${EPUB_ALT_TEXT_REVIEW_MODEL:-gpt-4o-mini}
+      - ALT_TEXT_WORKERS=${EPUB_ALT_TEXT_WORKERS:-16}
+      - PORT=8080
+    volumes:
+      - epub-alt-text-outputs:/app/outputs
+    networks:
+      - lcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # PDF to EPUB/HTML Converter service
+  pdf-to-epub:
+    build:
+      context: ./services/pdf-to-epub
+      dockerfile: Dockerfile
+    container_name: lcs-pdf-to-epub
+    expose:
+      - "7005"
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_REGION=${AWS_S3_REGION:-us-east-1}
+      - S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-xml-instance-bucket}
+      - PDF2EPUB_MAX_WORKERS=4
+    volumes:
+      - pdf-to-epub-outputs:/app/outputs
+      - pdf-to-epub-uploads:/app/uploads
+    networks:
+      - lcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7005/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Nginx reverse proxy — the only publicly exposed service on localhost:80
+  nginx:
+    image: nginx:alpine
+    container_name: lcs-nginx
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      lcs-xml-api:
+        condition: service_healthy
+      frontend:
+        condition: service_healthy
+      pdf-alt-text:
+        condition: service_healthy
+      epub-alt-text:
+        condition: service_healthy
+      pdf-to-epub:
+        condition: service_healthy
+    networks:
+      - lcs-network
+    restart: unless-stopped
+
+  # ICC XML API service
+  lcs-xml-api:
+    build:
+      context: ./services/icc-xml-api
+      dockerfile: Dockerfile
+    container_name: lcs-xml-api
+    expose:
+      - "8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Application settings
+      - ENVIRONMENT=${LCS_ENVIRONMENT:-development}
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - DEBUG=${LCS_DEBUG:-false}
+
+      # AI Configuration
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL}
+      - AI_MODEL=${LCS_AI_MODEL:-gpt-5-mini}
+      - AI_MAX_TOKENS=${LCS_AI_MAX_TOKENS:-8192}
+
+      # File storage
+      - UPLOAD_DIR=/app/uploads
+      - OUTPUT_DIR=/app/outputs
+      - SCHEMA_DIR=/app/schemas
+
+      # Database — PostgreSQL
+      - DATABASE_URL=postgresql+asyncpg://${POSTGRES_USER:-lcsuser}:${POSTGRES_PASSWORD:-lcspass}@db:5432/${POSTGRES_DB:-lcsdb}
+
+      # Logging
+      - LOG_LEVEL=${LCS_LOG_LEVEL:-INFO}
+      - LOG_FILE=/app/logs/app.log
+
+      # S3 Storage
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_S3_BUCKET_NAME=${AWS_S3_BUCKET_NAME:-xml-instance-bucket}
+      - AWS_S3_REGION=${AWS_S3_REGION:-us-east-1}
+      - S3_UPLOAD_ENABLED=${S3_UPLOAD_ENABLED:-true}
+      
+      # Pipeline details
+      - CLASSIFICATION_BATCH_SIZE=${LCS_CLASSIFICATION_BATCH_SIZE:-60}
+      - MAX_CONCURRENT_BATCHES=${LCS_MAX_CONCURRENT_BATCHES:-15}
+      - AI_RETRY_ATTEMPTS=${LCS_AI_RETRY_ATTEMPTS:-3}
+      - AI_TIMEOUT=${LCS_AI_TIMEOUT:-120}
+      - STRICT_VALIDATION=${LCS_STRICT_VALIDATION:-false}
+    volumes:
+      # Persist file data directories
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+      - ./logs:/app/logs
+      - ./cache:/app/cache
+      # Mount schemas (XSD / Schematron)
+      - ./services/icc-xml-api/schemas:/app/schemas:ro
+    networks:
+      - lcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Frontend React/Vite service
+  frontend:
+    build:
+      context: ./services/frontend
+      dockerfile: Dockerfile
+    container_name: lcs-frontend
+    expose:
+      - "80"
+    depends_on:
+      lcs-xml-api:
+        condition: service_healthy
+    networks:
+      - lcs-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+
+networks:
+  lcs-network:
+    driver: bridge
+
+volumes:
+  postgres-data:
+  epub-alt-text-outputs:
+  pdf-to-epub-outputs:
+  pdf-to-epub-uploads:

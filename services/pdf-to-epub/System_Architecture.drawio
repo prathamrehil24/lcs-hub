@@ -1,0 +1,316 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="System Architecture" id="page_system_arch">
+    <mxGraphModel dx="3663" dy="1550" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2200" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title_main" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontStyle=1;fontSize=22;fontColor=#1a1a2e;fontFamily=Helvetica;" value="PDF to EPUB Converter — System Architecture" vertex="1">
+          <mxGeometry height="50" width="1400" x="590" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="title_sub" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontStyle=0;fontSize=12;fontColor=#6b7280;fontFamily=Helvetica;" value="Waitress · Flask · YOLO-DocStructBench · OpenAI · Tailwind CSS · Docker" vertex="1">
+          <mxGeometry height="28" width="1400" x="590" y="405" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_client" parent="1" style="swimlane;startSize=36;fillColor=#f0f4ff;strokeColor=#c7d2fe;fontStyle=1;fontSize=13;fontColor=#3730a3;align=left;horizontal=1;swimlaneLine=1;rounded=1;arcSize=3;" value="① Client / Browser" vertex="1">
+          <mxGeometry height="460" width="320" x="230" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="user_icon" parent="lane_client" style="shape=mxgraph.azure.user;fillColor=#818cf8;strokeColor=#4f46e5;fontStyle=1;fontSize=11;fontColor=#1e1b4b;verticalLabelPosition=bottom;verticalAlign=top;" value="User" vertex="1">
+          <mxGeometry height="70" width="60" x="130" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_login" parent="lane_client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#a5b4fc;fontStyle=0;fontSize=10;fontColor=#1e1b4b;" value="login.html&#xa;Auth Gate" vertex="1">
+          <mxGeometry height="44" width="120" x="30" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_index" parent="lane_client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#a5b4fc;fontStyle=0;fontSize=10;fontColor=#1e1b4b;" value="index.html&#xa;Main Dashboard" vertex="1">
+          <mxGeometry height="44" width="120" x="170" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_upload_btn" parent="lane_client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#93c5fd;fontStyle=0;fontSize=10;fontColor=#1e1b4b;" value="Upload PDF&#xa;(Drag &amp; Drop / Browse)" vertex="1">
+          <mxGeometry height="44" width="200" x="60" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_options" parent="lane_client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#93c5fd;fontStyle=0;fontSize=10;fontColor=#1e1b4b;" value="Options Panel&#xa;(API Key · Language · YOLO Toggle)" vertex="1">
+          <mxGeometry height="44" width="200" x="60" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_progress" parent="lane_client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dbeafe;strokeColor=#93c5fd;fontStyle=0;fontSize=10;fontColor=#1e1b4b;" value="Progress Bar&#xa;(SSE / Polling)" vertex="1">
+          <mxGeometry height="44" width="200" x="60" y="365" as="geometry" />
+        </mxCell>
+        <mxCell id="ui_download" parent="lane_client" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#86efac;fontStyle=1;fontSize=10;fontColor=#14532d;" value="Download EPUB" vertex="1">
+          <mxGeometry height="36" width="200" x="60" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_api" parent="1" style="swimlane;startSize=36;fillColor=#fff7ed;strokeColor=#fed7aa;fontStyle=1;fontSize=13;fontColor=#7c2d12;align=left;horizontal=1;swimlaneLine=1;rounded=1;arcSize=3;" value="② Flask API — app.py (Port 7005)" vertex="1">
+          <mxGeometry height="460" width="380" x="590" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="api_upload_ep" parent="lane_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#fdba74;fontStyle=0;fontSize=10;fontColor=#431407;" value="POST /api/upload&#xa;Validate · Save PDF · Start Thread" vertex="1">
+          <mxGeometry height="44" width="320" x="30" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="api_status_ep" parent="lane_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#fdba74;fontStyle=0;fontSize=10;fontColor=#431407;" value="GET /api/status/&lt;session_id&gt;&#xa;Return Progress JSON" vertex="1">
+          <mxGeometry height="44" width="320" x="30" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="api_cancel_ep" parent="lane_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#fdba74;fontStyle=0;fontSize=10;fontColor=#431407;" value="POST /api/cancel/&lt;session_id&gt;&#xa;Set Cancellation Flag" vertex="1">
+          <mxGeometry height="44" width="320" x="30" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="api_download_ep" parent="lane_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#fdba74;fontStyle=0;fontSize=10;fontColor=#431407;" value="GET /api/download/&lt;session_id&gt;&#xa;Stream EPUB File" vertex="1">
+          <mxGeometry height="44" width="320" x="30" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="api_lang_ep" parent="lane_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#fdba74;fontStyle=0;fontSize=10;fontColor=#431407;" value="GET /api/supported-languages&#xa;Return Language List" vertex="1">
+          <mxGeometry height="44" width="320" x="30" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="session_mgr" parent="lane_api" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#fbbf24;fontStyle=2;fontSize=10;fontColor=#451a03;" value="Session Manager&#xa;(progress_queues · cancelled_sessions · results_lock)" vertex="1">
+          <mxGeometry height="44" width="320" x="30" y="378" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_proc" parent="1" style="swimlane;startSize=36;fillColor=#f0fdf4;strokeColor=#bbf7d0;fontStyle=1;fontSize=13;fontColor=#14532d;align=left;horizontal=1;swimlaneLine=1;rounded=1;arcSize=3;" value="③ Processing Engine — logics/pdf_tools/" vertex="1">
+          <mxGeometry height="460" width="560" x="1010" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_fast" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#4ade80;fontStyle=1;fontSize=10;fontColor=#14532d;" value="FastPDFProcessor.py / SemanticPDFProcessor.py&#xa;Document Iteration &amp; Orchestration" vertex="1">
+          <mxGeometry height="44" width="500" x="30" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_font" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontStyle=0;fontSize=10;fontColor=#052e16;" value="FontAnalyzer.py&#xa;Font-size ratio → h1/h2/h3 detection" vertex="1">
+          <mxGeometry height="44" width="230" x="30" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_para" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontStyle=0;fontSize=10;fontColor=#052e16;" value="ParagraphMerger.py&#xa;Cross-page paragraph reunification" vertex="1">
+          <mxGeometry height="44" width="250" x="280" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_img" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontStyle=0;fontSize=10;fontColor=#052e16;" value="ReliableImageExtractor.py&#xa;Raster &amp; vector image extraction" vertex="1">
+          <mxGeometry height="44" width="230" x="30" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_indent" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontStyle=0;fontSize=10;fontColor=#052e16;" value="IndentHandler.py&#xa;First-line vs block indent detection" vertex="1">
+          <mxGeometry height="44" width="250" x="280" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_lang" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontStyle=0;fontSize=10;fontColor=#052e16;" value="LanguageSupport.py&#xa;langdetect · dehyphenation · keywords" vertex="1">
+          <mxGeometry height="44" width="230" x="30" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_pagenum" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontStyle=0;fontSize=10;fontColor=#052e16;" value="PageNumberExtractor.py&#xa;Actual page-number mapping" vertex="1">
+          <mxGeometry height="44" width="250" x="280" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_semantic" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#86efac;fontStyle=0;fontSize=10;fontColor=#052e16;" value="SemanticPDFProcessor.py&#xa;Lightweight HTML fallback extractor" vertex="1">
+          <mxGeometry height="44" width="230" x="30" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_llm" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fefce8;strokeColor=#fde047;fontStyle=0;fontSize=10;fontColor=#422006;" value="LLMStructureAdvisor.py&#xa;GPT hints: blockquotes · lists · sections" vertex="1">
+          <mxGeometry height="44" width="250" x="280" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="proc_yolo" parent="lane_proc" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#fbbf24;fontStyle=0;fontSize=10;fontColor=#451a03;" value="YOLOLayoutDetector.py + YOLOSemanticProcessor.py&#xa;YOLO Document Structuring — Region Layout Detection" vertex="1">
+          <mxGeometry height="44" width="500" x="30" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_ai" parent="1" style="swimlane;startSize=36;fillColor=#fffbeb;strokeColor=#fde68a;fontStyle=1;fontSize=13;fontColor=#78350f;align=left;horizontal=1;swimlaneLine=1;rounded=1;arcSize=3;" value="④ AI &amp; External Services" vertex="1">
+          <mxGeometry height="460" width="310" x="1620" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_openai" parent="lane_ai" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontStyle=1;fontSize=10;fontColor=#451a03;" value="OpenAI API&#xa;(gpt-5-mini / gpt-4o)&#xa;LLM Section Smart-Split" vertex="1">
+          <mxGeometry height="64" width="250" x="30" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_yolo_model" parent="lane_ai" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#fbbf24;fontStyle=0;fontSize=10;fontColor=#451a03;" value="DocLayout-YOLO Model&#xa;models/DocLayout-YOLO-DocStructBench&#xa;Local Inference Engine (PyTorch)" vertex="1">
+          <mxGeometry height="64" width="250" x="30" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_aws" parent="lane_ai" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;fontStyle=0;fontSize=10;fontColor=#431407;" value="AWS Secrets Manager&#xa;aws_config.py · boto3&#xa;Environment Credential Injection" vertex="1">
+          <mxGeometry height="64" width="250" x="30" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_langdetect" parent="lane_ai" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#fbbf24;fontStyle=0;fontSize=10;fontColor=#451a03;" value="langdetect&#xa;Automatic language detection&#xa;from page text" vertex="1">
+          <mxGeometry height="54" width="250" x="30" y="318" as="geometry" />
+        </mxCell>
+        <mxCell id="ai_enchant" parent="lane_ai" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#fbbf24;fontStyle=0;fontSize=10;fontColor=#451a03;" value="PyEnchant&#xa;Dictionary-based dehyphenation&#xa;(multi-language)" vertex="1">
+          <mxGeometry height="44" width="250" x="30" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_storage" parent="1" style="swimlane;startSize=36;fillColor=#f5f3ff;strokeColor=#c4b5fd;fontStyle=1;fontSize=13;fontColor=#4c1d95;align=left;horizontal=1;swimlaneLine=1;rounded=1;arcSize=3;" value="⑤ File Storage" vertex="1">
+          <mxGeometry height="280" width="560" x="1010" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="store_uploads" parent="lane_storage" style="shape=mxgraph.cisco.storage.storage;html=1;pointerEvents=1;dashed=0;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=10;fontColor=#2e1065;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="uploads/" vertex="1">
+          <mxGeometry height="70" width="70" x="30" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="store_uploads_lbl" parent="lane_storage" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#4c1d95;align=center;" value="Temp PDF store&#xa;per session UUID" vertex="1">
+          <mxGeometry height="30" width="110" x="10" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="store_assets" parent="lane_storage" style="shape=mxgraph.cisco.storage.storage;html=1;pointerEvents=1;dashed=0;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=10;fontColor=#2e1065;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="extracted_assets/" vertex="1">
+          <mxGeometry height="70" width="70" x="155" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="store_assets_lbl" parent="lane_storage" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#4c1d95;align=center;" value="Images per session&#xa;(PNG/JPEG)" vertex="1">
+          <mxGeometry height="30" width="110" x="135" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="store_html" parent="lane_storage" style="shape=mxgraph.cisco.storage.storage;html=1;pointerEvents=1;dashed=0;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=10;fontColor=#2e1065;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="output_html/" vertex="1">
+          <mxGeometry height="70" width="70" x="280" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="store_html_lbl" parent="lane_storage" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#4c1d95;align=center;" value="Intermediate HTML&#xa;output" vertex="1">
+          <mxGeometry height="30" width="110" x="260" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="store_outputs" parent="lane_storage" style="shape=mxgraph.cisco.storage.storage;html=1;pointerEvents=1;dashed=0;fillColor=#ede9fe;strokeColor=#7c3aed;fontSize=10;fontColor=#2e1065;verticalLabelPosition=bottom;verticalAlign=top;align=center;" value="outputs/" vertex="1">
+          <mxGeometry height="70" width="70" x="400" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="store_outputs_lbl" parent="lane_storage" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#4c1d95;align=center;" value="Final EPUB files&#xa;(ebooklib)" vertex="1">
+          <mxGeometry height="30" width="110" x="380" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_epub" parent="1" style="swimlane;startSize=36;fillColor=#ecfdf5;strokeColor=#a7f3d0;fontStyle=1;fontSize=13;fontColor=#064e3b;align=left;horizontal=1;swimlaneLine=1;rounded=1;arcSize=3;" value="⑥ EPUB Generation — ebooklib" vertex="1">
+          <mxGeometry height="280" width="380" x="590" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="epub_section" parent="lane_epub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#34d399;fontStyle=0;fontSize=10;fontColor=#064e3b;" value="Section Builder&#xa;(Tier 1: HTML headings · Tier 2: font · Tier 3: uniform)" vertex="1">
+          <mxGeometry height="44" width="320" x="30" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="epub_blank" parent="lane_epub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#34d399;fontStyle=0;fontSize=10;fontColor=#064e3b;" value="Blank Page Merger&#xa;Detect empty pages → merge into neighbours" vertex="1">
+          <mxGeometry height="44" width="320" x="30" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="epub_gen" parent="lane_epub" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#22c55e;fontStyle=1;fontSize=10;fontColor=#052e16;" value="epub.EpubBook Assembly&#xa;Spine · TOC · CSS · Image items · OPF manifest" vertex="1">
+          <mxGeometry height="62" width="320" x="30" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_infra" parent="1" style="swimlane;startSize=36;fillColor=#f0f9ff;strokeColor=#bae6fd;fontStyle=1;fontSize=13;fontColor=#0c4a6e;align=left;horizontal=1;swimlaneLine=1;rounded=1;arcSize=3;" value="⑦ Infrastructure &amp; Deployment" vertex="1">
+          <mxGeometry height="280" width="320" x="230" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="infra_docker" parent="lane_infra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#38bdf8;fontStyle=0;fontSize=10;fontColor=#0c4a6e;" value="Docker Container&#xa;python:3.11-slim · port 7005" vertex="1">
+          <mxGeometry height="44" width="260" x="30" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="infra_compose" parent="lane_infra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#38bdf8;fontStyle=0;fontSize=10;fontColor=#0c4a6e;" value="docker-compose.yml&#xa;Volumes · Network · Restart policy" vertex="1">
+          <mxGeometry height="44" width="260" x="30" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="infra_waitress" parent="lane_infra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#38bdf8;fontStyle=0;fontSize=10;fontColor=#0c4a6e;" value="Waitress WSGI Server&#xa;Production-grade Python WSGI" vertex="1">
+          <mxGeometry height="44" width="260" x="30" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="infra_logging" parent="lane_infra" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#38bdf8;fontStyle=0;fontSize=10;fontColor=#0c4a6e;" value="logging_config.py&#xa;App · Processing · Performance loggers" vertex="1">
+          <mxGeometry height="38" width="260" x="30" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_thread" parent="1" style="swimlane;startSize=36;fillColor=#fdf4ff;strokeColor=#e9d5ff;fontStyle=1;fontSize=13;fontColor=#581c87;align=left;horizontal=1;swimlaneLine=1;rounded=1;arcSize=3;" value="⑧ Thread Pool &amp; Concurrency" vertex="1">
+          <mxGeometry height="280" width="310" x="1620" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="thread_main" parent="lane_thread" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#a855f7;fontStyle=0;fontSize=10;fontColor=#3b0764;" value="Background Thread&#xa;threading.Thread per session" vertex="1">
+          <mxGeometry height="44" width="270" x="20" y="54" as="geometry" />
+        </mxCell>
+        <mxCell id="thread_executor" parent="lane_thread" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#a855f7;fontStyle=0;fontSize=10;fontColor=#3b0764;" value="ThreadPoolExecutor(max_workers=2)&#xa;Parallel: save_images + split_pages" vertex="1">
+          <mxGeometry height="44" width="270" x="20" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="thread_worker" parent="lane_thread" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#a855f7;fontStyle=0;fontSize=10;fontColor=#3b0764;" value="resolve_worker_count()&#xa;CPU-aware IO / CPU worker scaling" vertex="1">
+          <mxGeometry height="44" width="270" x="20" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="thread_cancel" parent="lane_thread" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#a855f7;fontStyle=0;fontSize=10;fontColor=#3b0764;" value="Cancellation Tokens&#xa;cancelled_sessions set · cancel_lock" vertex="1">
+          <mxGeometry height="38" width="270" x="20" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="e_upload" edge="1" parent="1" source="lane_client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;fontColor=#4338ca;fontSize=9;fontStyle=2;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="lane_api" value="HTTPS POST&#xa;multipart/form-data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_poll" edge="1" parent="1" source="lane_client" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#6366f1;fontColor=#4338ca;fontSize=9;fontStyle=2;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.6;entryDx=0;entryDy=0;" target="lane_api" value="GET poll / SSE&#xa;progress JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_download_resp" edge="1" parent="1" source="lane_api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#22c55e;fontColor=#15803d;fontSize=9;fontStyle=2;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.8;entryDx=0;entryDy=0;" target="lane_client" value="EPUB stream">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_start_proc" edge="1" parent="1" source="lane_api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#f97316;fontColor=#c2410c;fontSize=9;fontStyle=2;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="lane_proc" value="extract_structure()&#xa;Background thread">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_llm_call" edge="1" parent="1" source="lane_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#eab308;fontColor=#713f12;fontSize=9;fontStyle=2;exitX=1;exitY=0.25;exitDx=0;exitDy=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="lane_ai" value="OpenAI Responses API&#xa;Section JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_yolo_inf" edge="1" parent="1" source="lane_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#eab308;fontColor=#713f12;fontSize=9;fontStyle=2;exitX=1;exitY=0.75;exitDx=0;exitDy=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;" target="lane_ai" value="YOLO inference&#xa;layout regions">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_save_pdf" edge="1" parent="1" source="lane_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8b5cf6;fontColor=#4c1d95;fontSize=9;fontStyle=2;exitX=0.2;exitY=1;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="lane_storage" value="Save PDF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_save_imgs" edge="1" parent="1" source="lane_proc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8b5cf6;fontColor=#4c1d95;fontSize=9;fontStyle=2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="lane_storage" value="Save Images">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_to_epub" edge="1" parent="1" source="lane_api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#10b981;fontColor=#064e3b;fontSize=9;fontStyle=2;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.3;entryDx=0;entryDy=0;" target="lane_epub" value="structured sections&#xa;+ page HTML">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="930" />
+              <mxPoint x="930" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_epub_out" edge="1" parent="1" source="lane_epub" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8b5cf6;fontColor=#4c1d95;fontSize=9;fontStyle=2;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="lane_storage" value="Write .epub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_logging" edge="1" parent="1" source="lane_api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#38bdf8;fontColor=#0c4a6e;fontSize=9;fontStyle=2;exitX=0;exitY=0.88;exitDx=0;exitDy=0;entryX=1;entryY=0.88;entryDx=0;entryDy=0;" target="lane_infra" value="Logs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="925" />
+              <mxPoint x="390" y="925" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_thread_spawn" edge="1" parent="1" source="lane_api" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#a855f7;fontColor=#581c87;fontSize=9;fontStyle=2;exitX=1;exitY=0.88;exitDx=0;exitDy=0;entryX=0;entryY=0.15;entryDx=0;entryDy=0;" target="lane_thread" value="Thread spawn">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1000" y="1060" />
+              <mxPoint x="1540" y="990" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="wf_box" parent="1" style="swimlane;startSize=28;fillColor=#f8fafc;strokeColor=#cbd5e1;fontStyle=1;fontSize=12;fontColor=#0f172a;align=center;rounded=1;arcSize=3;" value="End-to-End Workflow" vertex="1">
+          <mxGeometry height="200" width="1700" x="230" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_1" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#a5b4fc;fontStyle=0;fontSize=10;fontColor=#1e1b4b;" value="1. User&#xa;Uploads PDF" vertex="1">
+          <mxGeometry height="60" width="140" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_2" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#fdba74;fontStyle=0;fontSize=10;fontColor=#431407;" value="2. Flask saves to&#xa;uploads/ + spawns&#xa;background thread" vertex="1">
+          <mxGeometry height="60" width="160" x="185" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_3" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#4ade80;fontStyle=0;fontSize=10;fontColor=#052e16;" value="3. FastPDFProcessor&#xa;↓ FontAnalyzer · ParagraphMerger&#xa;↓ ImageExtractor · IndentHandler" vertex="1">
+          <mxGeometry height="60" width="210" x="370" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_4" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#fbbf24;fontStyle=0;fontSize=10;fontColor=#451a03;" value="4. YOLO layout&#xa;doc-struct-bench&#xa;region classification" vertex="1">
+          <mxGeometry height="60" width="160" x="605" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_5" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#f59e0b;fontStyle=0;fontSize=10;fontColor=#451a03;" value="5. GPT-5-mini&#xa;Section JSON&#xa;(LLM smart split)" vertex="1">
+          <mxGeometry height="60" width="150" x="790" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_6" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d1fae5;strokeColor=#34d399;fontStyle=0;fontSize=10;fontColor=#064e3b;" value="6. Blank page merge&#xa;+ Section Builder&#xa;Tier 1/2/3" vertex="1">
+          <mxGeometry height="60" width="150" x="965" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_7" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#22c55e;fontStyle=0;fontSize=10;fontColor=#052e16;" value="7. ebooklib&#xa;EPUB assembly&#xa;Spine · TOC · CSS" vertex="1">
+          <mxGeometry height="60" width="150" x="1140" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_8" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#4ade80;fontStyle=1;fontSize=10;fontColor=#052e16;" value="8. outputs/ ← .epub&#xa;Download ready&#xa;via /api/download" vertex="1">
+          <mxGeometry height="60" width="160" x="1315" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_9" parent="wf_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#22c55e;fontStyle=1;fontSize=10;fontColor=#052e16;" value="✓ User Downloads&#xa;Final EPUB" vertex="1">
+          <mxGeometry height="60" width="160" x="1500" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e1" edge="1" parent="wf_box" source="wf_1" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e2" edge="1" parent="wf_box" source="wf_2" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e3" edge="1" parent="wf_box" source="wf_3" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e4" edge="1" parent="wf_box" source="wf_4" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e5" edge="1" parent="wf_box" source="wf_5" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e6" edge="1" parent="wf_box" source="wf_6" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e7" edge="1" parent="wf_box" source="wf_7" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_e8" edge="1" parent="wf_box" source="wf_8" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#94a3b8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="wf_9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="wf_note" parent="wf_box" style="text;html=1;strokeColor=none;fillColor=none;fontSize=9;fontColor=#64748b;align=center;fontStyle=2;" value="Progress tracked in real-time via progress_queues (thread-safe) · Cancellation supported at any stage via cancelled_sessions set · All sessions identified by UUID" vertex="1">
+          <mxGeometry height="24" width="1500" x="100" y="145" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_box" parent="1" style="swimlane;startSize=24;fillColor=#f8fafc;strokeColor=#e2e8f0;fontStyle=1;fontSize=11;fontColor=#0f172a;rounded=1;arcSize=3;" value="Legend" vertex="1">
+          <mxGeometry height="230" width="310" x="1620" y="1500" as="geometry" />
+        </mxCell>
+        <mxCell id="leg1" parent="legend_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0e7ff;strokeColor=#a5b4fc;fontSize=9;fontColor=#1e1b4b;" value="Client / UI" vertex="1">
+          <mxGeometry height="26" width="130" x="14" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="leg2" parent="legend_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#fdba74;fontSize=9;fontColor=#431407;" value="Flask API" vertex="1">
+          <mxGeometry height="26" width="130" x="160" y="34" as="geometry" />
+        </mxCell>
+        <mxCell id="leg3" parent="legend_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#4ade80;fontSize=9;fontColor=#052e16;" value="PDF Processing" vertex="1">
+          <mxGeometry height="26" width="130" x="14" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="leg4" parent="legend_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#fbbf24;fontSize=9;fontColor=#451a03;" value="AI / External" vertex="1">
+          <mxGeometry height="26" width="130" x="160" y="74" as="geometry" />
+        </mxCell>
+        <mxCell id="leg5" parent="legend_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#a78bfa;fontSize=9;fontColor=#2e1065;" value="Storage" vertex="1">
+          <mxGeometry height="26" width="130" x="14" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="leg6" parent="legend_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#bbf7d0;strokeColor=#22c55e;fontSize=9;fontColor=#052e16;" value="EPUB Output" vertex="1">
+          <mxGeometry height="26" width="130" x="160" y="114" as="geometry" />
+        </mxCell>
+        <mxCell id="leg7" parent="legend_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#38bdf8;fontSize=9;fontColor=#0c4a6e;" value="Infrastructure" vertex="1">
+          <mxGeometry height="26" width="130" x="14" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="leg8" parent="legend_box" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#a855f7;fontSize=9;fontColor=#3b0764;" value="Concurrency" vertex="1">
+          <mxGeometry height="26" width="130" x="160" y="154" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

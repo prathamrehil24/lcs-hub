@@ -1,0 +1,20 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "admin"
+    },
+    {
+      "username": "lcs",
+      "password": "lcs123"
+    },
+    {
+      "username": "pratham",
+      "password": "pratham123"
+    },
+    {
+      "username":"ai-team",
+      "password":"ai"
+    }
+  ]
+}

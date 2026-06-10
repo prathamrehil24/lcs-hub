@@ -1,0 +1,4471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to ePUB</title>
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/static/css/tailwind.css">
+    <!-- React & ReactDOM -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
+    <!-- Babel for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <!-- Lucide Icons -->
+    <script src="/static/js/lucide.min.js"></script>
+    <style>
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #fafafa;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #e5e7eb;
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #d1d5db;
+        }
+
+        /* Editor Toolbar dropdown */
+        .toolbar-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            right: 0;
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            z-index: 9999;
+            min-width: 200px;
+            padding: 6px;
+            animation: toolbarDropdownIn 0.15s ease;
+            max-height: min(70vh, 420px);
+            overflow-y: auto;
+            overscroll-behavior: contain;
+        }
+
+        .toolbar-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: #d6a55a #f5f5f5;
+        }
+
+        .toolbar-scroll::-webkit-scrollbar {
+            height: 7px;
+        }
+
+        .toolbar-scroll::-webkit-scrollbar-thumb {
+            background: rgba(216, 150, 53, 0.45);
+            border-radius: 999px;
+        }
+
+        .workspace-shell,
+        .workspace-main,
+        .pdf-pane,
+        .editor-pane,
+        .sidebar-pane {
+            min-width: 0;
+            min-height: 0;
+        }
+
+        .workspace-main {
+            flex: 1 1 auto;
+        }
+
+        .pdf-pane {
+            flex: 1.08 1 0%;
+        }
+
+        .editor-pane {
+            flex: 0.92 1 0%;
+        }
+
+        .app-shell {
+            height: 100dvh;
+            min-height: 100dvh;
+        }
+
+        .compact-progress-shell {
+            background:
+                linear-gradient(135deg, rgba(255, 251, 244, 0.96), rgba(247, 247, 246, 0.98));
+            border-bottom: 1px solid rgba(216, 150, 53, 0.16);
+        }
+
+        .brand-progress-track {
+            position: relative;
+            width: 100%;
+            height: 8px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: linear-gradient(90deg, #f2eadf, #ece7df);
+            box-shadow: inset 0 1px 2px rgba(17, 24, 39, 0.08);
+        }
+
+        .brand-progress-fill {
+            position: relative;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #efaa46 0%, #d89635 52%, #b97820 100%);
+            transition: width 0.35s ease;
+            overflow: hidden;
+        }
+
+        .brand-progress-fill::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.2) 30%, rgba(255, 255, 255, 0.65) 50%, rgba(255, 255, 255, 0.2) 70%, transparent 100%);
+            transform: translateX(-100%);
+            animation: brandProgressScan 1.4s linear infinite;
+        }
+
+        .progress-techline {
+            letter-spacing: 0.08em;
+        }
+
+        @keyframes brandProgressScan {
+            to {
+                transform: translateX(100%);
+            }
+        }
+
+        @media (max-width: 1180px) {
+            .workspace-main {
+                flex-direction: column;
+            }
+
+            .pdf-pane,
+            .editor-pane {
+                flex: 1 1 50%;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .sidebar-pane {
+                width: 18rem !important;
+            }
+        }
+
+        @keyframes toolbarDropdownIn {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toolbar-dropdown-group-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #9ca3af;
+            padding: 6px 8px 2px;
+        }
+
+        .toolbar-dropdown-separator {
+            height: 1px;
+            background: #f3f4f6;
+            margin: 4px 0;
+        }
+
+        /* Editor Styles */
+        .editor-content {
+            outline: none;
+            min-height: 500px;
+        }
+
+        /* Hide page-break separators in editor */
+        .editor-content hr.page-break,
+        .editor-content hr[class*="page"] {
+            display: none !important;
+        }
+
+        .editor-content h2 {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-top: 1em;
+            margin-bottom: 0.5em;
+            color: #d89635;
+        }
+
+        .editor-content p {
+            margin-bottom: 0;
+            line-height: 1.6;
+            color: #374151;
+        }
+
+        .editor-content b {
+            font-weight: bold;
+            color: #111827;
+        }
+
+        .editor-content i {
+            font-style: italic;
+        }
+
+        .editor-content sup {
+            vertical-align: super;
+            font-size: 0.75em;
+            line-height: 0;
+        }
+
+        .editor-content sub {
+            vertical-align: sub;
+            font-size: 0.75em;
+            line-height: 0;
+        }
+
+        /* Precise PDF Spacing Classes */
+        .pt-0 {
+            margin-top: 0pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-1 {
+            margin-top: 1pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-2 {
+            margin-top: 2pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-3 {
+            margin-top: 3pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-4 {
+            margin-top: 4pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-5 {
+            margin-top: 5pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-6 {
+            margin-top: 6pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-7 {
+            margin-top: 7pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-8 {
+            margin-top: 8pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-9 {
+            margin-top: 9pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-10 {
+            margin-top: 10pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-11 {
+            margin-top: 11pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-12 {
+            margin-top: 12pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-13 {
+            margin-top: 13pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-14 {
+            margin-top: 14pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-15 {
+            margin-top: 15pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-16 {
+            margin-top: 16pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-17 {
+            margin-top: 17pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-18 {
+            margin-top: 18pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-19 {
+            margin-top: 19pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-20 {
+            margin-top: 20pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-21 {
+            margin-top: 21pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-22 {
+            margin-top: 22pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-23 {
+            margin-top: 23pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-24 {
+            margin-top: 24pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-25 {
+            margin-top: 25pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-26 {
+            margin-top: 26pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-27 {
+            margin-top: 27pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-28 {
+            margin-top: 28pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-29 {
+            margin-top: 29pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-30 {
+            margin-top: 30pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-31 {
+            margin-top: 31pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-32 {
+            margin-top: 32pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-33 {
+            margin-top: 33pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-34 {
+            margin-top: 34pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-35 {
+            margin-top: 35pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-36 {
+            margin-top: 36pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-37 {
+            margin-top: 37pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-38 {
+            margin-top: 38pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-39 {
+            margin-top: 39pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-40 {
+            margin-top: 40pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-41 {
+            margin-top: 41pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-42 {
+            margin-top: 42pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-43 {
+            margin-top: 43pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-44 {
+            margin-top: 44pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-45 {
+            margin-top: 45pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-46 {
+            margin-top: 46pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-47 {
+            margin-top: 47pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-48 {
+            margin-top: 48pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-49 {
+            margin-top: 49pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-50 {
+            margin-top: 50pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-51 {
+            margin-top: 51pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-52 {
+            margin-top: 52pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-53 {
+            margin-top: 53pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-54 {
+            margin-top: 54pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-55 {
+            margin-top: 55pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-56 {
+            margin-top: 56pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-57 {
+            margin-top: 57pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-58 {
+            margin-top: 58pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-59 {
+            margin-top: 59pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-60 {
+            margin-top: 60pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-61 {
+            margin-top: 61pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-62 {
+            margin-top: 62pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-63 {
+            margin-top: 63pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-64 {
+            margin-top: 64pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-65 {
+            margin-top: 65pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-66 {
+            margin-top: 66pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-67 {
+            margin-top: 67pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-68 {
+            margin-top: 68pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-69 {
+            margin-top: 69pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-70 {
+            margin-top: 70pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-71 {
+            margin-top: 71pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-72 {
+            margin-top: 72pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-73 {
+            margin-top: 73pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-74 {
+            margin-top: 74pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-75 {
+            margin-top: 75pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-76 {
+            margin-top: 76pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-77 {
+            margin-top: 77pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-78 {
+            margin-top: 78pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-79 {
+            margin-top: 79pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-80 {
+            margin-top: 80pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-81 {
+            margin-top: 81pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-82 {
+            margin-top: 82pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-83 {
+            margin-top: 83pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-84 {
+            margin-top: 84pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-85 {
+            margin-top: 85pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-86 {
+            margin-top: 86pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-87 {
+            margin-top: 87pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-88 {
+            margin-top: 88pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-89 {
+            margin-top: 89pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-90 {
+            margin-top: 90pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-91 {
+            margin-top: 91pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-92 {
+            margin-top: 92pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-93 {
+            margin-top: 93pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-94 {
+            margin-top: 94pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-95 {
+            margin-top: 95pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-96 {
+            margin-top: 96pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-97 {
+            margin-top: 97pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-98 {
+            margin-top: 98pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-99 {
+            margin-top: 99pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-100 {
+            margin-top: 100pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-101 {
+            margin-top: 101pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-102 {
+            margin-top: 102pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-103 {
+            margin-top: 103pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-104 {
+            margin-top: 104pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-105 {
+            margin-top: 105pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-106 {
+            margin-top: 106pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-107 {
+            margin-top: 107pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-108 {
+            margin-top: 108pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-109 {
+            margin-top: 109pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-110 {
+            margin-top: 110pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-111 {
+            margin-top: 111pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-112 {
+            margin-top: 112pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-113 {
+            margin-top: 113pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-114 {
+            margin-top: 114pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-115 {
+            margin-top: 115pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-116 {
+            margin-top: 116pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-117 {
+            margin-top: 117pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-118 {
+            margin-top: 118pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-119 {
+            margin-top: 119pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-120 {
+            margin-top: 120pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-121 {
+            margin-top: 121pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-122 {
+            margin-top: 122pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-123 {
+            margin-top: 123pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-124 {
+            margin-top: 124pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-125 {
+            margin-top: 125pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-126 {
+            margin-top: 126pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-127 {
+            margin-top: 127pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-128 {
+            margin-top: 128pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-129 {
+            margin-top: 129pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-130 {
+            margin-top: 130pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-131 {
+            margin-top: 131pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-132 {
+            margin-top: 132pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-133 {
+            margin-top: 133pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-134 {
+            margin-top: 134pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-135 {
+            margin-top: 135pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-136 {
+            margin-top: 136pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-137 {
+            margin-top: 137pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-138 {
+            margin-top: 138pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-139 {
+            margin-top: 139pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-140 {
+            margin-top: 140pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-141 {
+            margin-top: 141pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-142 {
+            margin-top: 142pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-143 {
+            margin-top: 143pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-144 {
+            margin-top: 144pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-145 {
+            margin-top: 145pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-146 {
+            margin-top: 146pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-147 {
+            margin-top: 147pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-148 {
+            margin-top: 148pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-149 {
+            margin-top: 149pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        .pt-150 {
+            margin-top: 150pt !important;
+            margin-bottom: 0 !important;
+        }
+
+        /* Headings should keep their margin-bottom even when pt-X is applied */
+        h1[class*="pt-"], h2[class*="pt-"], h3[class*="pt-"],
+        h4[class*="pt-"], h5[class*="pt-"], h6[class*="pt-"] {
+            margin-bottom: 0.4em !important;
+        }
+
+        /* Text Indent and Margin Utilities (0.0em to 10.0em in 0.1em steps) */
+        .ti-0 {
+            text-indent: 0.0em !important;
+        }
+
+        .pl-0 {
+            padding-left: 0.0em !important;
+        }
+
+        .hang-0 {
+            padding-left: 0.0em !important;
+            text-indent: -0.0em !important;
+        }
+
+        .ml-neg-0 {
+            margin-left: -0.0em !important;
+        }
+
+        .ti-1 {
+            text-indent: 0.1em !important;
+        }
+
+        .pl-1 {
+            padding-left: 0.1em !important;
+        }
+
+        .hang-1 {
+            padding-left: 0.1em !important;
+            text-indent: -0.1em !important;
+        }
+
+        .ml-neg-1 {
+            margin-left: -0.1em !important;
+        }
+
+        .ti-2 {
+            text-indent: 0.2em !important;
+        }
+
+        .pl-2 {
+            padding-left: 0.2em !important;
+        }
+
+        .hang-2 {
+            padding-left: 0.2em !important;
+            text-indent: -0.2em !important;
+        }
+
+        .ml-neg-2 {
+            margin-left: -0.2em !important;
+        }
+
+        .ti-3 {
+            text-indent: 0.3em !important;
+        }
+
+        .pl-3 {
+            padding-left: 0.3em !important;
+        }
+
+        .hang-3 {
+            padding-left: 0.3em !important;
+            text-indent: -0.3em !important;
+        }
+
+        .ml-neg-3 {
+            margin-left: -0.3em !important;
+        }
+
+        .ti-4 {
+            text-indent: 0.4em !important;
+        }
+
+        .pl-4 {
+            padding-left: 0.4em !important;
+        }
+
+        .hang-4 {
+            padding-left: 0.4em !important;
+            text-indent: -0.4em !important;
+        }
+
+        .ml-neg-4 {
+            margin-left: -0.4em !important;
+        }
+
+        .ti-5 {
+            text-indent: 0.5em !important;
+        }
+
+        .pl-5 {
+            padding-left: 0.5em !important;
+        }
+
+        .hang-5 {
+            padding-left: 0.5em !important;
+            text-indent: -0.5em !important;
+        }
+
+        .ml-neg-5 {
+            margin-left: -0.5em !important;
+        }
+
+        .ti-6 {
+            text-indent: 0.6em !important;
+        }
+
+        .pl-6 {
+            padding-left: 0.6em !important;
+        }
+
+        .hang-6 {
+            padding-left: 0.6em !important;
+            text-indent: -0.6em !important;
+        }
+
+        .ml-neg-6 {
+            margin-left: -0.6em !important;
+        }
+
+        .ti-7 {
+            text-indent: 0.7em !important;
+        }
+
+        .pl-7 {
+            padding-left: 0.7em !important;
+        }
+
+        .hang-7 {
+            padding-left: 0.7em !important;
+            text-indent: -0.7em !important;
+        }
+
+        .ml-neg-7 {
+            margin-left: -0.7em !important;
+        }
+
+        .ti-8 {
+            text-indent: 0.8em !important;
+        }
+
+        .pl-8 {
+            padding-left: 0.8em !important;
+        }
+
+        .hang-8 {
+            padding-left: 0.8em !important;
+            text-indent: -0.8em !important;
+        }
+
+        .ml-neg-8 {
+            margin-left: -0.8em !important;
+        }
+
+        .ti-9 {
+            text-indent: 0.9em !important;
+        }
+
+        .pl-9 {
+            padding-left: 0.9em !important;
+        }
+
+        .hang-9 {
+            padding-left: 0.9em !important;
+            text-indent: -0.9em !important;
+        }
+
+        .ml-neg-9 {
+            margin-left: -0.9em !important;
+        }
+
+        .ti-10 {
+            text-indent: 1.0em !important;
+        }
+
+        .pl-10 {
+            padding-left: 1.0em !important;
+        }
+
+        .hang-10 {
+            padding-left: 1.0em !important;
+            text-indent: -1.0em !important;
+        }
+
+        .ml-neg-10 {
+            margin-left: -1.0em !important;
+        }
+
+        .ti-11 {
+            text-indent: 1.1em !important;
+        }
+
+        .pl-11 {
+            padding-left: 1.1em !important;
+        }
+
+        .hang-11 {
+            padding-left: 1.1em !important;
+            text-indent: -1.1em !important;
+        }
+
+        .ml-neg-11 {
+            margin-left: -1.1em !important;
+        }
+
+        .ti-12 {
+            text-indent: 1.2em !important;
+        }
+
+        .pl-12 {
+            padding-left: 1.2em !important;
+        }
+
+        .hang-12 {
+            padding-left: 1.2em !important;
+            text-indent: -1.2em !important;
+        }
+
+        .ml-neg-12 {
+            margin-left: -1.2em !important;
+        }
+
+        .ti-13 {
+            text-indent: 1.3em !important;
+        }
+
+        .pl-13 {
+            padding-left: 1.3em !important;
+        }
+
+        .hang-13 {
+            padding-left: 1.3em !important;
+            text-indent: -1.3em !important;
+        }
+
+        .ml-neg-13 {
+            margin-left: -1.3em !important;
+        }
+
+        .ti-14 {
+            text-indent: 1.4em !important;
+        }
+
+        .pl-14 {
+            padding-left: 1.4em !important;
+        }
+
+        .hang-14 {
+            padding-left: 1.4em !important;
+            text-indent: -1.4em !important;
+        }
+
+        .ml-neg-14 {
+            margin-left: -1.4em !important;
+        }
+
+        .ti-15 {
+            text-indent: 1.5em !important;
+        }
+
+        .pl-15 {
+            padding-left: 1.5em !important;
+        }
+
+        .hang-15 {
+            padding-left: 1.5em !important;
+            text-indent: -1.5em !important;
+        }
+
+        .ml-neg-15 {
+            margin-left: -1.5em !important;
+        }
+
+        .ti-16 {
+            text-indent: 1.6em !important;
+        }
+
+        .pl-16 {
+            padding-left: 1.6em !important;
+        }
+
+        .hang-16 {
+            padding-left: 1.6em !important;
+            text-indent: -1.6em !important;
+        }
+
+        .ml-neg-16 {
+            margin-left: -1.6em !important;
+        }
+
+        .ti-17 {
+            text-indent: 1.7em !important;
+        }
+
+        .pl-17 {
+            padding-left: 1.7em !important;
+        }
+
+        .hang-17 {
+            padding-left: 1.7em !important;
+            text-indent: -1.7em !important;
+        }
+
+        .ml-neg-17 {
+            margin-left: -1.7em !important;
+        }
+
+        .ti-18 {
+            text-indent: 1.8em !important;
+        }
+
+        .pl-18 {
+            padding-left: 1.8em !important;
+        }
+
+        .hang-18 {
+            padding-left: 1.8em !important;
+            text-indent: -1.8em !important;
+        }
+
+        .ml-neg-18 {
+            margin-left: -1.8em !important;
+        }
+
+        .ti-19 {
+            text-indent: 1.9em !important;
+        }
+
+        .pl-19 {
+            padding-left: 1.9em !important;
+        }
+
+        .hang-19 {
+            padding-left: 1.9em !important;
+            text-indent: -1.9em !important;
+        }
+
+        .ml-neg-19 {
+            margin-left: -1.9em !important;
+        }
+
+        .ti-20 {
+            text-indent: 2.0em !important;
+        }
+
+        .pl-20 {
+            padding-left: 2.0em !important;
+        }
+
+        .hang-20 {
+            padding-left: 2.0em !important;
+            text-indent: -2.0em !important;
+        }
+
+        .ml-neg-20 {
+            margin-left: -2.0em !important;
+        }
+
+        .ti-21 {
+            text-indent: 2.1em !important;
+        }
+
+        .pl-21 {
+            padding-left: 2.1em !important;
+        }
+
+        .hang-21 {
+            padding-left: 2.1em !important;
+            text-indent: -2.1em !important;
+        }
+
+        .ml-neg-21 {
+            margin-left: -2.1em !important;
+        }
+
+        .ti-22 {
+            text-indent: 2.2em !important;
+        }
+
+        .pl-22 {
+            padding-left: 2.2em !important;
+        }
+
+        .hang-22 {
+            padding-left: 2.2em !important;
+            text-indent: -2.2em !important;
+        }
+
+        .ml-neg-22 {
+            margin-left: -2.2em !important;
+        }
+
+        .ti-23 {
+            text-indent: 2.3em !important;
+        }
+
+        .pl-23 {
+            padding-left: 2.3em !important;
+        }
+
+        .hang-23 {
+            padding-left: 2.3em !important;
+            text-indent: -2.3em !important;
+        }
+
+        .ml-neg-23 {
+            margin-left: -2.3em !important;
+        }
+
+        .ti-24 {
+            text-indent: 2.4em !important;
+        }
+
+        .pl-24 {
+            padding-left: 2.4em !important;
+        }
+
+        .hang-24 {
+            padding-left: 2.4em !important;
+            text-indent: -2.4em !important;
+        }
+
+        .ml-neg-24 {
+            margin-left: -2.4em !important;
+        }
+
+        .ti-25 {
+            text-indent: 2.5em !important;
+        }
+
+        .pl-25 {
+            padding-left: 2.5em !important;
+        }
+
+        .hang-25 {
+            padding-left: 2.5em !important;
+            text-indent: -2.5em !important;
+        }
+
+        .ml-neg-25 {
+            margin-left: -2.5em !important;
+        }
+
+        .ti-26 {
+            text-indent: 2.6em !important;
+        }
+
+        .pl-26 {
+            padding-left: 2.6em !important;
+        }
+
+        .hang-26 {
+            padding-left: 2.6em !important;
+            text-indent: -2.6em !important;
+        }
+
+        .ml-neg-26 {
+            margin-left: -2.6em !important;
+        }
+
+        .ti-27 {
+            text-indent: 2.7em !important;
+        }
+
+        .pl-27 {
+            padding-left: 2.7em !important;
+        }
+
+        .hang-27 {
+            padding-left: 2.7em !important;
+            text-indent: -2.7em !important;
+        }
+
+        .ml-neg-27 {
+            margin-left: -2.7em !important;
+        }
+
+        .ti-28 {
+            text-indent: 2.8em !important;
+        }
+
+        .pl-28 {
+            padding-left: 2.8em !important;
+        }
+
+        .hang-28 {
+            padding-left: 2.8em !important;
+            text-indent: -2.8em !important;
+        }
+
+        .ml-neg-28 {
+            margin-left: -2.8em !important;
+        }
+
+        .ti-29 {
+            text-indent: 2.9em !important;
+        }
+
+        .pl-29 {
+            padding-left: 2.9em !important;
+        }
+
+        .hang-29 {
+            padding-left: 2.9em !important;
+            text-indent: -2.9em !important;
+        }
+
+        .ml-neg-29 {
+            margin-left: -2.9em !important;
+        }
+
+        .ti-30 {
+            text-indent: 3.0em !important;
+        }
+
+        .pl-30 {
+            padding-left: 3.0em !important;
+        }
+
+        .hang-30 {
+            padding-left: 3.0em !important;
+            text-indent: -3.0em !important;
+        }
+
+        .ml-neg-30 {
+            margin-left: -3.0em !important;
+        }
+
+        .ti-31 {
+            text-indent: 3.1em !important;
+        }
+
+        .pl-31 {
+            padding-left: 3.1em !important;
+        }
+
+        .hang-31 {
+            padding-left: 3.1em !important;
+            text-indent: -3.1em !important;
+        }
+
+        .ml-neg-31 {
+            margin-left: -3.1em !important;
+        }
+
+        .ti-32 {
+            text-indent: 3.2em !important;
+        }
+
+        .pl-32 {
+            padding-left: 3.2em !important;
+        }
+
+        .hang-32 {
+            padding-left: 3.2em !important;
+            text-indent: -3.2em !important;
+        }
+
+        .ml-neg-32 {
+            margin-left: -3.2em !important;
+        }
+
+        .ti-33 {
+            text-indent: 3.3em !important;
+        }
+
+        .pl-33 {
+            padding-left: 3.3em !important;
+        }
+
+        .hang-33 {
+            padding-left: 3.3em !important;
+            text-indent: -3.3em !important;
+        }
+
+        .ml-neg-33 {
+            margin-left: -3.3em !important;
+        }
+
+        .ti-34 {
+            text-indent: 3.4em !important;
+        }
+
+        .pl-34 {
+            padding-left: 3.4em !important;
+        }
+
+        .hang-34 {
+            padding-left: 3.4em !important;
+            text-indent: -3.4em !important;
+        }
+
+        .ml-neg-34 {
+            margin-left: -3.4em !important;
+        }
+
+        .ti-35 {
+            text-indent: 3.5em !important;
+        }
+
+        .pl-35 {
+            padding-left: 3.5em !important;
+        }
+
+        .hang-35 {
+            padding-left: 3.5em !important;
+            text-indent: -3.5em !important;
+        }
+
+        .ml-neg-35 {
+            margin-left: -3.5em !important;
+        }
+
+        .ti-36 {
+            text-indent: 3.6em !important;
+        }
+
+        .pl-36 {
+            padding-left: 3.6em !important;
+        }
+
+        .hang-36 {
+            padding-left: 3.6em !important;
+            text-indent: -3.6em !important;
+        }
+
+        .ml-neg-36 {
+            margin-left: -3.6em !important;
+        }
+
+        .ti-37 {
+            text-indent: 3.7em !important;
+        }
+
+        .pl-37 {
+            padding-left: 3.7em !important;
+        }
+
+        .hang-37 {
+            padding-left: 3.7em !important;
+            text-indent: -3.7em !important;
+        }
+
+        .ml-neg-37 {
+            margin-left: -3.7em !important;
+        }
+
+        .ti-38 {
+            text-indent: 3.8em !important;
+        }
+
+        .pl-38 {
+            padding-left: 3.8em !important;
+        }
+
+        .hang-38 {
+            padding-left: 3.8em !important;
+            text-indent: -3.8em !important;
+        }
+
+        .ml-neg-38 {
+            margin-left: -3.8em !important;
+        }
+
+        .ti-39 {
+            text-indent: 3.9em !important;
+        }
+
+        .pl-39 {
+            padding-left: 3.9em !important;
+        }
+
+        .hang-39 {
+            padding-left: 3.9em !important;
+            text-indent: -3.9em !important;
+        }
+
+        .ml-neg-39 {
+            margin-left: -3.9em !important;
+        }
+
+        .ti-40 {
+            text-indent: 4.0em !important;
+        }
+
+        .pl-40 {
+            padding-left: 4.0em !important;
+        }
+
+        .hang-40 {
+            padding-left: 4.0em !important;
+            text-indent: -4.0em !important;
+        }
+
+        .ml-neg-40 {
+            margin-left: -4.0em !important;
+        }
+
+        .ti-41 {
+            text-indent: 4.1em !important;
+        }
+
+        .pl-41 {
+            padding-left: 4.1em !important;
+        }
+
+        .hang-41 {
+            padding-left: 4.1em !important;
+            text-indent: -4.1em !important;
+        }
+
+        .ml-neg-41 {
+            margin-left: -4.1em !important;
+        }
+
+        .ti-42 {
+            text-indent: 4.2em !important;
+        }
+
+        .pl-42 {
+            padding-left: 4.2em !important;
+        }
+
+        .hang-42 {
+            padding-left: 4.2em !important;
+            text-indent: -4.2em !important;
+        }
+
+        .ml-neg-42 {
+            margin-left: -4.2em !important;
+        }
+
+        .ti-43 {
+            text-indent: 4.3em !important;
+        }
+
+        .pl-43 {
+            padding-left: 4.3em !important;
+        }
+
+        .hang-43 {
+            padding-left: 4.3em !important;
+            text-indent: -4.3em !important;
+        }
+
+        .ml-neg-43 {
+            margin-left: -4.3em !important;
+        }
+
+        .ti-44 {
+            text-indent: 4.4em !important;
+        }
+
+        .pl-44 {
+            padding-left: 4.4em !important;
+        }
+
+        .hang-44 {
+            padding-left: 4.4em !important;
+            text-indent: -4.4em !important;
+        }
+
+        .ml-neg-44 {
+            margin-left: -4.4em !important;
+        }
+
+        .ti-45 {
+            text-indent: 4.5em !important;
+        }
+
+        .pl-45 {
+            padding-left: 4.5em !important;
+        }
+
+        .hang-45 {
+            padding-left: 4.5em !important;
+            text-indent: -4.5em !important;
+        }
+
+        .ml-neg-45 {
+            margin-left: -4.5em !important;
+        }
+
+        .ti-46 {
+            text-indent: 4.6em !important;
+        }
+
+        .pl-46 {
+            padding-left: 4.6em !important;
+        }
+
+        .hang-46 {
+            padding-left: 4.6em !important;
+            text-indent: -4.6em !important;
+        }
+
+        .ml-neg-46 {
+            margin-left: -4.6em !important;
+        }
+
+        .ti-47 {
+            text-indent: 4.7em !important;
+        }
+
+        .pl-47 {
+            padding-left: 4.7em !important;
+        }
+
+        .hang-47 {
+            padding-left: 4.7em !important;
+            text-indent: -4.7em !important;
+        }
+
+        .ml-neg-47 {
+            margin-left: -4.7em !important;
+        }
+
+        .ti-48 {
+            text-indent: 4.8em !important;
+        }
+
+        .pl-48 {
+            padding-left: 4.8em !important;
+        }
+
+        .hang-48 {
+            padding-left: 4.8em !important;
+            text-indent: -4.8em !important;
+        }
+
+        .ml-neg-48 {
+            margin-left: -4.8em !important;
+        }
+
+        .ti-49 {
+            text-indent: 4.9em !important;
+        }
+
+        .pl-49 {
+            padding-left: 4.9em !important;
+        }
+
+        .hang-49 {
+            padding-left: 4.9em !important;
+            text-indent: -4.9em !important;
+        }
+
+        .ml-neg-49 {
+            margin-left: -4.9em !important;
+        }
+
+        .ti-50 {
+            text-indent: 5.0em !important;
+        }
+
+        .pl-50 {
+            padding-left: 5.0em !important;
+        }
+
+        .hang-50 {
+            padding-left: 5.0em !important;
+            text-indent: -5.0em !important;
+        }
+
+        .ml-neg-50 {
+            margin-left: -5.0em !important;
+        }
+
+        .ti-51 {
+            text-indent: 5.1em !important;
+        }
+
+        .pl-51 {
+            padding-left: 5.1em !important;
+        }
+
+        .hang-51 {
+            padding-left: 5.1em !important;
+            text-indent: -5.1em !important;
+        }
+
+        .ml-neg-51 {
+            margin-left: -5.1em !important;
+        }
+
+        .ti-52 {
+            text-indent: 5.2em !important;
+        }
+
+        .pl-52 {
+            padding-left: 5.2em !important;
+        }
+
+        .hang-52 {
+            padding-left: 5.2em !important;
+            text-indent: -5.2em !important;
+        }
+
+        .ml-neg-52 {
+            margin-left: -5.2em !important;
+        }
+
+        .ti-53 {
+            text-indent: 5.3em !important;
+        }
+
+        .pl-53 {
+            padding-left: 5.3em !important;
+        }
+
+        .hang-53 {
+            padding-left: 5.3em !important;
+            text-indent: -5.3em !important;
+        }
+
+        .ml-neg-53 {
+            margin-left: -5.3em !important;
+        }
+
+        .ti-54 {
+            text-indent: 5.4em !important;
+        }
+
+        .pl-54 {
+            padding-left: 5.4em !important;
+        }
+
+        .hang-54 {
+            padding-left: 5.4em !important;
+            text-indent: -5.4em !important;
+        }
+
+        .ml-neg-54 {
+            margin-left: -5.4em !important;
+        }
+
+        .ti-55 {
+            text-indent: 5.5em !important;
+        }
+
+        .pl-55 {
+            padding-left: 5.5em !important;
+        }
+
+        .hang-55 {
+            padding-left: 5.5em !important;
+            text-indent: -5.5em !important;
+        }
+
+        .ml-neg-55 {
+            margin-left: -5.5em !important;
+        }
+
+        .ti-56 {
+            text-indent: 5.6em !important;
+        }
+
+        .pl-56 {
+            padding-left: 5.6em !important;
+        }
+
+        .hang-56 {
+            padding-left: 5.6em !important;
+            text-indent: -5.6em !important;
+        }
+
+        .ml-neg-56 {
+            margin-left: -5.6em !important;
+        }
+
+        .ti-57 {
+            text-indent: 5.7em !important;
+        }
+
+        .pl-57 {
+            padding-left: 5.7em !important;
+        }
+
+        .hang-57 {
+            padding-left: 5.7em !important;
+            text-indent: -5.7em !important;
+        }
+
+        .ml-neg-57 {
+            margin-left: -5.7em !important;
+        }
+
+        .ti-58 {
+            text-indent: 5.8em !important;
+        }
+
+        .pl-58 {
+            padding-left: 5.8em !important;
+        }
+
+        .hang-58 {
+            padding-left: 5.8em !important;
+            text-indent: -5.8em !important;
+        }
+
+        .ml-neg-58 {
+            margin-left: -5.8em !important;
+        }
+
+        .ti-59 {
+            text-indent: 5.9em !important;
+        }
+
+        .pl-59 {
+            padding-left: 5.9em !important;
+        }
+
+        .hang-59 {
+            padding-left: 5.9em !important;
+            text-indent: -5.9em !important;
+        }
+
+        .ml-neg-59 {
+            margin-left: -5.9em !important;
+        }
+
+        .ti-60 {
+            text-indent: 6.0em !important;
+        }
+
+        .pl-60 {
+            padding-left: 6.0em !important;
+        }
+
+        .hang-60 {
+            padding-left: 6.0em !important;
+            text-indent: -6.0em !important;
+        }
+
+        .ml-neg-60 {
+            margin-left: -6.0em !important;
+        }
+
+        .ti-61 {
+            text-indent: 6.1em !important;
+        }
+
+        .pl-61 {
+            padding-left: 6.1em !important;
+        }
+
+        .hang-61 {
+            padding-left: 6.1em !important;
+            text-indent: -6.1em !important;
+        }
+
+        .ml-neg-61 {
+            margin-left: -6.1em !important;
+        }
+
+        .ti-62 {
+            text-indent: 6.2em !important;
+        }
+
+        .pl-62 {
+            padding-left: 6.2em !important;
+        }
+
+        .hang-62 {
+            padding-left: 6.2em !important;
+            text-indent: -6.2em !important;
+        }
+
+        .ml-neg-62 {
+            margin-left: -6.2em !important;
+        }
+
+        .ti-63 {
+            text-indent: 6.3em !important;
+        }
+
+        .pl-63 {
+            padding-left: 6.3em !important;
+        }
+
+        .hang-63 {
+            padding-left: 6.3em !important;
+            text-indent: -6.3em !important;
+        }
+
+        .ml-neg-63 {
+            margin-left: -6.3em !important;
+        }
+
+        .ti-64 {
+            text-indent: 6.4em !important;
+        }
+
+        .pl-64 {
+            padding-left: 6.4em !important;
+        }
+
+        .hang-64 {
+            padding-left: 6.4em !important;
+            text-indent: -6.4em !important;
+        }
+
+        .ml-neg-64 {
+            margin-left: -6.4em !important;
+        }
+
+        .ti-65 {
+            text-indent: 6.5em !important;
+        }
+
+        .pl-65 {
+            padding-left: 6.5em !important;
+        }
+
+        .hang-65 {
+            padding-left: 6.5em !important;
+            text-indent: -6.5em !important;
+        }
+
+        .ml-neg-65 {
+            margin-left: -6.5em !important;
+        }
+
+        .ti-66 {
+            text-indent: 6.6em !important;
+        }
+
+        .pl-66 {
+            padding-left: 6.6em !important;
+        }
+
+        .hang-66 {
+            padding-left: 6.6em !important;
+            text-indent: -6.6em !important;
+        }
+
+        .ml-neg-66 {
+            margin-left: -6.6em !important;
+        }
+
+        .ti-67 {
+            text-indent: 6.7em !important;
+        }
+
+        .pl-67 {
+            padding-left: 6.7em !important;
+        }
+
+        .hang-67 {
+            padding-left: 6.7em !important;
+            text-indent: -6.7em !important;
+        }
+
+        .ml-neg-67 {
+            margin-left: -6.7em !important;
+        }
+
+        .ti-68 {
+            text-indent: 6.8em !important;
+        }
+
+        .pl-68 {
+            padding-left: 6.8em !important;
+        }
+
+        .hang-68 {
+            padding-left: 6.8em !important;
+            text-indent: -6.8em !important;
+        }
+
+        .ml-neg-68 {
+            margin-left: -6.8em !important;
+        }
+
+        .ti-69 {
+            text-indent: 6.9em !important;
+        }
+
+        .pl-69 {
+            padding-left: 6.9em !important;
+        }
+
+        .hang-69 {
+            padding-left: 6.9em !important;
+            text-indent: -6.9em !important;
+        }
+
+        .ml-neg-69 {
+            margin-left: -6.9em !important;
+        }
+
+        .ti-70 {
+            text-indent: 7.0em !important;
+        }
+
+        .pl-70 {
+            padding-left: 7.0em !important;
+        }
+
+        .hang-70 {
+            padding-left: 7.0em !important;
+            text-indent: -7.0em !important;
+        }
+
+        .ml-neg-70 {
+            margin-left: -7.0em !important;
+        }
+
+        .ti-71 {
+            text-indent: 7.1em !important;
+        }
+
+        .pl-71 {
+            padding-left: 7.1em !important;
+        }
+
+        .hang-71 {
+            padding-left: 7.1em !important;
+            text-indent: -7.1em !important;
+        }
+
+        .ml-neg-71 {
+            margin-left: -7.1em !important;
+        }
+
+        .ti-72 {
+            text-indent: 7.2em !important;
+        }
+
+        .pl-72 {
+            padding-left: 7.2em !important;
+        }
+
+        .hang-72 {
+            padding-left: 7.2em !important;
+            text-indent: -7.2em !important;
+        }
+
+        .ml-neg-72 {
+            margin-left: -7.2em !important;
+        }
+
+        .ti-73 {
+            text-indent: 7.3em !important;
+        }
+
+        .pl-73 {
+            padding-left: 7.3em !important;
+        }
+
+        .hang-73 {
+            padding-left: 7.3em !important;
+            text-indent: -7.3em !important;
+        }
+
+        .ml-neg-73 {
+            margin-left: -7.3em !important;
+        }
+
+        .ti-74 {
+            text-indent: 7.4em !important;
+        }
+
+        .pl-74 {
+            padding-left: 7.4em !important;
+        }
+
+        .hang-74 {
+            padding-left: 7.4em !important;
+            text-indent: -7.4em !important;
+        }
+
+        .ml-neg-74 {
+            margin-left: -7.4em !important;
+        }
+
+        .ti-75 {
+            text-indent: 7.5em !important;
+        }
+
+        .pl-75 {
+            padding-left: 7.5em !important;
+        }
+
+        .hang-75 {
+            padding-left: 7.5em !important;
+            text-indent: -7.5em !important;
+        }
+
+        .ml-neg-75 {
+            margin-left: -7.5em !important;
+        }
+
+        .ti-76 {
+            text-indent: 7.6em !important;
+        }
+
+        .pl-76 {
+            padding-left: 7.6em !important;
+        }
+
+        .hang-76 {
+            padding-left: 7.6em !important;
+            text-indent: -7.6em !important;
+        }
+
+        .ml-neg-76 {
+            margin-left: -7.6em !important;
+        }
+
+        .ti-77 {
+            text-indent: 7.7em !important;
+        }
+
+        .pl-77 {
+            padding-left: 7.7em !important;
+        }
+
+        .hang-77 {
+            padding-left: 7.7em !important;
+            text-indent: -7.7em !important;
+        }
+
+        .ml-neg-77 {
+            margin-left: -7.7em !important;
+        }
+
+        .ti-78 {
+            text-indent: 7.8em !important;
+        }
+
+        .pl-78 {
+            padding-left: 7.8em !important;
+        }
+
+        .hang-78 {
+            padding-left: 7.8em !important;
+            text-indent: -7.8em !important;
+        }
+
+        .ml-neg-78 {
+            margin-left: -7.8em !important;
+        }
+
+        .ti-79 {
+            text-indent: 7.9em !important;
+        }
+
+        .pl-79 {
+            padding-left: 7.9em !important;
+        }
+
+        .hang-79 {
+            padding-left: 7.9em !important;
+            text-indent: -7.9em !important;
+        }
+
+        .ml-neg-79 {
+            margin-left: -7.9em !important;
+        }
+
+        .ti-80 {
+            text-indent: 8.0em !important;
+        }
+
+        .pl-80 {
+            padding-left: 8.0em !important;
+        }
+
+        .hang-80 {
+            padding-left: 8.0em !important;
+            text-indent: -8.0em !important;
+        }
+
+        .ml-neg-80 {
+            margin-left: -8.0em !important;
+        }
+
+        .ti-81 {
+            text-indent: 8.1em !important;
+        }
+
+        .pl-81 {
+            padding-left: 8.1em !important;
+        }
+
+        .hang-81 {
+            padding-left: 8.1em !important;
+            text-indent: -8.1em !important;
+        }
+
+        .ml-neg-81 {
+            margin-left: -8.1em !important;
+        }
+
+        .ti-82 {
+            text-indent: 8.2em !important;
+        }
+
+        .pl-82 {
+            padding-left: 8.2em !important;
+        }
+
+        .hang-82 {
+            padding-left: 8.2em !important;
+            text-indent: -8.2em !important;
+        }
+
+        .ml-neg-82 {
+            margin-left: -8.2em !important;
+        }
+
+        .ti-83 {
+            text-indent: 8.3em !important;
+        }
+
+        .pl-83 {
+            padding-left: 8.3em !important;
+        }
+
+        .hang-83 {
+            padding-left: 8.3em !important;
+            text-indent: -8.3em !important;
+        }
+
+        .ml-neg-83 {
+            margin-left: -8.3em !important;
+        }
+
+        .ti-84 {
+            text-indent: 8.4em !important;
+        }
+
+        .pl-84 {
+            padding-left: 8.4em !important;
+        }
+
+        .hang-84 {
+            padding-left: 8.4em !important;
+            text-indent: -8.4em !important;
+        }
+
+        .ml-neg-84 {
+            margin-left: -8.4em !important;
+        }
+
+        .ti-85 {
+            text-indent: 8.5em !important;
+        }
+
+        .pl-85 {
+            padding-left: 8.5em !important;
+        }
+
+        .hang-85 {
+            padding-left: 8.5em !important;
+            text-indent: -8.5em !important;
+        }
+
+        .ml-neg-85 {
+            margin-left: -8.5em !important;
+        }
+
+        .ti-86 {
+            text-indent: 8.6em !important;
+        }
+
+        .pl-86 {
+            padding-left: 8.6em !important;
+        }
+
+        .hang-86 {
+            padding-left: 8.6em !important;
+            text-indent: -8.6em !important;
+        }
+
+        .ml-neg-86 {
+            margin-left: -8.6em !important;
+        }
+
+        .ti-87 {
+            text-indent: 8.7em !important;
+        }
+
+        .pl-87 {
+            padding-left: 8.7em !important;
+        }
+
+        .hang-87 {
+            padding-left: 8.7em !important;
+            text-indent: -8.7em !important;
+        }
+
+        .ml-neg-87 {
+            margin-left: -8.7em !important;
+        }
+
+        .ti-88 {
+            text-indent: 8.8em !important;
+        }
+
+        .pl-88 {
+            padding-left: 8.8em !important;
+        }
+
+        .hang-88 {
+            padding-left: 8.8em !important;
+            text-indent: -8.8em !important;
+        }
+
+        .ml-neg-88 {
+            margin-left: -8.8em !important;
+        }
+
+        .ti-89 {
+            text-indent: 8.9em !important;
+        }
+
+        .pl-89 {
+            padding-left: 8.9em !important;
+        }
+
+        .hang-89 {
+            padding-left: 8.9em !important;
+            text-indent: -8.9em !important;
+        }
+
+        .ml-neg-89 {
+            margin-left: -8.9em !important;
+        }
+
+        .ti-90 {
+            text-indent: 9.0em !important;
+        }
+
+        .pl-90 {
+            padding-left: 9.0em !important;
+        }
+
+        .hang-90 {
+            padding-left: 9.0em !important;
+            text-indent: -9.0em !important;
+        }
+
+        .ml-neg-90 {
+            margin-left: -9.0em !important;
+        }
+
+        .ti-91 {
+            text-indent: 9.1em !important;
+        }
+
+        .pl-91 {
+            padding-left: 9.1em !important;
+        }
+
+        .hang-91 {
+            padding-left: 9.1em !important;
+            text-indent: -9.1em !important;
+        }
+
+        .ml-neg-91 {
+            margin-left: -9.1em !important;
+        }
+
+        .ti-92 {
+            text-indent: 9.2em !important;
+        }
+
+        .pl-92 {
+            padding-left: 9.2em !important;
+        }
+
+        .hang-92 {
+            padding-left: 9.2em !important;
+            text-indent: -9.2em !important;
+        }
+
+        .ml-neg-92 {
+            margin-left: -9.2em !important;
+        }
+
+        .ti-93 {
+            text-indent: 9.3em !important;
+        }
+
+        .pl-93 {
+            padding-left: 9.3em !important;
+        }
+
+        .hang-93 {
+            padding-left: 9.3em !important;
+            text-indent: -9.3em !important;
+        }
+
+        .ml-neg-93 {
+            margin-left: -9.3em !important;
+        }
+
+        .ti-94 {
+            text-indent: 9.4em !important;
+        }
+
+        .pl-94 {
+            padding-left: 9.4em !important;
+        }
+
+        .hang-94 {
+            padding-left: 9.4em !important;
+            text-indent: -9.4em !important;
+        }
+
+        .ml-neg-94 {
+            margin-left: -9.4em !important;
+        }
+
+        .ti-95 {
+            text-indent: 9.5em !important;
+        }
+
+        .pl-95 {
+            padding-left: 9.5em !important;
+        }
+
+        .hang-95 {
+            padding-left: 9.5em !important;
+            text-indent: -9.5em !important;
+        }
+
+        .ml-neg-95 {
+            margin-left: -9.5em !important;
+        }
+
+        .ti-96 {
+            text-indent: 9.6em !important;
+        }
+
+        .pl-96 {
+            padding-left: 9.6em !important;
+        }
+
+        .hang-96 {
+            padding-left: 9.6em !important;
+            text-indent: -9.6em !important;
+        }
+
+        .ml-neg-96 {
+            margin-left: -9.6em !important;
+        }
+
+        .ti-97 {
+            text-indent: 9.7em !important;
+        }
+
+        .pl-97 {
+            padding-left: 9.7em !important;
+        }
+
+        .hang-97 {
+            padding-left: 9.7em !important;
+            text-indent: -9.7em !important;
+        }
+
+        .ml-neg-97 {
+            margin-left: -9.7em !important;
+        }
+
+        .ti-98 {
+            text-indent: 9.8em !important;
+        }
+
+        .pl-98 {
+            padding-left: 9.8em !important;
+        }
+
+        .hang-98 {
+            padding-left: 9.8em !important;
+            text-indent: -9.8em !important;
+        }
+
+        .ml-neg-98 {
+            margin-left: -9.8em !important;
+        }
+
+        .ti-99 {
+            text-indent: 9.9em !important;
+        }
+
+        .pl-99 {
+            padding-left: 9.9em !important;
+        }
+
+        .hang-99 {
+            padding-left: 9.9em !important;
+            text-indent: -9.9em !important;
+        }
+
+        .ml-neg-99 {
+            margin-left: -9.9em !important;
+        }
+
+        .ti-100 {
+            text-indent: 10.0em !important;
+        }
+
+        .pl-100 {
+            padding-left: 10.0em !important;
+        }
+
+        .hang-100 {
+            padding-left: 10.0em !important;
+            text-indent: -10.0em !important;
+        }
+
+        .ml-neg-100 {
+            margin-left: -10.0em !important;
+        }
+
+        /* Text alignment classes */
+        .text-center { text-align: center !important; }
+        .text-right { text-align: right !important; }
+
+        /* Relative font-size classes */
+        .fs-xlarge { font-size: 1.6em !important; }
+        .fs-large { font-size: 1.25em !important; }
+        .fs-small { font-size: 0.88em !important; }
+        .fs-xsmall { font-size: 0.75em !important; }
+
+        /* Letter spacing classes */
+        .ls-wide { letter-spacing: 0.15em !important; }
+        .ls-tight { letter-spacing: -0.02em !important; }
+
+        /* Small caps and allcaps */
+        .small-caps, span.small-caps { font-variant: small-caps !important; }
+        .allcaps { text-transform: uppercase !important; letter-spacing: 0.05em; }
+
+        /* Drop cap */
+        p.dropcap::first-letter {
+            float: left;
+            font-size: 3em;
+            line-height: 0.8;
+            margin-right: 0.1em;
+            margin-top: 0.05em;
+            font-weight: bold;
+        }
+
+        /* Font family classes (auto-detected from PDF) */
+        .font-serif, span.font-serif { font-family: Georgia, "Times New Roman", serif !important; }
+        .font-sans, span.font-sans { font-family: Helvetica, Arial, sans-serif !important; }
+        .font-mono, span.font-mono { font-family: "Courier New", Courier, monospace !important; }
+        .font-cursive, span.font-cursive { font-family: "Brush Script MT", cursive !important; }
+        .font-fantasy, span.font-fantasy { font-family: Copperplate, Papyrus, fantasy !important; }
+        /* Font weight classes */
+        .fw-100 { font-weight: 100 !important; }
+        .fw-200 { font-weight: 200 !important; }
+        .fw-300 { font-weight: 300 !important; }
+        .fw-500 { font-weight: 500 !important; }
+        .fw-600 { font-weight: 600 !important; }
+        .fw-900 { font-weight: 900 !important; }
+
+        /* Formula block */
+        .formula-block { text-align: center; margin: 0.8em 0; }
+
+        /* Table block */
+        .table-block { margin: 0.8em 0; overflow-x: auto; }
+
+        /* Figcaption */
+        figcaption { font-size: 0.9em; text-align: center; color: #555; margin-top: 0.4em; }
+    </style>
+</head>
+
+<body class="bg-brand-light-gray overflow-hidden app-shell">
+    <div id="root"></div>
+    <script type="text/babel">
+        const { useState, useEffect, useRef, useCallback } = React;
+
+        // Polyfill for crypto.randomUUID (for older browsers or non-HTTPS contexts)
+        if (!crypto.randomUUID) {
+            crypto.randomUUID = function () {
+                return ([1e7] + -1e3 + -4e3 + -8e3 + -1e11).replace(/[018]/g, c =>
+                    (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16)
+                );
+            };
+        }
+
+        const TECH_PROGRESS_LINES = [
+            'Booting document pipeline',
+            'Normalizing layout graph',
+            'Resolving semantic structure',
+            'Stabilizing reading order',
+            'Aligning extraction buffers',
+            'Building EPUB-ready content',
+            'Validating output payload'
+        ];
+
+        const getUnifiedProgressTitle = (progress) => {
+            if (!progress) return 'Processing document';
+            if (progress.stage === 'error') return 'Processing interrupted';
+            if (progress.stage === 'cancelled') return 'Processing cancelled';
+            if (progress.stage === 'complete') return 'Processing complete';
+            return 'Processing document';
+        };
+
+        const getUnifiedProgressDetail = (progress, tick) => {
+            if (!progress) return '';
+            if (progress.stage === 'error') return progress.message || 'The pipeline reported an error.';
+            if (progress.stage === 'cancelled') return 'The active run was stopped before completion.';
+            if (progress.stage === 'complete') return 'Output package finalized and ready.';
+            const indexBase = Math.min(
+                TECH_PROGRESS_LINES.length - 1,
+                Math.max(0, Math.floor((progress.percentage || 0) / (100 / TECH_PROGRESS_LINES.length)))
+            );
+            const animatedIndex = (indexBase + tick) % TECH_PROGRESS_LINES.length;
+            return TECH_PROGRESS_LINES[animatedIndex];
+        };
+
+        // --- Components ---
+
+        // Simple Toolbar Button
+        const ToolbarBtn = ({ icon, label, onClick, active, showLabel }) => (
+            <button
+                onClick={onClick}
+                className={`transition-all duration-200 flex items-center gap-2.5 ${showLabel ? 'w-full px-3 py-2 rounded-md justify-start hover:bg-brand-primary/10 hover:text-brand-primary' : 'p-2.5 rounded-lg justify-center hover:bg-gray-100'} ${active && !showLabel ? 'bg-brand-primary/20 text-brand-primary-dark border border-brand-primary/40' : 'text-gray-600 border border-transparent'}`}
+                title={!showLabel ? label : undefined}
+            >
+                <i data-lucide={icon} width={showLabel ? "16" : "18"}></i>
+                {showLabel && <span className="text-sm font-medium">{label}</span>}
+            </button>
+        );
+
+        // Collapsible More-Tools Dropdown for editor toolbar
+        const ToolbarMoreMenu = ({ handleExecCommand, setZoom }) => {
+            const [open, setOpen] = React.useState(false);
+            const ref = React.useRef(null);
+            const buttonRef = React.useRef(null);
+            const [menuStyle, setMenuStyle] = React.useState(null);
+
+            const updateMenuPosition = React.useCallback(() => {
+                if (!buttonRef.current) return;
+                const rect = buttonRef.current.getBoundingClientRect();
+                const menuWidth = 220;
+                const rightPadding = 12;
+                const left = Math.max(12, Math.min(rect.right - menuWidth, window.innerWidth - menuWidth - rightPadding));
+                const top = Math.min(rect.bottom + 6, window.innerHeight - 24);
+                setMenuStyle({
+                    position: 'fixed',
+                    top: `${top}px`,
+                    left: `${left}px`,
+                    width: `${menuWidth}px`
+                });
+            }, []);
+
+            // Close on outside click
+            React.useEffect(() => {
+                if (!open) return;
+                updateMenuPosition();
+                const handler = (e) => {
+                    if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+                };
+                const reposition = () => updateMenuPosition();
+                document.addEventListener('mousedown', handler);
+                window.addEventListener('resize', reposition);
+                window.addEventListener('scroll', reposition, true);
+                return () => {
+                    document.removeEventListener('mousedown', handler);
+                    window.removeEventListener('resize', reposition);
+                    window.removeEventListener('scroll', reposition, true);
+                };
+            }, [open, updateMenuPosition]);
+
+            const close = () => setOpen(false);
+
+            return (
+                <div className="relative shrink-0" ref={ref}>
+                    <button
+                        ref={buttonRef}
+                        onClick={() => setOpen(o => !o)}
+                        className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold border transition-all duration-200 ${open
+                            ? 'bg-brand-primary text-white border-brand-primary shadow-sm'
+                            : 'bg-gray-100 text-gray-600 border-gray-200 hover:bg-gray-200 hover:text-gray-900'
+                            }`}
+                        title="More formatting tools"
+                    >
+                        <i data-lucide="more-horizontal" width="15"></i>
+                        More
+                        <i data-lucide={open ? 'chevron-up' : 'chevron-down'} width="12"></i>
+                    </button>
+
+                    {open && menuStyle && ReactDOM.createPortal(
+                        <div className="toolbar-dropdown" style={menuStyle}>
+                            {/* Formatting */}
+                            <div className="toolbar-dropdown-group-label">Formatting</div>
+                            <ToolbarBtn showLabel icon="strikethrough" label="Strikethrough" onClick={() => { handleExecCommand('strikethrough'); close(); }} />
+                            <ToolbarBtn showLabel icon="superscript" label="Superscript" onClick={() => { handleExecCommand('superscript'); close(); }} />
+                            <ToolbarBtn showLabel icon="subscript" label="Subscript" onClick={() => { handleExecCommand('subscript'); close(); }} />
+
+                            <div className="toolbar-dropdown-separator"></div>
+
+                            {/* Block */}
+                            <div className="toolbar-dropdown-group-label">Block</div>
+                            <ToolbarBtn showLabel icon="heading-1" label="Heading" onClick={() => { handleExecCommand('formatBlock', 'H2'); close(); }} />
+                            <ToolbarBtn showLabel icon="pilcrow" label="Paragraph" onClick={() => { handleExecCommand('formatBlock', 'P'); close(); }} />
+                            <ToolbarBtn showLabel icon="quote" label="Blockquote" onClick={() => { handleExecCommand('formatBlock', 'BLOCKQUOTE'); close(); }} />
+                            <ToolbarBtn showLabel icon="code" label="Code Block" onClick={() => { handleExecCommand('formatBlock', 'PRE'); close(); }} />
+
+                            <div className="toolbar-dropdown-separator"></div>
+
+                            {/* Lists */}
+                            <div className="toolbar-dropdown-group-label">Lists</div>
+                            <ToolbarBtn showLabel icon="list" label="Bullet List" onClick={() => { handleExecCommand('insertUnorderedList'); close(); }} />
+                            <ToolbarBtn showLabel icon="list-ordered" label="Numbered List" onClick={() => { handleExecCommand('insertOrderedList'); close(); }} />
+
+                            <div className="toolbar-dropdown-separator"></div>
+
+                            {/* Alignment */}
+                            <div className="toolbar-dropdown-group-label">Alignment</div>
+                            <ToolbarBtn showLabel icon="align-left" label="Align Left" onClick={() => { handleExecCommand('justifyLeft'); close(); }} />
+                            <ToolbarBtn showLabel icon="align-center" label="Align Center" onClick={() => { handleExecCommand('justifyCenter'); close(); }} />
+                            <ToolbarBtn showLabel icon="align-right" label="Align Right" onClick={() => { handleExecCommand('justifyRight'); close(); }} />
+                            <ToolbarBtn showLabel icon="align-justify" label="Justify" onClick={() => { handleExecCommand('justifyFull'); close(); }} />
+
+                            <div className="toolbar-dropdown-separator"></div>
+
+                            {/* Indent & Zoom */}
+                            <div className="toolbar-dropdown-group-label">Indent &amp; Zoom</div>
+                            <div className="flex gap-0.5 px-1 pb-1">
+                                <ToolbarBtn icon="indent" label="Increase Indent" onClick={() => { handleExecCommand('indent'); close(); }} />
+                                <ToolbarBtn icon="outdent" label="Decrease Indent" onClick={() => { handleExecCommand('outdent'); close(); }} />
+                                <ToolbarBtn icon="zoom-in" label="Zoom In" onClick={() => { setZoom(z => Math.min(2, z + 0.1)); close(); }} />
+                                <ToolbarBtn icon="zoom-out" label="Zoom Out" onClick={() => { setZoom(z => Math.max(0.3, z - 0.1)); close(); }} />
+                            </div>
+                        </div>,
+                        document.body
+                    )}
+                </div>
+            );
+        };
+
+        // Section Item
+        const SectionItem = ({ section, index, active, onClick, onSplit, onMerge, onRename, onTypeChange, totalPages }) => {
+            const [isEditing, setIsEditing] = useState(false);
+            const [editTitle, setEditTitle] = useState(section.title);
+
+            const handleBlur = () => {
+                setIsEditing(false);
+                onRename(section.id, editTitle);
+            };
+
+            const handleKeyDown = (e) => {
+                if (e.key === 'Enter') handleBlur();
+            };
+
+            return (
+                <div
+                    className={`border-b border-gray-200 transition-all duration-200 ${active ? 'bg-brand-primary-lighter border-l-4 border-brand-primary' : 'hover:bg-gray-50'}`}
+                >
+                    <div
+                        onClick={() => onClick(section.id)}
+                        className="p-4 cursor-pointer flex flex-col gap-2"
+                    >
+                        <div className="flex justify-between items-start">
+                            <div className="flex items-center gap-2 flex-1 min-w-0">
+                                <span className={`text-[10px] uppercase font-bold px-2 py-1 rounded-md ${section.type === 'frontmatter' ? 'bg-purple-100 text-purple-700' :
+                                    section.type === 'backmatter' ? 'bg-orange-100 text-orange-700' :
+                                        'bg-brand-primary/20 text-brand-primary-dark'
+                                    }`}>
+                                    {section.type === 'bodymatter' ? 'Body' : section.type === 'frontmatter' ? 'Front' : 'Back'}
+                                </span>
+                                {isEditing ? (
+                                    <input
+                                        type="text"
+                                        value={editTitle}
+                                        onChange={(e) => setEditTitle(e.target.value)}
+                                        onBlur={handleBlur}
+                                        onKeyDown={handleKeyDown}
+                                        autoFocus
+                                        className="text-sm font-medium text-gray-900 bg-white border border-brand-primary rounded-md px-2 py-1 w-full outline-none focus:ring-2 focus:ring-brand-primary/50"
+                                        onClick={(e) => e.stopPropagation()}
+                                    />
+                                ) : (
+                                    <p
+                                        className={`text-sm font-medium truncate ${active ? 'text-brand-primary-dark' : 'text-gray-700'}`}
+                                        onDoubleClick={(e) => {
+                                            e.stopPropagation();
+                                            setIsEditing(true);
+                                        }}
+                                        title="Double click to rename"
+                                    >
+                                        {section.title}
+                                    </p>
+                                )}
+                            </div>
+                            <div className="text-xs text-gray-500 font-mono whitespace-nowrap">
+                                p.{section.startPage}-{section.endPage}
+                            </div>
+                        </div>
+
+                        {active && (
+                            <div className="flex gap-2 mt-1" onClick={(e) => e.stopPropagation()}>
+                                <select
+                                    value={section.type}
+                                    onChange={(e) => onTypeChange(section.id, e.target.value)}
+                                    className="text-xs border border-gray-300 rounded-md px-2 py-1 bg-white text-gray-700 outline-none focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/50"
+                                >
+                                    <option value="frontmatter">Frontmatter</option>
+                                    <option value="bodymatter">Bodymatter</option>
+                                    <option value="backmatter">Backmatter</option>
+                                </select>
+
+                                {index > 0 && (
+                                    <button
+                                        onClick={() => onMerge(index)}
+                                        className="text-xs bg-red-50 text-red-700 hover:bg-red-100 px-3 py-1 rounded-md flex items-center gap-1.5 transition-all duration-200 border border-red-200"
+                                        title="Merge with previous section"
+                                    >
+                                        <i data-lucide="merge" width="12"></i> Merge Up
+                                    </button>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            );
+        };
+
+        // Metadata Modal Component
+        const MetadataModal = ({ isOpen, onClose, metadata, onChange }) => {
+            if (!isOpen) return null;
+
+            return (
+                <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 backdrop-blur-sm p-4">
+                    <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl flex flex-col overflow-hidden border border-gray-200" style={{ maxHeight: '80vh' }}>
+                        <div className="p-4 border-b border-gray-200 flex justify-between items-center bg-brand-light-gray shrink-0">
+                            <h2 className="text-base font-bold text-gray-900 flex items-center gap-2">
+                                <i data-lucide="file-json" className="text-brand-primary" width="20"></i>
+                                Metadata
+                            </h2>
+                            <button onClick={onClose} className="text-gray-500 hover:text-gray-700 hover:bg-gray-100 p-2 rounded-lg transition-all duration-200">
+                                <i data-lucide="x" width="20"></i>
+                            </button>
+                        </div>
+
+                        <div className="p-5 overflow-y-auto min-h-0 flex-1 flex flex-col gap-4">
+                            <div className="bg-brand-primary-lighter p-3 rounded-lg text-xs text-brand-primary-dark border border-brand-primary/20 flex gap-2">
+                                <i data-lucide="info" width="16" className="shrink-0 mt-0.5"></i>
+                                <p>Metadata for content.opf. Defaults used if empty.</p>
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Book Title</label>
+                                <input
+                                    type="text"
+                                    value={metadata.title}
+                                    onChange={e => onChange('title', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="Enter book title..."
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Subtitle</label>
+                                <input
+                                    type="text"
+                                    value={metadata.subtitle}
+                                    onChange={e => onChange('subtitle', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="Subtitle if applicable"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Creator/Author</label>
+                                <input
+                                    type="text"
+                                    value={metadata.creator}
+                                    onChange={e => onChange('creator', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="Author Name"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">File As</label>
+                                <input
+                                    type="text"
+                                    value={metadata.creatorFileAs}
+                                    onChange={e => onChange('creatorFileAs', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="e.g. Mave, Mary"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Additional Authors</label>
+                                <textarea
+                                    value={metadata.additionalCreators}
+                                    onChange={e => onChange('additionalCreators', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none h-20 text-sm text-gray-900 resize-none transition-all duration-200"
+                                    placeholder="One per line or Name|role|file-as"
+                                ></textarea>
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Editors / Contributors</label>
+                                <textarea
+                                    value={metadata.contributors}
+                                    onChange={e => onChange('contributors', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none h-20 text-sm text-gray-900 resize-none transition-all duration-200"
+                                    placeholder="One per line as Name|edt|File As"
+                                ></textarea>
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Publisher</label>
+                                <input
+                                    type="text"
+                                    value={metadata.publisher}
+                                    onChange={e => onChange('publisher', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="Publisher Name"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Date</label>
+                                <input
+                                    type="date"
+                                    value={metadata.date}
+                                    onChange={e => onChange('date', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Identifier (ISBN/UUID)</label>
+                                <input
+                                    type="text"
+                                    value={metadata.identifier}
+                                    onChange={e => onChange('identifier', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="978-..."
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Print ISBN</label>
+                                <input
+                                    type="text"
+                                    value={metadata.isbnPrint}
+                                    onChange={e => onChange('isbnPrint', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="Print ISBN"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">eBook ISBN</label>
+                                <input
+                                    type="text"
+                                    value={metadata.isbnEbook}
+                                    onChange={e => onChange('isbnEbook', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="eBook ISBN"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Edition</label>
+                                <input
+                                    type="text"
+                                    value={metadata.edition}
+                                    onChange={e => onChange('edition', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="Second edition"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Publication Year</label>
+                                <input
+                                    type="text"
+                                    value={metadata.publicationYear}
+                                    onChange={e => onChange('publicationYear', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="2026"
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Source</label>
+                                <input
+                                    type="text"
+                                    value={metadata.source}
+                                    onChange={e => onChange('source', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="urn:isbn:..."
+                                />
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Rights</label>
+                                <textarea
+                                    value={metadata.rights}
+                                    onChange={e => onChange('rights', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none h-20 text-sm text-gray-900 resize-none transition-all duration-200"
+                                    placeholder="Copyright information..."
+                                ></textarea>
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Description</label>
+                                <textarea
+                                    value={metadata.description}
+                                    onChange={e => onChange('description', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none h-24 text-sm text-gray-900 resize-none transition-all duration-200"
+                                    placeholder="Book description..."
+                                ></textarea>
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Namespace Type</label>
+                                <select
+                                    value={metadata.namespace}
+                                    onChange={e => onChange('namespace', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                >
+                                    <option value="nordic">Nordic / Accessible (Default)</option>
+                                    <option value="standard">Standard IDPF</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">EPUB Version</label>
+                                <select
+                                    value={metadata.epubVersion}
+                                    onChange={e => onChange('epubVersion', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                >
+                                    <option value="3.0">EPUB 3</option>
+                                    <option value="2.0">EPUB 2</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label className="block text-[10px] font-bold text-gray-700 uppercase tracking-wider mb-2">Cover XHTML Name</label>
+                                <input
+                                    type="text"
+                                    value={metadata.coverPageName}
+                                    onChange={e => onChange('coverPageName', e.target.value)}
+                                    className="w-full border border-gray-300 bg-white rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary outline-none text-gray-900 text-sm transition-all duration-200"
+                                    placeholder="Optional: cover.xhtml or copertina.xhtml"
+                                />
+                            </div>
+                        </div>
+
+                        <div className="p-4 border-t border-gray-200 flex justify-end gap-3 bg-brand-light-gray shrink-0">
+                            <button onClick={onClose} className="px-4 py-2.5 bg-white border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 font-medium text-sm transition-all duration-200">
+                                Close
+                            </button>
+                            <button onClick={onClose} className="px-4 py-2.5 bg-brand-primary text-white rounded-lg hover:bg-brand-primary-dark font-semibold shadow-lg text-sm transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]">
+                                Save
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            );
+        };
+
+        // --- Main App ---
+
+        const App = () => {
+            const [pdfDoc, setPdfDoc] = useState(null);
+            const [fileUrl, setFileUrl] = useState(null);
+            const [fileName, setFileName] = useState("Untitled");
+            const [htmlZipUrl, setHtmlZipUrl] = useState(null);
+
+            // Raw Pages from PDF
+            const [rawPages, setRawPages] = useState([]);
+
+            // Structured Sections
+            const [sections, setSections] = useState([]);
+
+            const [activeSectionId, setActiveSectionId] = useState(null);
+            const [activePageIndex, setActivePageIndex] = useState(0); // 0-indexed relative to PDF
+            const [pageInput, setPageInput] = useState('1');
+
+            const [loading, setLoading] = useState(false);
+            const [downloadUrl, setDownloadUrl] = useState(null);
+            const [downloadName, setDownloadName] = useState(null);
+            const [zoom, setZoom] = useState(0.75);
+            const [pdfZoom, setPdfZoom] = useState(1.0);
+
+
+            // Progress tracking
+            const [progress, setProgress] = useState(null);
+            const [progressTick, setProgressTick] = useState(0);
+            const [sessionId, setSessionId] = useState(null);
+            const [language, setLanguage] = useState('auto'); // Auto-detect language via LLM
+            const [aiMode, setAiMode] = useState(false); // Enable LLM-based smart features
+
+            // Metadata State
+            const [metadata, setMetadata] = useState({
+                title: "",
+                subtitle: "",
+                creator: "",
+                creatorFileAs: "",
+                creatorRole: "aut",
+                additionalCreators: "",
+                contributors: "",
+                publisher: "",
+                rights: "",
+                identifier: "",
+                isbnPrint: "",
+                isbnEbook: "",
+                edition: "",
+                publicationYear: "",
+                language: "",
+                source: "",
+                date: new Date().toISOString().split('T')[0],
+                description: "",
+                namespace: "nordic",
+                epubVersion: "3.0",
+                coverPageName: ""
+            });
+            const [showMetadata, setShowMetadata] = useState(false);
+
+            // Editor mode: 'simple' (contentEditable) or 'html' (raw HTML textarea)
+            const [editorMode, setEditorMode] = useState('simple');
+
+            // --- Full XHTML helpers (mirrors backend get_section_attributes + EPUB template) ---
+            const getSectionAttributes = (title, sectionType, sectionId) => {
+                const tl = (title || '').toLowerCase();
+                let epubType = 'chapter', role = 'doc-chapter';
+                const map = [
+                    [['cover'], 'cover', 'doc-cover'],
+                    [['toc', 'table of contents'], 'toc', 'doc-toc'],
+                    [['preface'], 'preface', 'doc-preface'],
+                    [['introduction'], 'introduction', 'doc-introduction'],
+                    [['prologue'], 'prologue', 'doc-prologue'],
+                    [['epilogue'], 'epilogue', 'doc-epilogue'],
+                    [['foreword'], 'foreword', 'doc-foreword'],
+                    [['appendix'], 'appendix', 'doc-appendix'],
+                    [['bibliography'], 'bibliography', 'doc-bibliography'],
+                    [['glossary'], 'glossary', 'doc-glossary'],
+                    [['index'], 'index', 'doc-index'],
+                    [['abstract'], 'abstract', 'doc-abstract'],
+                    [['acknowledgments', 'acknowledgements'], 'acknowledgments', 'doc-acknowledgments'],
+                    [['colophon'], 'colophon', 'doc-colophon'],
+                    [['copyright'], 'copyright-page', 'doc-copyright'],
+                    [['dedication'], 'dedication', 'doc-dedication'],
+                    [['part'], 'part', 'doc-part'],
+                ];
+                for (const [keywords, et, r] of map) {
+                    if (keywords.some(k => tl.includes(k))) { epubType = et; role = r; break; }
+                }
+                return { id: sectionId, epubType, role };
+            };
+
+            const injectBodyContent = (fullXhtml, bodyContent) => {
+                if (!fullXhtml || bodyContent == null) return fullXhtml;
+                if (/<section[^>]*>/i.test(fullXhtml)) {
+                    return fullXhtml.replace(/(<section[^>]*>)([\s\S]*?)(<\/section>)/i, (match, p1, p2, p3) => `${p1}\n${bodyContent}\n${p3}`);
+                }
+                if (/<body[^>]*>/i.test(fullXhtml)) {
+                    return fullXhtml.replace(/(<body[^>]*>)([\s\S]*?)(<\/body>)/i, (match, p1, p2, p3) => `${p1}\n${bodyContent}\n${p3}`);
+                }
+                return fullXhtml;
+            };
+
+            const buildFullXhtml = (section) => {
+                if (!section) return '';
+                const lang = language ? language.split(/[-_]/)[0] : 'en';
+                const ns = metadata.namespace || 'nordic';
+                const xmlnsAttrs = ns === 'nordic'
+                    ? `xmlns:nordic="http://www.mtm.se/epub/" xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" epub:prefix="z3998: http://www.daisy.org/z3998/2012/vocab/structure/#" xml:lang="${lang}" lang="${lang}"`
+                    : `xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" epub:prefix="z3998: http://www.daisy.org/z3998/2012/vocab/structure/#" lang="${lang}" xml:lang="${lang}"`;
+
+                const chapterId = section.title.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '') || 'section';
+                const attrs = getSectionAttributes(section.title, section.type, chapterId);
+
+                let bodyContent = section.content;
+                if (!bodyContent) {
+                    const startIndex = section.startPage - 1;
+                    const endIndex = section.endPage - 1;
+                    bodyContent = rawPages.slice(startIndex, endIndex + 1).map(p => p.content).join('');
+                }
+
+                return `<?xml version='1.0' encoding='utf-8'?>\n<!DOCTYPE html>\n<html ${xmlnsAttrs}>\n<head>\n  <title>${section.title || ''}</title>\n  <link href="Styles/styles.css" rel="stylesheet" type="text/css"/>\n</head>\n<body>\n<section aria-labelledby="${chapterId}_h1" epub:type="${attrs.epubType}" id="${attrs.id}" role="${attrs.role}">\n${bodyContent}\n</section>\n</body>\n</html>`;
+            };
+
+            const extractBodyContent = (fullXhtml) => {
+                // Extract content inside <section>...</section>
+                const sectionMatch = fullXhtml.match(/<section[^>]*>([\s\S]*?)<\/section>/i);
+                if (sectionMatch) return sectionMatch[1].trim();
+                // Fallback: extract content inside <body>...</body>
+                const bodyMatch = fullXhtml.match(/<body[^>]*>([\s\S]*?)<\/body>/i);
+                if (bodyMatch) return bodyMatch[1].trim();
+                // Last resort: return as-is
+                return fullXhtml;
+            };
+
+            // Refs
+            const canvasRef = useRef(null);
+            const editorRef = useRef(null);
+            const htmlTextareaRef = useRef(null);
+            const scrollContainerRef = useRef(null);
+            const [localHtml, setLocalHtml] = useState('');
+            const pdfContainerRef = useRef(null);
+
+            // Init Icons
+            useEffect(() => {
+                lucide.createIcons();
+            });
+
+            // Progress tracking
+            useEffect(() => {
+                if (!sessionId) return;
+
+                const eventSource = new EventSource(`/api/progress/${sessionId}`);
+
+                eventSource.onmessage = (event) => {
+                    const data = JSON.parse(event.data);
+                    if (data.heartbeat) return; // Ignore heartbeats
+
+                    setProgress(data);
+
+                    // Clear progress when complete, error, or cancelled
+                    if (data.stage === 'complete' || data.stage === 'error' || data.stage === 'cancelled') {
+                        setTimeout(() => {
+                            setProgress(null);
+                            if (data.stage !== 'complete') {
+                                setSessionId(null);
+                            }
+                        }, 2000); // Show completion for 2 seconds
+                    }
+                };
+
+                eventSource.onerror = (error) => {
+                    console.error('Progress tracking error:', error);
+                    eventSource.close();
+                };
+
+                return () => {
+                    eventSource.close();
+                };
+            }, [sessionId]);
+
+            useEffect(() => {
+                if (!progress || progress.stage === 'complete' || progress.stage === 'error' || progress.stage === 'cancelled') {
+                    return;
+                }
+
+                const interval = setInterval(() => {
+                    setProgressTick(tick => tick + 1);
+                }, 1200);
+
+                return () => clearInterval(interval);
+            }, [progress]);
+
+            // --- PDF Rendering Logic ---
+            const renderPage = useCallback(async (pageNum) => {
+                if (!pdfDoc || !canvasRef.current) return;
+
+                try {
+                    const page = await pdfDoc.getPage(pageNum);
+                    // Use pdfZoom for rendering scale. Standard baseline is 1.5 for crispness.
+                    const viewport = page.getViewport({ scale: 1.5 * pdfZoom });
+                    const canvas = canvasRef.current;
+                    const context = canvas.getContext('2d');
+
+                    canvas.height = viewport.height;
+                    canvas.width = viewport.width;
+
+                    const renderContext = {
+                        canvasContext: context,
+                        viewport: viewport
+                    };
+
+                    await page.render(renderContext).promise;
+                } catch (error) {
+                    console.error("Error rendering PDF page:", error);
+                }
+            }, [pdfDoc, canvasRef, pdfZoom]);
+
+            // Sync View when Active Page Changes or Zoom Changes
+            useEffect(() => {
+                if (pdfDoc && activePageIndex >= 0) {
+                    renderPage(activePageIndex + 1); // PDF.js is 1-indexed
+                }
+
+                // Sync Editor: Switch Section & Scroll
+                if (sections.length > 0) {
+                    // 1. Find which section this page belongs to
+                    const targetSection = sections.find(s =>
+                        (activePageIndex + 1) >= s.startPage && (activePageIndex + 1) <= s.endPage
+                    );
+
+                    if (targetSection) {
+                        // 2. Switch Section if needed
+                        if (targetSection.id !== activeSectionId) {
+                            setActiveSectionId(targetSection.id);
+                        }
+
+                        // 3. Scroll to Page Content (after a brief delay to allow render)
+                        setTimeout(() => {
+                            const pageId = 'page' + activePageIndex;
+                            const element = document.getElementById(pageId);
+                            const container = scrollContainerRef.current;
+
+                            if (element && container) {
+                                // Calculate relative position to scroll container
+                                const containerRect = container.getBoundingClientRect();
+                                const elementRect = element.getBoundingClientRect();
+                                const offset = elementRect.top - containerRect.top;
+
+                                container.scrollTo({
+                                    top: container.scrollTop + offset,
+                                    behavior: 'smooth'
+                                });
+                            }
+                        }, 100);
+                    }
+                }
+            }, [activePageIndex, pdfDoc, renderPage, sections, pdfZoom]);
+
+            useEffect(() => {
+                if (activeSectionId && sections.length > 0) {
+                    const section = sections.find(s => s.id === activeSectionId);
+                    if (section) {
+                        let contentToRender = section.content;
+                        if (!contentToRender) {
+                            const startIndex = section.startPage - 1;
+                            const endIndex = section.endPage - 1;
+                            contentToRender = rawPages.slice(startIndex, endIndex + 1)
+                                .map(p => p.content)
+                                .join('');
+                        }
+
+                        if (editorRef.current && editorMode === 'simple') {
+                            editorRef.current.innerHTML = contentToRender;
+                        }
+
+                        if (editorMode === 'html') {
+                            // Sync localHtml with the section content if simple mode changed it,
+                            // or if we just switched to/from another section.
+                            let xhtml = section.fullXhtml;
+                            if (!xhtml) {
+                                xhtml = buildFullXhtml({ ...section, content: contentToRender });
+                            } else {
+                                xhtml = injectBodyContent(xhtml, contentToRender) || xhtml;
+                            }
+                            setLocalHtml(xhtml);
+                        }
+                    }
+                }
+            }, [activeSectionId, editorMode]);
+
+            // Update page input when page changes
+            useEffect(() => {
+                setPageInput((activePageIndex + 1).toString());
+            }, [activePageIndex]);
+
+            // --- Logic Helpers ---
+
+            const handleSplit = () => {
+                const splitAtPage = activePageIndex + 1; // 1-based
+                let splitOccurred = false;
+
+                const newSections = [];
+
+                for (const section of sections) {
+                    if (splitAtPage > section.startPage && splitAtPage <= section.endPage) {
+                        // Split within a section
+                        const firstHalf = {
+                            ...section,
+                            endPage: splitAtPage - 1,
+                            content: null
+                        };
+
+                        const secondHalf = {
+                            id: crypto.randomUUID(),
+                            title: `Section ${splitAtPage}`,
+                            type: section.type,
+                            startPage: splitAtPage,
+                            endPage: section.endPage,
+                            content: null
+                        };
+
+                        newSections.push(firstHalf, secondHalf);
+                        splitOccurred = true;
+
+                        // Update active section to the new one
+                        setTimeout(() => setActiveSectionId(secondHalf.id), 0);
+                    } else if (splitAtPage === section.startPage && section.endPage > section.startPage) {
+                        // Split at the start page of a multi-page section (e.g., copyright)
+                        // Create a single-page section for this page and push the rest forward
+                        const firstPage = {
+                            id: crypto.randomUUID(),
+                            title: `Section ${splitAtPage}`,
+                            type: section.type,
+                            startPage: splitAtPage,
+                            endPage: splitAtPage,
+                            content: null
+                        };
+
+                        const rest = {
+                            ...section,
+                            id: crypto.randomUUID(),
+                            startPage: splitAtPage + 1,
+                            content: null
+                        };
+
+                        newSections.push(firstPage, rest);
+                        splitOccurred = true;
+                        setTimeout(() => setActiveSectionId(firstPage.id), 0);
+                    } else {
+                        newSections.push(section);
+                    }
+                }
+
+                if (!splitOccurred) {
+                    alert("Cannot split here. Go to a page in the middle of a section, or to the first page of a multi-page section.");
+                } else {
+                    // Renumber section titles
+                    const renumbered = newSections.map((s, idx) => ({
+                        ...s,
+                        title: `${String(idx + 1).padStart(3, '0')}_${s.title.replace(/^\d{3}_/, '')}`
+                    }));
+                    setSections(renumbered);
+                    setDownloadUrl(null);
+                }
+            };
+
+            const handleFileUpload = async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+
+                setLoading(true);
+                setProgressTick(0);
+                setFileName(file.name.replace('.pdf', ''));
+
+                // Generate session ID and start progress tracking immediately
+                const newSessionId = crypto.randomUUID();
+                setSessionId(newSessionId);
+
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('session_id', newSessionId);
+                formData.append('performance_mode', 'true');
+                formData.append('semantic_tagging', 'false');
+                formData.append('language', language);
+                formData.append('ai_mode', aiMode);
+
+                try {
+                    // Step 1: Upload file and start processing
+                    const res = await fetch('/api/upload', {
+                        method: 'POST',
+                        body: formData,
+                        credentials: 'include'
+                    });
+                    const data = await res.json();
+
+                    if (data.error) throw new Error(data.error);
+
+                    // Step 2: Poll for completion
+                    if (data.status === 'processing') {
+                        const pollInterval = setInterval(async () => {
+                            try {
+                                const statusRes = await fetch(`/api/status/${newSessionId}`, {
+                                    credentials: 'include'
+                                });
+                                const statusData = await statusRes.json();
+
+                                if (statusData.status === 'complete') {
+                                    clearInterval(pollInterval);
+
+                                    // Load PDF for Viewer
+                                    const loadingTask = pdfjsLib.getDocument(statusData.url);
+                                    const pdf = await loadingTask.promise;
+                                    setPdfDoc(pdf);
+                                    setFileUrl(statusData.url);
+
+                                    // Set Data
+                                    setRawPages(statusData.structure);
+                                    
+                                    // Update language from auto-detection
+                                    if (statusData.detected_language) {
+                                        setLanguage(statusData.detected_language);
+                                    }
+
+                                    // Process Sections with IDs
+                                    const processedSections = statusData.suggested_sections.map((s, idx) => ({
+                                        ...s,
+                                        id: crypto.randomUUID(),
+                                        title: `${String(idx + 1).padStart(3, '0')}_${s.title}`,
+                                        content: null // Content will be pulled from rawPages on demand
+                                    }));
+                                    setSections(processedSections);
+
+                                    if (processedSections.length > 0) {
+                                        setActiveSectionId(processedSections[0].id);
+                                    }
+
+                                    if (statusData.html_zip_url) {
+                                        setHtmlZipUrl(statusData.html_zip_url);
+                                    }
+
+                                    setLoading(false);
+                                } else if (statusData.status === 'cancelled') {
+                                    clearInterval(pollInterval);
+                                    setProgress({ stage: 'cancelled', percentage: 0, message: 'Processing cancelled' });
+                                    setTimeout(() => { setProgress(null); setSessionId(null); }, 2000);
+                                    setLoading(false);
+                                } else if (statusData.status === 'error') {
+                                    clearInterval(pollInterval);
+                                    setLoading(false);
+                                    alert('Processing failed: ' + (statusData.error || 'Unknown error'));
+                                }
+                                // Otherwise keep polling
+                            } catch (pollErr) {
+                                clearInterval(pollInterval);
+                                setLoading(false);
+                                console.error('Polling error:', pollErr);
+                            }
+                        }, 1000); // Poll every second
+                    } else {
+                        // Fallback for immediate response (shouldn't happen with new async code)
+                        const loadingTask = pdfjsLib.getDocument(data.url);
+                        const pdf = await loadingTask.promise;
+                        setPdfDoc(pdf);
+                        setFileUrl(data.url);
+                        setRawPages(data.structure);
+                        
+                        // Update language from auto-detection
+                        if (data.detected_language) {
+                            setLanguage(data.detected_language);
+                        }
+
+                        const processedSections = data.suggested_sections.map((s, idx) => ({
+                            ...s,
+                            id: crypto.randomUUID(),
+                            title: `${String(idx + 1).padStart(3, '0')}_${s.title}`,
+                            content: null
+                        }));
+                        setSections(processedSections);
+
+                        if (processedSections.length > 0) {
+                            setActiveSectionId(processedSections[0].id);
+                        }
+                        setLoading(false);
+                    }
+
+                } catch (err) {
+                    console.error(err);
+
+                    // Check if this was a cancellation
+                    if (progress && progress.stage === 'cancelled') {
+                        alert("Processing was cancelled.");
+                    } else {
+                        alert("Upload failed: " + err.message);
+                    }
+
+                    setProgress(null);
+                    setSessionId(null);
+                    setLoading(false);
+                }
+            };
+
+            // Drag and drop upload handler
+            const handleDrop = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                const file = e.dataTransfer.files[0];
+                if (!file || !file.name.toLowerCase().endsWith('.pdf')) {
+                    alert('Please drop a PDF file.');
+                    return;
+                }
+                handleFileUpload({ target: { files: [file] } });
+            };
+
+            const handleDragOver = (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+            };
+
+            const handleMerge = (index) => {
+                if (index <= 0) return;
+
+                setSections(prev => {
+                    const prevSection = prev[index - 1];
+                    const currSection = prev[index];
+
+                    const mergedSection = {
+                        ...prevSection,
+                        endPage: currSection.endPage,
+                        content: null // Reset content to re-merge raw pages
+                    };
+
+                    const newSections = [...prev];
+                    newSections.splice(index - 1, 2, mergedSection);
+
+                    // Renumber section titles after merge
+                    const renumbered = newSections.map((s, idx) => ({
+                        ...s,
+                        title: `${String(idx + 1).padStart(3, '0')}_${s.title.replace(/^\d{3}_/, '')}`
+                    }));
+
+                    setActiveSectionId(mergedSection.id);
+                    setDownloadUrl(null);
+                    return renumbered;
+                });
+            };
+
+            const handleRename = (id, newTitle) => {
+                setSections(prev => {
+                    // First, update the renamed section's title
+                    const updated = prev.map(s => s.id === id ? { ...s, title: newTitle } : s);
+                    // Re-apply numeric prefixes after rename to keep numbering consistent
+                    return updated.map((s, idx) => ({
+                        ...s,
+                        title: `${String(idx + 1).padStart(3, '0')}_${s.title.replace(/^\d{3}_/, '')}`
+                    }));
+                });
+                setDownloadUrl(null);
+            };
+
+            const handleTypeChange = (id, newType) => {
+                setSections(prev => prev.map(s => s.id === id ? { ...s, type: newType } : s));
+                setDownloadUrl(null);
+            };
+
+            const handleEditorInput = (e) => {
+                const newContent = e.target.innerHTML;
+                setSections(prev => prev.map(s => s.id === activeSectionId ? { ...s, content: newContent } : s));
+                setDownloadUrl(null);
+            };
+
+            const handleHtmlInput = (e) => {
+                setLocalHtml(e.target.value);
+                setDownloadUrl(null);
+            };
+
+            const toggleEditorMode = () => {
+                const section = sections.find(s => s.id === activeSectionId);
+                if (!section) return;
+
+                if (editorMode === 'simple') {
+                    // Switching to HTML mode
+                    const currentContent = editorRef.current ? editorRef.current.innerHTML : (section.content || '');
+                    let xhtml = section.fullXhtml;
+
+                    if (!xhtml) {
+                        xhtml = buildFullXhtml({ ...section, content: currentContent });
+                    } else {
+                        xhtml = injectBodyContent(xhtml, currentContent) || xhtml;
+                    }
+
+                    // Update main state before switching to ensure continuity
+                    setSections(prev => prev.map(s => s.id === activeSectionId ? { ...s, content: currentContent, fullXhtml: xhtml } : s));
+
+                    setLocalHtml(xhtml);
+                    setEditorMode('html');
+                } else {
+                    // Switching to simple mode
+                    const bodyContent = extractBodyContent(localHtml);
+                    setSections(prev => prev.map(s => s.id === activeSectionId ? {
+                        ...s,
+                        content: bodyContent,
+                        fullXhtml: localHtml
+                    } : s));
+
+                    // The useEffect will handle updating editorRef.current.innerHTML
+                    setEditorMode('simple');
+                }
+            };
+
+            const handleExecCommand = (command, value = null) => {
+                if (editorRef.current) editorRef.current.focus();
+                // Handle list and blockquote commands with custom logic for reliability
+                if (command === 'insertUnorderedList') {
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0) {
+                        const range = sel.getRangeAt(0);
+                        const container = range.commonAncestorContainer;
+                        const block = container.nodeType === 3 ? container.parentElement : container;
+                        const existingList = block.closest ? block.closest('ul') : null;
+                        if (existingList) {
+                            // Unwrap list
+                            const items = Array.from(existingList.querySelectorAll('li'));
+                            const frag = document.createDocumentFragment();
+                            items.forEach(li => {
+                                const p = document.createElement('p');
+                                p.innerHTML = li.innerHTML;
+                                frag.appendChild(p);
+                            });
+                            existingList.parentNode.replaceChild(frag, existingList);
+                        } else {
+                            document.execCommand('insertUnorderedList', false, null);
+                        }
+                    } else {
+                        document.execCommand('insertUnorderedList', false, null);
+                    }
+                } else if (command === 'insertOrderedList') {
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0) {
+                        const range = sel.getRangeAt(0);
+                        const container = range.commonAncestorContainer;
+                        const block = container.nodeType === 3 ? container.parentElement : container;
+                        const existingList = block.closest ? block.closest('ol') : null;
+                        if (existingList) {
+                            const items = Array.from(existingList.querySelectorAll('li'));
+                            const frag = document.createDocumentFragment();
+                            items.forEach(li => {
+                                const p = document.createElement('p');
+                                p.innerHTML = li.innerHTML;
+                                frag.appendChild(p);
+                            });
+                            existingList.parentNode.replaceChild(frag, existingList);
+                        } else {
+                            document.execCommand('insertOrderedList', false, null);
+                        }
+                    } else {
+                        document.execCommand('insertOrderedList', false, null);
+                    }
+                } else if (command === 'formatBlock' && value === 'BLOCKQUOTE') {
+                    const sel = window.getSelection();
+                    if (sel && sel.rangeCount > 0) {
+                        const range = sel.getRangeAt(0);
+                        const container = range.commonAncestorContainer;
+                        const block = container.nodeType === 3 ? container.parentElement : container;
+                        const existingBq = block.closest ? block.closest('blockquote') : null;
+                        if (existingBq) {
+                            // Unwrap blockquote
+                            const frag = document.createDocumentFragment();
+                            while (existingBq.firstChild) frag.appendChild(existingBq.firstChild);
+                            existingBq.parentNode.replaceChild(frag, existingBq);
+                        } else {
+                            document.execCommand('formatBlock', false, 'BLOCKQUOTE');
+                        }
+                    } else {
+                        document.execCommand('formatBlock', false, 'BLOCKQUOTE');
+                    }
+                } else {
+                    document.execCommand(command, false, value);
+                }
+                if (editorRef.current) {
+                    handleEditorInput({ target: editorRef.current });
+                }
+            };
+
+            const handleCancel = async (sessionId) => {
+                try {
+                    await fetch(`/api/cancel/${sessionId}`, {
+                        method: 'POST',
+                        credentials: 'include'
+                    });
+                    setProgress(prev => prev ? { ...prev, stage: 'cancelled', message: 'Processing cancelled' } : null);
+                } catch (err) {
+                    console.error('Cancel failed:', err);
+                }
+            };
+
+            const buildPayloadSections = () => sections.map(section => {
+                let finalContent = section.content;
+                let finalXhtml = section.fullXhtml;
+
+                if (editorMode === 'simple' && section.id === activeSectionId && editorRef.current) {
+                    finalContent = editorRef.current.innerHTML;
+                } else if (editorMode === 'html' && section.id === activeSectionId) {
+                    finalXhtml = localHtml;
+                    finalContent = extractBodyContent(localHtml);
+                }
+
+                if (!finalContent) {
+                    const startIndex = section.startPage - 1;
+                    const endIndex = section.endPage - 1;
+                    finalContent = rawPages.slice(startIndex, endIndex + 1)
+                        .map(p => p.content)
+                        .join('');
+                }
+
+                if (!finalXhtml) {
+                    finalXhtml = buildFullXhtml({ ...section, content: finalContent });
+                } else if (!(editorMode === 'html' && section.id === activeSectionId)) {
+                    finalXhtml = injectBodyContent(finalXhtml, finalContent) || finalXhtml;
+                }
+
+                return {
+                    title: section.title,
+                    type: section.type,
+                    content: finalContent,
+                    fullXhtml: finalXhtml
+                };
+            });
+
+            const handleGenerate = async () => {
+                setLoading(true);
+
+                try {
+                    const payloadSections = buildPayloadSections();
+                    const res = await fetch('/api/generate-epub', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            title: fileName,
+                            sections: payloadSections,
+                            filename: fileUrl ? fileUrl.split('/').pop() : '',
+                            language: language,
+                            session_id: sessionId,  // Pass session_id for cancellation support
+                            metadata: { // Send metadata overrides
+                                ...metadata,
+                                // If title/language are empty in metadata, fallback to main state
+                                title: metadata.title || fileName,
+                                language: metadata.language || language
+                            }
+                        })
+                    });
+
+                    // Check if request was cancelled (status 499)
+                    if (res.status === 499) {
+                        alert("EPUB generation was cancelled.");
+                        return;
+                    }
+
+                    const data = await res.json();
+                    if (data.download_url) {
+                        setDownloadUrl(data.download_url);
+                        setDownloadName(data.download_name || null);
+                        if (Array.isArray(data.warnings) && data.warnings.length > 0) {
+                            console.warn('EPUB warnings:', data.warnings);
+                        }
+                    } else if (data.error) {
+                        alert("Generation failed: " + data.error);
+                    }
+                } catch (err) {
+                    alert("Generation failed: " + err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            const handleDownload = () => {
+                if (!downloadUrl) return;
+
+                // Force download using fetch and blob
+                fetch(downloadUrl, {
+                    credentials: 'include'
+                })
+                    .then(response => {
+                        if (!response.ok) throw new Error('Download failed');
+                        return response.blob();
+                    })
+                    .then(blob => {
+                        const url = window.URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.style.display = 'none';
+                        a.href = url;
+                        a.download = downloadName || (fileName + '.epub');
+                        document.body.appendChild(a);
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                        document.body.removeChild(a);
+                    })
+                    .catch(err => {
+                        console.error('Download error:', err);
+                        alert('Download failed. Please try again.');
+                    });
+            };
+
+            const handleGenerateHtmlZip = async () => {
+                setLoading(true);
+
+                try {
+                    const payloadSections = buildPayloadSections();
+                    const zipRes = await fetch('/api/generate-html-zip', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        credentials: 'include',
+                        body: JSON.stringify({
+                            title: fileName,
+                            sections: payloadSections,
+                            session_id: sessionId
+                        })
+                    });
+                    if (!zipRes.ok) {
+                        const errorMsg = await zipRes.text();
+                        throw new Error(errorMsg || 'Failed to download HTML zip');
+                    }
+
+                    const blob = await zipRes.blob();
+                    const url = window.URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.style.display = 'none';
+                    a.href = url;
+                    a.download = `${fileName || 'converted_book'}.zip`;
+                    document.body.appendChild(a);
+                    a.click();
+                    window.URL.revokeObjectURL(url);
+                    document.body.removeChild(a);
+                } catch (err) {
+                    alert("Download failed: " + err.message);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            // Navigation
+            const prevPage = () => setActivePageIndex(p => Math.max(0, p - 1));
+            const nextPage = () => setActivePageIndex(p => Math.min((rawPages.length || 1) - 1, p + 1));
+
+            // --- Render ---
+
+            return (
+                <div className="flex flex-col app-shell">
+                    {/* Header */}
+                    <header className="bg-white border-b border-gray-200 p-4 flex justify-between items-center gap-4 flex-wrap shadow-sm z-10 shrink-0">
+                        <div className="flex items-center gap-3 min-w-0">
+                            <img src="/static/assets/pdftoepub.svg" alt="PDF to ePUB" className="h-10 w-auto" />
+                        </div>
+
+                        <div className="flex gap-3 items-center flex-wrap justify-end">
+                            {/* Auto-detected Language Badge */}
+                            {language && language !== 'auto' && (
+                                <div className="flex items-center bg-gray-50 rounded-lg px-3 py-2 border border-gray-200" title="Auto-detected document language">
+                                    <i data-lucide="languages" width="16" className="text-brand-primary mr-2"></i>
+                                    <span className="text-sm font-medium text-gray-700">{language}</span>
+                                </div>
+                            )}
+
+                            {downloadUrl && (
+                                <button
+                                    onClick={handleDownload}
+                                    className="flex items-center gap-2 bg-green-600 hover:bg-green-500 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] text-white"
+                                >
+                                    <i data-lucide="download" width="18"></i> Download EPUB
+                                </button>
+                            )}
+
+                            {/* Metadata Button */}
+                            <button
+                                onClick={() => setShowMetadata(true)}
+                                className="bg-gray-50 hover:bg-gray-100 text-gray-700 hover:text-gray-900 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 flex items-center gap-2 border border-gray-200"
+                                title="Edit Metadata"
+                            >
+                                <i data-lucide="file-json" width="18"></i> Metadata
+                            </button>
+
+                            {/* AI Mode Checkbox */}
+                            <label className="flex items-center gap-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-lg cursor-pointer text-sm font-medium text-gray-700 transition-all duration-200" title="Enable AI for smart layout detection">
+                                <input 
+                                    type="checkbox" 
+                                    className="h-4 w-4 text-brand-primary border-gray-300 rounded focus:ring-brand-primary cursor-pointer"
+                                    checked={aiMode}
+                                    onChange={(e) => setAiMode(e.target.checked)}
+                                />
+                                AI Mode
+                            </label>
+
+                            <label className={`flex items-center gap-2 px-4 py-2 rounded-lg cursor-pointer text-sm font-semibold transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] text-white bg-brand-primary hover:bg-brand-primary-dark`} title="Upload PDF to begin">
+                                <i data-lucide="upload" width="18"></i> {loading ? 'Processing...' : 'Upload PDF'}
+                                <input type="file" accept=".pdf" onChange={handleFileUpload} className="hidden" disabled={loading} />
+                            </label>
+
+                            {sections.length > 0 && (
+                                <button onClick={handleGenerateHtmlZip} disabled={loading} className="flex items-center gap-2 bg-green-600 hover:bg-green-500 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] text-white whitespace-nowrap">
+                                    <i data-lucide="file-archive" width="18"></i> Download HTML
+                                </button>
+                            )}
+                            
+                            {sections.length > 0 && (
+                                <button onClick={handleGenerate} disabled={loading} className="bg-purple-600 hover:bg-purple-500 px-4 py-2 rounded-lg text-sm font-semibold transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] text-white">
+                                    {downloadUrl ? 'Regenerate EPUB' : 'Generate EPUB'}
+                                </button>
+                            )}
+
+                            <a href="/api/logout" className="text-gray-500 hover:text-brand-primary transition-all duration-200 p-2" title="Logout">
+                                <i data-lucide="log-out" width="22"></i>
+                            </a>
+                        </div>
+                    </header>
+
+                    {/* Progress Bar */}
+                    {progress && (
+                        <div className="compact-progress-shell px-6 py-3">
+                            <div className="flex items-center gap-4">
+                                <div className="flex-1 min-w-0">
+                                    <div className="flex items-center justify-between gap-4 mb-2">
+                                        <div className="min-w-0">
+                                            <p className="text-sm font-semibold text-gray-800 truncate">
+                                                {getUnifiedProgressTitle(progress)}
+                                            </p>
+                                            <p className="text-xs uppercase progress-techline text-brand-primary-dark font-mono truncate" style={{ opacity: 0.9 }}>
+                                                {getUnifiedProgressDetail(progress, progressTick)}
+                                            </p>
+                                        </div>
+                                        <span className="text-sm text-brand-primary-dark font-semibold font-mono shrink-0">
+                                            {progress.percentage}%
+                                        </span>
+                                    </div>
+                                    <div className="brand-progress-track">
+                                        <div
+                                            className="brand-progress-fill"
+                                            style={{
+                                                width: `${progress.percentage}%`,
+                                                background: progress.stage === 'error'
+                                                    ? 'linear-gradient(90deg, #f87171 0%, #dc2626 100%)'
+                                                    : progress.stage === 'cancelled'
+                                                        ? 'linear-gradient(90deg, #9ca3af 0%, #6b7280 100%)'
+                                                        : progress.stage === 'complete'
+                                                            ? 'linear-gradient(90deg, #34d399 0%, #059669 100%)'
+                                                            : undefined
+                                            }}
+                                        ></div>
+                                    </div>
+                                </div>
+                                {progress.stage !== 'complete' && progress.stage !== 'error' && progress.stage !== 'cancelled' && (
+                                    <button
+                                        onClick={() => handleCancel(sessionId)}
+                                        className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] shrink-0"
+                                    >
+                                        Cancel
+                                    </button>
+                                )}
+                            </div>
+                        </div>
+                    )}
+
+                    {/* Workspace */}
+                    <div className="workspace-shell flex flex-1 overflow-hidden min-h-0 min-w-0">
+
+                        {/* Sidebar */}
+                        <aside className="sidebar-pane w-80 bg-white border-r border-gray-200 flex flex-col shrink-0 shadow-sm">
+                            <div className="p-4 bg-brand-light-gray border-b border-gray-200 text-xs font-bold text-gray-700 uppercase tracking-wider flex justify-between items-center">
+                                <span>Book Structure</span>
+                                <span className="text-[10px] bg-white px-2 py-1 rounded-md text-brand-primary-dark font-semibold border border-gray-200">{sections.length} Sections</span>
+                            </div>
+                            <div className="flex-1 overflow-y-auto">
+                                {['frontmatter', 'bodymatter', 'backmatter'].map(type => {
+                                    const typeSections = sections.filter(s => s.type === type);
+                                    const label = type === 'frontmatter' ? 'Front Matter' : type === 'bodymatter' ? 'Body Matter' : 'Back Matter';
+                                    const bgClass = type === 'frontmatter' ? 'bg-purple-50 text-purple-700 border-purple-100' : type === 'bodymatter' ? 'bg-brand-primary-lighter text-brand-primary-dark border-brand-primary/20' : 'bg-orange-50 text-orange-700 border-orange-100';
+
+                                    return (
+                                        <div key={type} className="border-b border-gray-200">
+                                            <div className={`px-4 py-3 text-xs font-bold uppercase tracking-wider ${bgClass} flex justify-between items-center sticky top-0 z-10 border-b`}>
+                                                {label}
+                                                <span className="opacity-70 font-semibold">{typeSections.length}</span>
+                                            </div>
+                                            <div>
+                                                {typeSections.map((section, i) => (
+                                                    <SectionItem
+                                                        key={section.id}
+                                                        section={section}
+                                                        index={sections.indexOf(section)}
+                                                        active={section.id === activeSectionId}
+                                                        onClick={(id) => {
+                                                            setActiveSectionId(id);
+                                                            // Jump PDF to start of section
+                                                            const s = sections.find(sec => sec.id === id);
+                                                            if (s) setActivePageIndex(s.startPage - 1);
+                                                        }}
+                                                        onSplit={handleSplit}
+                                                        onMerge={handleMerge}
+                                                        onRename={handleRename}
+                                                        onTypeChange={handleTypeChange}
+                                                        totalPages={rawPages.length}
+                                                    />
+                                                ))}
+                                                {typeSections.length === 0 && (
+                                                    <div className="p-4 text-center text-gray-400 text-xs italic">
+                                                        No sections in {label}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+                                    );
+                                })}
+
+                                {sections.length === 0 && (
+                                    <div className="p-8 text-center text-gray-400 text-sm">
+                                        <i data-lucide="upload-cloud" width="48" className="mx-auto mb-3 opacity-30"></i>
+                                        <p className="font-medium">Upload a PDF to see the structure here.</p>
+                                    </div>
+                                )}
+                            </div>
+                        </aside>
+
+                        {/* Main Split View */}
+                        <main className="workspace-main flex-1 flex overflow-hidden bg-gray-100 min-w-0 min-h-0">
+
+                            {/* PDF Viewer (Left) */}
+                            <div className="pdf-pane flex-1 border-r border-gray-300 flex flex-col bg-gray-200 relative min-w-0 min-h-0"
+                                onDrop={handleDrop}
+                                onDragOver={handleDragOver}
+                            >
+                                {/* PDF Toolbar */}
+                                <div className="bg-white border-b border-gray-200 px-4 py-2 flex items-center justify-between shadow-sm z-20 shrink-0">
+                                    <div className="flex items-center gap-1.5 bg-gray-100 rounded-lg p-1 border border-gray-200">
+                                        <button onClick={prevPage} className="p-1.5 hover:bg-white hover:shadow-xs rounded-md text-gray-600 transition-all" title="Previous Page"><i data-lucide="chevron-left" width="18"></i></button>
+                                        <div className="flex items-center gap-1 px-2">
+                                            <input 
+                                                type="number" 
+                                                min="1" 
+                                                max={rawPages.length} 
+                                                value={pageInput} 
+                                                onChange={(e) => setPageInput(e.target.value)} 
+                                                onKeyDown={(e) => { if (e.key === 'Enter') { const num = parseInt(e.target.value); if (!isNaN(num) && num >= 1 && num <= rawPages.length) setActivePageIndex(num - 1); } }} 
+                                                onBlur={(e) => { const num = parseInt(e.target.value); if (!isNaN(num) && num >= 1 && num <= rawPages.length) setActivePageIndex(num - 1); }} 
+                                                className="bg-white text-brand-primary text-center w-10 py-0.5 border border-gray-200 rounded text-sm font-bold outline-none focus:border-brand-primary" 
+                                            />
+                                            <span className="text-gray-400 font-medium text-xs">/ {rawPages.length || 0}</span>
+                                        </div>
+                                        <button onClick={nextPage} className="p-1.5 hover:bg-white hover:shadow-xs rounded-md text-gray-600 transition-all" title="Next Page"><i data-lucide="chevron-right" width="18"></i></button>
+                                    </div>
+
+                                    <div className="flex items-center gap-2">
+                                        <div className="flex items-center bg-gray-100 rounded-lg p-1 border border-gray-200">
+                                            <button onClick={() => setPdfZoom(z => Math.max(0.2, z - 0.1))} className="p-1.5 hover:bg-white hover:shadow-xs rounded-md text-gray-600 transition-all" title="Zoom Out"><i data-lucide="minus" width="16"></i></button>
+                                            <span className="text-xs font-mono font-bold text-gray-700 min-w-[3.5rem] text-center">{Math.round(pdfZoom * 100)}%</span>
+                                            <button onClick={() => setPdfZoom(z => Math.min(3.0, z + 0.1))} className="p-1.5 hover:bg-white hover:shadow-xs rounded-md text-gray-600 transition-all" title="Zoom In"><i data-lucide="plus" width="16"></i></button>
+                                        </div>
+                                        <button 
+                                            onClick={() => setPdfZoom(1.0)} 
+                                            className="p-1.5 bg-gray-100 hover:bg-gray-200 border border-gray-200 rounded-lg text-gray-600 transition-all"
+                                            title="Reset Zoom to 100%"
+                                        >
+                                            <i data-lucide="refresh-cw" width="16"></i>
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div className="flex-1 overflow-auto flex items-start justify-center bg-brand-light-gray/50 p-6 relative group" 
+                                     ref={pdfContainerRef}
+                                     style={{ 
+                                         backgroundImage: 'radial-gradient(#e5e7eb 1px, transparent 1px)',
+                                         backgroundSize: '20px 20px'
+                                     }}>
+                                    {pdfDoc ? (
+                                        <div className="relative transition-transform duration-300 ease-out p-1">
+                                            <canvas ref={canvasRef} className="shadow-[0_20px_50px_rgba(0,0,0,0.15)] max-w-full rounded-sm border border-gray-300 bg-white" />
+                                            {/* Decorative indicator lines */}
+                                            <div className="absolute -left-4 top-0 bottom-0 w-[1px] bg-brand-primary/20"></div>
+                                            <div className="absolute -right-4 top-0 bottom-0 w-[1px] bg-brand-primary/20"></div>
+                                        </div>
+                                    ) : (
+                                        <div className="flex flex-col items-center justify-center h-full text-gray-400 text-center animate-pulse">
+                                            <div className="w-20 h-20 bg-white rounded-3xl shadow-sm border border-gray-100 flex items-center justify-center mb-6">
+                                                <i data-lucide="file-text" width="40" className="text-brand-primary opacity-40"></i>
+                                            </div>
+                                            <p className="text-xl font-bold text-gray-700">No PDF Preview</p>
+                                            <p className="text-sm text-gray-500 mt-2 max-w-[240px]">Upload a document to start your professional conversion journey</p>
+                                        </div>
+                                    )}
+
+                                    {/* Split Action Button - overlaid at top of canvas area, just below toolbar */}
+                                    {sections.length > 0 && (
+                                        <div className="absolute top-4 left-1/2 -translate-x-1/2 z-30">
+                                            <button
+                                                onClick={handleSplit}
+                                                className="bg-brand-primary hover:bg-brand-primary-dark text-white px-6 py-2.5 rounded-full shadow-[0_10px_25px_-5px_rgba(239,170,70,0.4)] flex items-center gap-3 text-xs font-bold transition-all duration-300 hover:scale-105 active:scale-95 border-2 border-white/20 backdrop-blur-md opacity-40 hover:opacity-100"
+                                                title={`Split section at page ${activePageIndex + 1}`}
+                                            >
+                                                <i data-lucide="scissors" width="14"></i> Split Section p.{activePageIndex + 1}
+                                            </button>
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+
+                            {/* Editor (Right) */}
+                            <div className="editor-pane flex-1 bg-white flex flex-col relative min-w-0 min-h-0">
+                                {/* Editor Toolbar */}
+                                <div className="bg-brand-light-gray border-b border-gray-200 shrink-0 relative">
+                                    <div className="toolbar-scroll flex items-center gap-1 px-3 py-2 min-w-0">
+                                        {/* Editor Mode Toggle */}
+                                        <div className="flex items-center bg-gray-100 rounded-lg overflow-hidden border border-gray-200 shrink-0">
+                                            <button
+                                                onClick={() => { if (editorMode !== 'simple') toggleEditorMode(); }}
+                                                className={`px-3 py-1.5 text-xs font-bold transition-all duration-200 ${editorMode === 'simple' ? 'bg-brand-primary text-white shadow-sm' : 'text-gray-500 hover:text-gray-900'}`}
+                                                title="Visual preview mode"
+                                            >
+                                                Visual
+                                            </button>
+                                            <button
+                                                onClick={() => { if (editorMode !== 'html') toggleEditorMode(); }}
+                                                className={`px-3 py-1.5 text-xs font-bold transition-all duration-200 ${editorMode === 'html' ? 'bg-brand-primary text-white shadow-sm' : 'text-gray-500 hover:text-gray-900'}`}
+                                                title="Edit raw XHTML source"
+                                            >
+                                                XHTML
+                                            </button>
+                                        </div>
+
+                                        {editorMode === 'simple' && (
+                                            <>
+                                                <div className="w-px h-6 bg-gray-300 mx-1 shrink-0"></div>
+
+                                                {/* Always-visible primary tools */}
+                                                <div className="flex items-center gap-0.5 shrink-0">
+                                                    <ToolbarBtn icon="bold" label="Bold" onClick={() => handleExecCommand('bold')} />
+                                                    <ToolbarBtn icon="italic" label="Italic" onClick={() => handleExecCommand('italic')} />
+                                                    <ToolbarBtn icon="underline" label="Underline" onClick={() => handleExecCommand('underline')} />
+                                                </div>
+
+                                                <div className="w-px h-6 bg-gray-300 mx-1 shrink-0"></div>
+
+                                                {/* Zoom controls - always visible */}
+                                                <div className="flex items-center gap-0.5 shrink-0">
+                                                    <ToolbarBtn icon="zoom-out" label="Zoom Out" onClick={() => setZoom(z => Math.max(0.3, z - 0.1))} />
+                                                    <span className="text-xs text-gray-500 font-mono px-1 min-w-[3rem] text-center">{Math.round(zoom * 100)}%</span>
+                                                    <ToolbarBtn icon="zoom-in" label="Zoom In" onClick={() => setZoom(z => Math.min(2, z + 0.1))} />
+                                                </div>
+
+                                                <div className="w-px h-6 bg-gray-300 mx-1 shrink-0"></div>
+
+                                                {/* More Tools dropdown */}
+                                                <ToolbarMoreMenu handleExecCommand={handleExecCommand} setZoom={setZoom} />
+                                            </>
+                                        )}
+                                        {editorMode === 'html' && (
+                                            <span className="text-xs text-gray-500 font-medium px-2 shrink-0 flex items-center gap-1"><i data-lucide="code" width="14" className="inline"></i>XHTML Source Editor</span>
+                                        )}
+                                    </div>
+                                </div>
+
+                                {/* Editor Surface */}
+                                <div className="flex-1 overflow-auto p-6 relative bg-white" ref={scrollContainerRef}>
+                                    {editorMode === 'simple' ? (
+                                        <div
+                                            ref={editorRef}
+                                            contentEditable={sections.length > 0}
+                                            onInput={handleEditorInput}
+                                            className="editor-content prose max-w-none focus:outline-none text-gray-700"
+                                            style={{ transform: `scale(${zoom})`, transformOrigin: 'top left', width: `${100 / zoom}%` }}
+                                            suppressContentEditableWarning={true}
+                                        >
+                                            <p className="text-gray-400 italic">Select a section to start editing...</p>
+                                        </div>
+                                    ) : (
+                                        <textarea
+                                            ref={htmlTextareaRef}
+                                            value={localHtml}
+                                            onChange={handleHtmlInput}
+                                            className="w-full h-full font-mono text-sm text-gray-800 bg-gray-50 border border-gray-200 rounded-lg p-4 focus:outline-none focus:ring-2 focus:ring-brand-primary/50 focus:border-brand-primary resize-none"
+                                            style={{ minHeight: '100%', tabSize: 2 }}
+                                            spellCheck="false"
+                                            placeholder="Full XHTML source will appear here..."
+                                        />
+                                    )}
+                                </div>
+                            </div>
+
+                        </main>
+                    </div>
+
+                    {/* Metadata Modal */}
+                    <MetadataModal
+                        isOpen={showMetadata}
+                        onClose={() => setShowMetadata(false)}
+                        metadata={metadata}
+                        onChange={(field, value) => setMetadata(prev => ({ ...prev, [field]: value }))}
+                    />
+                </div>
+            );
+        };
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+
+</html>

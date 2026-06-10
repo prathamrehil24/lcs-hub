@@ -1,0 +1,28 @@
+2026-06-10 12:08:27 - app.core.logging - INFO - Logging configured: level=INFO, json=False, file=/app/logs/app.log
+2026-06-10 12:08:27 - app.main - INFO - Starting LCS Hub API...
+2026-06-10 12:08:27 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-06-10 12:08:28 - app.main - INFO - Created default super admin user: admin
+2026-06-10 12:08:28 - app.main - INFO - Service started successfully
+2026-06-10 12:10:21 - app.main - INFO - Shutting down LCS Hub API...
+2026-06-10 12:15:17 - app.core.logging - INFO - Logging configured: level=INFO, json=False, file=/app/logs/app.log
+2026-06-10 12:15:17 - app.main - INFO - Starting LCS Hub API...
+2026-06-10 12:15:17 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-06-10 12:15:17 - app.main - INFO - Created default super admin user: admin
+2026-06-10 12:15:17 - app.main - INFO - Service started successfully
+2026-06-10 12:16:35 - app.main - INFO - Shutting down LCS Hub API...
+2026-06-10 12:17:08 - app.core.logging - INFO - Logging configured: level=INFO, json=False, file=/app/logs/app.log
+2026-06-10 12:17:08 - app.main - INFO - Starting LCS Hub API...
+2026-06-10 12:17:08 - app.main - INFO - Service started successfully
+2026-06-10 12:19:02 - app.core.logging - INFO - Logging configured: level=INFO, json=False, file=/app/logs/app.log
+2026-06-10 12:19:02 - app.main - INFO - Starting LCS Hub API...
+2026-06-10 12:19:02 - app.main - INFO - Service started successfully

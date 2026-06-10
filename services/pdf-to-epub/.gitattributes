@@ -1,0 +1,5 @@
+# Override the HuggingFace LFS tracking inside models/ so that
+# the DocLayout-YOLO weights are stored as plain binary in git.
+# This lets `docker build` (and `git clone`) get the real file without
+# needing git-lfs installed anywhere.
+models/**/*.pt -text -filter -diff -merge

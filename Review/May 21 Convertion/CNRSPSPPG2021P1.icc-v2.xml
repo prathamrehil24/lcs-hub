@@ -1,0 +1,598 @@
+<?xml version='1.0' encoding='utf-8'?>
+<publication xmlns="https://schema.iccsafe.org/book/schema/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:m="http://www.w3.org/1998/Math/MathML" id="CNRSPSPPG2021V1.0" schema-version="1.29.04" schematron-version="BC01.00.07" xsi:schemaLocation="https://schema.iccsafe.org/book/schema/1.0 ../../SchemaDevelopment/Schema2.0/schema/icc-schema.xsd">
+  <volume id="CNRSPSPPG2021V1.0_Vo1">
+    <metadata>
+      <meta name="schematron-ruleset">I-Code</meta>
+      <meta name="title">CodeNotes - 2021 Residential Swimming Pool and Spa Permit and Plan Guidelines</meta>
+      <meta name="edition">2021 Edition</meta>
+      <meta name="parent-document">CNRSPSPPG2021V1.0</meta>
+      <meta name="publication-id">CNRSPSPPG2021V1.0</meta>
+      <meta name="publication-abbrev">CNRSPSPPG</meta>
+      <meta name="year">2021</meta>
+      <meta name="version">Version 1.0</meta>
+      <meta name="output-type">DCP/Evolve</meta>
+      <meta name="date-origin">2026-05-21</meta>
+      <meta name="origin">DCL</meta>
+      <meta name="modified-by">DCL</meta>
+      <meta name="date-updated">2026-05-21</meta>
+    </metadata>
+    <titlegroup>
+      <title>CodeNotes - 2021 Residential Swimming Pool and Spa Permit and Plan Guidelines</title>
+    </titlegroup>
+    <frontmatter id="CNRSPSPPG2021V1.0_Vo1_Fm">
+      <section>
+        <body>
+          <p>
+            <image src="Images/CNRSPSPPG2021P1_Cover.jpg" alt="Cover"/>
+          </p>
+        </body>
+      </section>
+      <copyright-page/>
+    </frontmatter>
+    <body>
+      <level-1 id="CNRSPSPPG2021V1.0_Vo1_Ch01" role="chapter" disp-level="1">
+        <titlegroup>
+          <title>2021 ISPSC® Residential Swimming Pool and Spa Permit &amp; Plan Guidelines</title>
+        </titlegroup>
+        <body>
+          <p>
+            <image src="Images/CNRSPSPPG2021P1_Opener.jpg" alt="Opener"/>
+          </p>
+          <level-2 id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec1" role="legis-section" disp-level="2">
+            <titlegroup>
+              <title>Introduction</title>
+            </titlegroup>
+            <body>
+              <p>The <ICC-publication-ref publication-id="ISPSC2021V1.0">International Swimming Pool and Spa Code</ICC-publication-ref><sup>® </sup> (<ICC-publication-ref publication-id="ISPSC2021V1.0">ISPSC</ICC-publication-ref>) requires construction documents, engineering calculations, diagrams and other such data be submitted in two or more sets with each application for a permit. When the work is of a “minor nature,” either in scope or needed description, the code official may use his or her judgement in determining the need for a detailed description of the work. For example, the construction documents for an onground storable pool could be in the form of the manufacturer's installation instructions. <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch01_Sec106">Section 106</ICC-publication-ref> requires the code official to determine compliance with any state professional registration laws as they apply to the preparation of construction documents. The following information is based on the 2021 <ICC-publication-ref publication-id="ISPSC2021V1.0">ISPSC</ICC-publication-ref> and is provided as a guide for state and local jurisdictions for plan submittals of residential swimming pools and spas.</p>
+            </body>
+          </level-2>
+          <level-2 id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec2" role="legis-section" disp-level="2">
+            <titlegroup>
+              <title>Drawings Submittal</title>
+            </titlegroup>
+            <body>
+              <p>Two (2) copies of the following drawings are required. Drawings must be drawn to scale, dimensioned and of sufficient clarity. Drawings must be submitted along with a completed permit application form.</p>
+            </body>
+          </level-2>
+          <level-2 id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec3" role="legis-section" disp-level="2">
+            <titlegroup>
+              <title>Professional Certification</title>
+            </titlegroup>
+            <body>
+              <p>Depth of the swimming pool should maintain a ratio of 1:1 from the nearest foundation up to a maximum depth of 5&#x2032;0&#x2033; (i.e. for a depth of 5&#x2032;-0&#x2033; the pool must be located 5&#x2032;-0&#x2033; from the nearest foundation) otherwise an engineered drawing should be provided.</p>
+              <figure id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec3_Fig1">
+                <titlegroup>
+                  <label>Figure</label>
+                  <number>1</number>
+                </titlegroup>
+                <mediaobject>
+                  <img src="Images/CNRSPSPPG2021P1_Ch01_Sec3_Fig1.jpg" mime-type="image/jpg" rendition="parent-image" alt="Figure"/>
+                </mediaobject>
+              </figure>
+            </body>
+          </level-2>
+          <level-2 id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec4" role="legis-section" disp-level="2">
+            <titlegroup>
+              <title>Necessary Drawings</title>
+            </titlegroup>
+            <body>
+              <p>The following is a general outline of what items may be required on drawings necessary for plan review. (Building inspections may request additional information.)</p>
+              <ol type="custom">
+                <li>
+                  <label>1.</label>
+                  <p>Site plan shall include all dimensions, for example (scale: 1&#x2033;=20&#x2032;-0&#x2033;) including location of pool in reference to the property line and all building locations. All easements must be shown on site plan.</p>
+                </li>
+                <li>
+                  <label>2.</label>
+                  <p>Pool plans must include all dimensions and be to scale. Property lines must be shown on plans. Pool plans must have all pool specs and include all pool equipment.</p>
+                </li>
+                <li>
+                  <label>3.</label>
+                  <p>Section through the pool structure must include all depth dimensions.</p>
+                </li>
+                <li>
+                  <label>4.</label>
+                  <p>Equipment drawings’ diagrams must include dimension in reference to property line.</p>
+                </li>
+                <li>
+                  <label>5.</label>
+                  <p>Submitted above ground and in-ground swimming pool plans must bear the applicable electric utility company approval stamp for clearance from power lines.</p>
+                </li>
+                <li>
+                  <label>6.</label>
+                  <p>All decking is required to be shown on the pool plans. Decking is prohibited in utility/electric easements.</p>
+                </li>
+                <li>
+                  <label>7.</label>
+                  <p>Onground storable pools shall be installed in accordance with manufacturer's instructions. Decks provided by the pool manufacturer shall be installed in accordance with the manufacturer's instructions. Decks fabricated on site shall be in accordance with the <ICC-publication-ref publication-id="IRC2021V2.0">International Residential Code</ICC-publication-ref><sup>® </sup> (<ICC-publication-ref publication-id="IRC2021V2.0">IRC</ICC-publication-ref><sup>®</sup>).</p>
+                </li>
+                <li>
+                  <label>8.</label>
+                  <p>Onground storable residential pool vinyl liners shall have the identification number affixed to the liner.</p>
+                </li>
+                <li>
+                  <label>9.</label>
+                  <p>Diving pools require:</p>
+                  <ol type="custom">
+                    <li>
+                      <label>a.</label>
+                      <p>Minimum water envelope with dimensions drawn inside of pool on the pool plans. Reference <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Tbl804.1">Table 804.1</ICC-publication-ref> and <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Fig804.1">Figure 804.1</ICC-publication-ref> of the 2021 <ICC-publication-ref publication-id="ISPSC2021V1.0">ISPSC</ICC-publication-ref>.</p>
+                    </li>
+                    <li>
+                      <label>b.</label>
+                      <p>Diving boards shall be installed in accordance with the manufacturer's instructions.</p>
+                    </li>
+                  </ol>
+                </li>
+              </ol>
+              <figure id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec4_Fig2">
+                <titlegroup>
+                  <label>Figure</label>
+                  <number>2</number>
+                </titlegroup>
+                <mediaobject>
+                  <img src="Images/CNRSPSPPG2021P1_Ch01_Sec4_Fig2.jpg" mime-type="image/jpg" rendition="parent-image" alt="Figure"/>
+                </mediaobject>
+              </figure>
+            </body>
+          </level-2>
+          <level-2 id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec5" role="legis-section" disp-level="2">
+            <titlegroup>
+              <title>Fees</title>
+            </titlegroup>
+            <body>
+              <p>Refer to the fee schedule of local jurisdiction</p>
+            </body>
+          </level-2>
+          <level-2 id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec6" role="legis-section" disp-level="2">
+            <titlegroup>
+              <title>Note</title>
+            </titlegroup>
+            <body>
+              <ol type="custom">
+                <li>
+                  <label>1.</label>
+                  <p>Fences surrounding residential pools require separate permits and are subject to special requirements (refer to <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch03_Sec305">Section 305</ICC-publication-ref> Barrier Requirements of the 2021 <ICC-publication-ref publication-id="ISPSC2021V1.0">ISPSC</ICC-publication-ref>).</p>
+                </li>
+                <li>
+                  <label>2.</label>
+                  <p>Portable residential spas and portable residential exercise spas units shall be listed and labeled in accordance with UL 1563 or CSA C22.2 No. 218.1.</p>
+                </li>
+                <li>
+                  <label>3.</label>
+                  <p>The following is a recommendation: Pre-plaster inspection cannot be done unless the swimming pool barrier has been approved. Contact local jurisdiction for requirements.</p>
+                </li>
+                <li>
+                  <label>4.</label>
+                  <p>Provide pool barrier information on the drawings; refer to glazing requirements of <ICC-publication-ref publication-id="IRC2021V2.0" internal-id="IRC2021V2.0_Vo1_Pt03_Ch03">Chapter 3</ICC-publication-ref>, of 2021 <ICC-publication-ref publication-id="IRC2021V2.0">IRC</ICC-publication-ref> and local ordinances. (Impact resistance glazing is required when the glazing is within 5 feet of a swimming pool or spa water's edge and the bottom edge of the glazing is less than 60&#x2033; above the poolside of the glazing.)</p>
+                </li>
+                <li>
+                  <label>5.</label>
+                  <p>Where the fence is existing, it may be the pool installer's responsibility to upgrade the pool barrier to comply with the pool barrier requirements. Contact local jurisdiction.</p>
+                </li>
+                <li>
+                  <label>6.</label>
+                  <p>Where the pool and fence are existing and only the fence is being replaced, the local jurisdiction may require the fence to comply with the pool barrier requirements.</p>
+                </li>
+                <li>
+                  <label>7.</label>
+                  <p>Permit holder is responsible for requesting and completing all required inspections.</p>
+                </li>
+                <li>
+                  <label>8.</label>
+                  <p>Diving board for residential pools (drawings required) shall comply with <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Tbl804.1">Table 804.1</ICC-publication-ref> and <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Fig804.1">Figure 804.1</ICC-publication-ref> of the 2021 <ICC-publication-ref publication-id="ISPSC2021V1.0">ISPSC</ICC-publication-ref>.</p>
+                </li>
+                <li>
+                  <label>9.</label>
+                  <p>Manufacturer specifications required for diving equipment including pool type and maximum height above the water.</p>
+                </li>
+                <li>
+                  <label>10.</label>
+                  <p>The energy consumption of pools and permanent spas shall be controlled by the requirements in <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch03_Sec303.1.1">Sections 303.1.1</ICC-publication-ref> through 303.3.1.3.</p>
+                </li>
+              </ol>
+            </body>
+          </level-2>
+          <level-2 id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec7" role="legis-section" disp-level="2">
+            <titlegroup>
+              <title>Diving Water Envelopes</title>
+            </titlegroup>
+            <body>
+              <p>The minimum diving water envelopes shall be in accordance with <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Tbl804.1">Table 804.1</ICC-publication-ref> and <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Fig804.1">Figure 804.1</ICC-publication-ref>. The dimensions in <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Tbl804.1">Table 804.1</ICC-publication-ref> are absolute minimum.</p>
+              <figure id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec7_Fig3">
+                <titlegroup>
+                  <label>Figure</label>
+                  <number>3</number>
+                  <title>Minimum Water Diving Envelope Example</title>
+                </titlegroup>
+                <mediaobject>
+                  <img src="Images/CNRSPSPPG2021P1_Ch01_Sec7_Fig3.jpg" mime-type="image/jpg" rendition="parent-image" alt="Figure"/>
+                </mediaobject>
+              </figure>
+              <table role="code" id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec7_Tbl804.1">
+                <titlegroup>
+                  <label>Table</label>
+                  <number>804.1</number>
+                </titlegroup>
+                <tgroup cols="15">
+                  <colspec colname="col1" colnum="1"/>
+                  <colspec colname="col2" colnum="2"/>
+                  <colspec colname="col3" colnum="3"/>
+                  <colspec colname="col4" colnum="4"/>
+                  <colspec colname="col5" colnum="5"/>
+                  <colspec colname="col6" colnum="6"/>
+                  <colspec colname="col7" colnum="7"/>
+                  <colspec colname="col8" colnum="8"/>
+                  <colspec colname="col9" colnum="9"/>
+                  <colspec colname="col10" colnum="10"/>
+                  <colspec colname="col11" colnum="11"/>
+                  <colspec colname="col12" colnum="12"/>
+                  <colspec colname="col13" colnum="13"/>
+                  <colspec colname="col14" colnum="14"/>
+                  <colspec colname="col15" colnum="15"/>
+                  <thead>
+                    <row>
+                      <entry morerows="1" align="center" valign="middle">
+                        <p>Pool Type</p>
+                      </entry>
+                      <entry namest="col2" nameend="col5" align="center" valign="middle">
+                        <p>MINIMUM DEPTHS AT POINT feet-inches</p>
+                      </entry>
+                      <entry namest="col6" nameend="col9" align="center" valign="middle">
+                        <p>MINIMUM WIDTHS AT POINT feet-inches</p>
+                      </entry>
+                      <entry namest="col10" nameend="col15" align="center" valign="middle">
+                        <p>MINIMUM LENGTHS BETWEEN POINTS feet-inches</p>
+                      </entry>
+                    </row>
+                    <row>
+                      <entry align="center" valign="middle">
+                        <p>A</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>B</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>C</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>D</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>A</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>B</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>C</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>D</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>WA</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>AB</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>BC</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>CD</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>DE</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>WE</p>
+                      </entry>
+                    </row>
+                  </thead>
+                  <tbody>
+                    <row>
+                      <entry align="center" valign="middle">
+                        <p>I</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>6-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>7-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>5-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>2-9</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>10-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>12-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>10-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>8-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>1-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>7-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>7-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>a</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>6-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>28-9</p>
+                      </entry>
+                    </row>
+                    <row>
+                      <entry align="center" valign="middle">
+                        <p>II</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>6-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>7-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>5-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>2-9</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>12-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>15-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>12-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>8-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>1-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>7-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>7-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>a</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>6-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>28-9</p>
+                      </entry>
+                    </row>
+                    <row>
+                      <entry align="center" valign="middle">
+                        <p>III</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>6-10</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>8-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>5-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>2-9</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>12-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>15-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>12-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>8-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>2-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>7-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>9-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>a</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>6-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>31-3</p>
+                      </entry>
+                    </row>
+                    <row>
+                      <entry align="center" valign="middle">
+                        <p>IV</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>7-8</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>8-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>5-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>2-9</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>15-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>18-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>15-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>9-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>2-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>8-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>10-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>a</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>6-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>31-3</p>
+                      </entry>
+                    </row>
+                    <row>
+                      <entry align="center" valign="middle">
+                        <p>V</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>8-6</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>9-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>5-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>2-9</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>15-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>18-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>15-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>9-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>3-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>9-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>12-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>a</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>6-0</p>
+                      </entry>
+                      <entry align="center" valign="middle">
+                        <p>36-9</p>
+                      </entry>
+                    </row>
+                  </tbody>
+                </tgroup>
+                <table-notes>
+                  <table-note>
+                    <p>For SI: 1 inch = 25.4 mm, 1 foot = 304.8 mm</p>
+                    <ol type="custom">
+                      <li>
+                        <label>a.</label>
+                        <p>The minimum length between points C and D varies based upon water depth at point D and the floor slope between points C and D.</p>
+                      </li>
+                      <li>
+                        <label>b.</label>
+                        <p>See <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Fig804.1">Figure 804.1</ICC-publication-ref> for location of points.</p>
+                      </li>
+                    </ol>
+                  </table-note>
+                </table-notes>
+              </table>
+            </body>
+          </level-2>
+          <level-2 id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec8" role="legis-section" disp-level="2">
+            <titlegroup>
+              <title>Pool Floors for Permanent Inground Pools</title>
+            </titlegroup>
+            <body>
+              <p><ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec807.1.1">Section 807.1.1</ICC-publication-ref> requires the slope of the floor from the beginning of the shallow end to the deep area floor slope transition point, indicated in <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec804.1_Fig804.1">Figure 804.1</ICC-publication-ref> as Point E to Point D, not exceed one unit vertical to seven units horizontal. The rope and float line requirement noted in <ICC-publication-ref publication-id="ISPSC2021V1.0" internal-id="ISPSC2021V1.0_Vo1_Ch08_Sec811.1">Section 811.1</ICC-publication-ref> is an indicator that alerts bathers they are getting close to the transition point to the deep end of the pool.</p>
+              <figure id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec8_Fig4">
+                <titlegroup>
+                  <label>Figure</label>
+                  <number>4</number>
+                  <title>Minimum Water Depths - Section w-e</title>
+                </titlegroup>
+                <mediaobject>
+                  <img src="Images/CNRSPSPPG2021P1_Ch01_Sec8_Fig4.jpg" mime-type="image/jpg" rendition="parent-image" alt="Figure"/>
+                </mediaobject>
+              </figure>
+              <p>The change in the floor slope at the shallow-to-deep-end transition point is required to be at a water depth of not less than 33 inches (838 mm) and located not less than 6 feet (1829 mm) from the shallow end pool wall. The floor of the shallow end of the pool must be at least 33 inches (838 mm) deep, but not more than 4 feet (1219 mm) deep, so that children and nonswimmers have a relatively safe area for enjoyment of the pool.</p>
+              <figure id="CNRSPSPPG2021V1.0_Vo1_Ch01_Sec8_Fig5">
+                <titlegroup>
+                  <label>Figure</label>
+                  <number>5</number>
+                  <title>Shallow End Detail</title>
+                </titlegroup>
+                <mediaobject>
+                  <img src="Images/CNRSPSPPG2021P1_Ch01_Sec8_Fig5.jpg" mime-type="image/jpg" rendition="parent-image" alt="Figure"/>
+                </mediaobject>
+              </figure>
+              <informal-figure>
+                <mediaobject>
+                  <img src="Images/CNRSPSPPG2021P1_Ch01_Sec8_GraphicPage4-1.jpg" mime-type="image/jpg" rendition="parent-image" alt="Graphic"/>
+                </mediaobject>
+              </informal-figure>
+              <p>To Order the 2021 <ICC-publication-ref publication-id="ISPSC2021V1.0">ISPSC</ICC-publication-ref>, Commentaries or other support references, contact the International Code Council.</p>
+              <p>
+                <emphasis type="bold">
+                  <emphasis><url href="http://Shop.iccsafe.org">Shop.iccsafe.org</url> | 1-800-786-4452</emphasis>
+                </emphasis>
+              </p>
+              <informal-figure>
+                <mediaobject>
+                  <img src="Images/CNRSPSPPG2021P1_Ch01_Sec8_GraphicPage4-2.jpg" mime-type="image/jpg" rendition="parent-image" alt="Graphic"/>
+                </mediaobject>
+              </informal-figure>
+            </body>
+          </level-2>
+        </body>
+      </level-1>
+    </body>
+  </volume>
+</publication>

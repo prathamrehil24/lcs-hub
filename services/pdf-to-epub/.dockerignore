@@ -1,0 +1,37 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info
+dist
+build
+# .git - INCLUDED to enable git lfs pull during Docker build
+.gitignore
+.vscode
+.idea
+*.md
+.env
+.venv
+venv/
+env/
+ENV/
+*.log
+.DS_Store
+Thumbs.db
+uploads/*
+outputs/*
+extracted_assets/*
+output_html/*
+*.ipynb
+.ipynb_checkpoints
+
+# Note: Model files are handled via Git LFS during Docker build
+# The .dockerignore patterns below are not needed when using git lfs pull
+# models/**/*.pt
+# models/DocLayout-YOLO-DocStructBench/*.pt
+# models/DocLayout-YOLO-DocStructBench/.gitattributes
+# !models/DocLayout-YOLO-DocStructBench/doclayout_yolo_docstructbench_imgsz1024.pt
+# models/

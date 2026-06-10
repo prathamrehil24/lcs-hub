@@ -1,0 +1,2418 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<publication xmlns="https://schema.iccsafe.org/book/schema/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:m="http://www.w3.org/1998/Math/MathML" id="ICC12102023V1.0" schema-version="1.29" schematron-version="BC01.00.07" xsi:schemaLocation="https://schema.iccsafe.org/book/schema/1.0 ../../SchemaDevelopment/Schema2.0/schema/icc-schema.xsd">
+  <volume id="ICC12102023V1.0_Vo1">
+    <metadata>
+      <meta name="schematron-ruleset">I-Code</meta>
+      <meta name="title">ICC/MBI 1210-2023 Standard for Mechanical, Electrical, Plumbing Systems</meta>
+      <meta name="edition">2023 Edition</meta>
+      <meta name="parent-document">ICC12102023V1.0</meta>
+      <meta name="publication-id">ICC12102023V1.0</meta>
+      <meta name="publication-abbrev">ICC</meta>
+      <meta name="year">2023</meta>
+      <meta name="version">Version 1.0</meta>
+      <meta name="output-type">DCP/Evolve</meta>
+      <meta name="date-origin">2026-06-02</meta>
+      <meta name="origin">DCL</meta>
+      <meta name="modified-by">DCL</meta>
+      <meta name="date-updated">2026-06-02</meta>
+    </metadata>
+    <titlegroup>
+      <title>ICC/MBI 1210-2023 Standard for Mechanical, Electrical, Plumbing Systems</title>
+    </titlegroup>
+    <frontmatter id="ICC12102023V1.0_Vo1_Fm">
+      <copyright-page>
+        <isbn role="pdf-download">978-1-962103-62-6</isbn>
+        <legalnotice>
+          <p role="rights-ICC">ICC/MBI 1210—2023 Standard for Mechanical, Electrical, Plumbing Systems, Energy Efficiency and Water Conservation in Off-site Construction</p>
+          <p>First Printing: December 2023</p>
+          <p role="rights-ICC">COPYRIGHT © 2023 by INTERNATIONAL CODE COUNCIL, INC.</p>
+          <p role="rights-ICC">ALL RIGHTS RESERVED. This ICC/MBI 1210—2023 Standard for Mechanical, Electrical, Plumbing Systems, Energy Efficiency and Water Conservation in Off-site Construction is a copyrighted work owned by the International Code Council, Inc. (“ICC”). Without separate written permission from the ICC, no part of this publication may be reproduced, distributed or transmitted in any form or by any means, including, without limitation, electronic, optical or mechanical means (by way of example, and not limitation, photocopying or recording by or in an information storage and/or retrieval system). For information on use rights and permissions, please contact: ICC Publications, 4051 Flossmoor Road, Country Club Hills, Illinois 60478; 1-888-ICC-SAFE (422-7233); <url href="https://www.iccsafe.org/about/periodicals-and-newsroom/icc-logo-license/">https://www.iccsafe.org/about/periodicals-and-newsroom/icc-logo-license/</url>.</p>
+          <p>Trademarks: “International Code Council,” the “International Code Council” logo, “ICC,” the “ICC” logo and other names and trademarks appearing in this publication are registered trademarks of the International Code Council, Inc., and/or its licensors (as applicable), and may not be used without permission.</p>
+          <p>T029513</p>
+          <p>PRINTED IN THE USA</p>
+        </legalnotice>
+      </copyright-page>
+      <section id="ICC12102023V1.0_Vo1_titlepage">
+        <titlegroup>
+          <title/>
+        </titlegroup>
+        <body>
+          <p>
+            <inline-mediaobject>
+              <img src="Images/Cover.jpg" alt="Cover"/>
+            </inline-mediaobject>
+          </p>
+        </body>
+      </section>
+    </frontmatter>
+    <level-1 id="ICC12102023V1.0_Vo1_Amer">
+      <titlegroup>
+        <title>American National Standard</title>
+      </titlegroup>
+      <body>
+        <p>Approval of an American National Standard requires verification by ANSI that the requirements for due process, consensus and other criteria for approval established by the standard developer are consistent with the ANSI Essential Requirements.</p>
+        <p>Consensus is established when, in the judgment of the ANSI Board of Standards Review, substantial agreement has been reached by directly and materially affected interests. Substantial agreement means much more than a simple majority, but not necessarily unanimity. Consensus requires that all views and objections be considered, and that a concerted effort be made toward their resolution.</p>
+        <p>The use of American National Standards is completely voluntary; their existence does not in any respect preclude anyone, whether they have approved the standards or not, from manufacturing, marketing, purchasing or using products, processes or procedures not conforming to the standards unless compliance with the standard is required by law instituted by a governmental body.</p>
+        <p>The American National Standards Institute does not develop standards and will in no circumstances give an interpretation of any American National Standard. Moreover, no person shall have the right or authority to issue an interpretation of an American National Standard in the name of the American National Standards Institute. Requests for interpretations should be addressed to the secretariat or sponsor whose name appears on the title page of this standard.</p>
+        <p>CAUTION NOTICE: This American National Standard may be revised or withdrawn at any time. The procedures of the American National Standards Institute require that action be taken periodically to reaffirm, revise or withdraw this standard. Purchasers of American National Standards may receive current information on all standards by calling or writing the American National Standards Institute.</p>
+      </body>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Fore">
+      <titlegroup>
+        <title>FOREWORD</title>
+      </titlegroup>
+      <body>
+        <p>[The information contained in this foreword is not part of this American National Standard (ANS) and has not been processed in accordance with ANSI's requirements for an ANS. As such, this foreword may contain material that has not been subjected to public review or a consensus process. In addition, it does not contain requirements necessary for conformance to this standard.]</p>
+      </body>
+      <level-2 id="ICC12102023V1.0_auto_0003" role="legis-section">
+        <titlegroup>
+          <title>Introduction</title>
+        </titlegroup>
+        <body>
+          <p>In February of 2019 the International Code Council (ICC) and the Modular Building Institute (MBI) initiated a joint project to write standards for the planning, design, fabrication, assembly, inspection and regulatory compliance of off-site and modular construction. The first standards development committee was created by the ICC Board of Directors in July 2019, and the first meeting of that committee was in October of 2019. Pursuant to the first committee's completed standards development, the ICC Board of Directors in October 2021 created a second committee to address requirements for the energy efficiency and water conservation of off-site construction projects and the planning, designing, fabricating, transporting, and assembling, of commercial and residential building MEP system elements. The scope of this standard is to provide minimum requirements to safeguard the public health, safety, general welfare and address societal and industry challenges in the energy efficiency and water conservation of off-site construction projects and the planning, designing, fabricating, transporting, and assembling of commercial and residential building MEP system elements.</p>
+          <p>Off-site construction techniques continue to gain favor among contractors as a departure from conventional construction processes. The off-site industry has evolved from a re-locatable modular manufacturing sector into more of a building delivery sector. In the simplest of terms, off-site (or modular) construction entails the planning, design, fabrication and assembly of building elements at a location other than the location where they were fabricated. Large components of a structure can be assembled in a factory-like setting and transported to the building site for final assembly. Subsequently, the finished construction is required to comply with the model building code adopted by the local authority having jurisdiction. This Standard provides planning and preparation requirements such as: the role of the architect/modular manufacturer/construction manager/general contractor, location of plant vs construction site, engagement early on in the process, material procurement and lead times. This Standard also provides requirements for a controlled manufacturing environment, supply chain integration, non-structural modular (e.g. bathroom pods), the fabrication process and on-site assembly such as: staging area for construction materials, placing modules, structural connections, utilities (PMG) and weather considerations.</p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_auto_0004" role="legis-section">
+        <titlegroup>
+          <title>Development</title>
+        </titlegroup>
+        <body>
+          <p>This is the first edition of the International Code Council (ICC) and Modular Building Institute's (MBI) <emphasis>Standard for Mechanical, Electrical, Plumbing Systems, Energy Efficiency and Water Conservation in Off-site Construction.</emphasis> This standard was developed by the ICC/MBI Off-Site Construction Mechanical Electrical and Plumbing Standard Consensus Committee (IS-OSMEP) that operates under ANSI Approved ICC Consensus Procedures for the Development of ICC Standards. The consensus process of ICC for promulgating standards is accredited by ANSI. The Off-Site Construction Mechanical Electrical and Plumbing Standard Consensus Committee, identified as IS-OSMEP, is a balanced committee formed and operated in accordance with ICC rules and procedures.</p>
+          <p>The meetings of the ICC/MBI IS-OSMEP Consensus Committee were open to the public and interested individuals and organizations from across the country participated. The technical content of currently published documents on off-site and modular construction was reviewed and considered by the committee. The information from these documents helped form a basis for the regulations installed in this standard, but the exact provisions adopted by the committee were determined based upon the scope and intent of this standard. The requirements of ICC/MBI 1210 are based on the intent to establish provisions consistent with the scope of the ICC family of codes and standards that are written to adequately protect public health, safety, and welfare; provisions that do not necessarily increase construction costs; provisions that do not restrict the use of new materials, products or methods of construction; and provisions that do not give preferential treatment to particular types or classes of materials, products, or methods of construction.</p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_auto_0005" role="legis-section">
+        <titlegroup>
+          <title>Adoption</title>
+        </titlegroup>
+        <body>
+          <p>ICC/MBI 1210 <emphasis>Standard for Mechanical, Electrical, Plumbing Systems, Energy Efficiency and Water Conservation in Off-site Construction</emphasis> is available for adoption and use by jurisdictions throughout the United States. Its use within a governmental jurisdiction is intended to be accomplished through adoption by reference in accordance with proceedings establishing the jurisdiction's laws. At the time of adoption, jurisdictions should insert the appropriate information in provisions requiring specific local information, such as the name of the jurisdiction.</p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_auto_0006" role="legis-section">
+        <titlegroup>
+          <title>Ordinance</title>
+        </titlegroup>
+        <body>
+          <p>The I-Codes are designed and promulgated to be adopted by reference by ordinance. <emphasis>Specific ICC Standards</emphasis> may also be adopted by reference by ordinance. Jurisdictions wishing to adopt the 2021 edition of ICC/MBI 1210, <emphasis>Standard for Mechanical, Electrical, Plumbing Systems, Energy Efficiency and Water Conservation in Off-site Construction</emphasis> as an enforceable regulation governing structures and premises should ensure that certain factual information is included in the adopting ordinance at the time adoption is being considered by the appropriate governmental body. The following sample adoption ordinance addresses several key elements of a code adoption ordinance, including the information required for insertion into the code text.</p>
+          <p>
+            <emphasis type="bold">SAMPLE ORDINANCE FOR ADOPTION OF ICC/MBI 1210, STANDARD FOR MECHANICAL, ELECTRICAL, PLUMBING SYSTEMS, ENERGY EFFICIENCY AND WATER CONSERVATION IN OFF-SITE CONSTRUCTION ORDINANCE NO. ________</emphasis>
+          </p>
+          <p>An ordinance of the <emphasis type="bold">[JURISDICTION]</emphasis> adopting the 2021 edition of ICC/MBI 1210, Standard for Mechanical, Electrical, Plumbing Systems, Energy Efficiency and Water Conservation in Off-site Construction regulating and governing the conditions and maintenance of off-site construction; by providing the standards for supplied utilities and facilities and other physical things and conditions essential to ensure that structures are safe, sanitary and fit for occupation and use in the <emphasis type="bold">[JURISDICTION]</emphasis>; providing for the issuance of permits and collection of fees therefor; repealing Ordinance No. _______ of the <emphasis type="bold">[JURISDICTION]</emphasis> and all other ordinances and parts of the ordinances in conflict therewith.</p>
+          <p>The <emphasis type="bold">[GOVERNING BODY]</emphasis> of the <emphasis type="bold">[JURISDICTION]</emphasis> does ordain as follows:</p>
+          <p><emphasis type="bold">Section 1.</emphasis> That a certain document, three (3) copies of which are on file in the office of the [<emphasis type="bold">TITLE OF JURISDICTION'S KEEPER OF RECORDS</emphasis>] of [<emphasis type="bold">NAME OF JURISDICTION</emphasis>], being marked and designated as 2021 edition of ICC 1210, <emphasis>Standard for Mechanical, Electrical, Plumbing Systems, Energy Efficiency and Water Conservation in Off-site Construction</emphasis>, including any Appendix Chapters [<emphasis type="bold">FILL IN THE APPENDIX CHAPTERS BEING ADOPTED, IF ANY</emphasis>], as published by the International Code Council, be and is hereby adopted as Building Code of the [<emphasis type="bold">JURISDICTION</emphasis>], in the State of [<emphasis type="bold">STATE NAME</emphasis>], for regulating and governing the conditions and maintenance of off-site construction by providing for the issuance of permits and collection of fees therefor; and each and all of the regulations, provisions, penalties, conditions and terms of said Building Code on file in the office of the [<emphasis type="bold">JURISDICTION</emphasis>] are hereby referred to, adopted, and made a part hereof, as if fully set out in this ordinance.</p>
+          <p><emphasis type="bold">Section 2.</emphasis> That Ordinance No. _______ of [<emphasis type="bold">JURISDICTION</emphasis>] entitled [<emphasis type="bold">FILL IN HERE THE COMPLETE TITLE OF THE ORDINANCE OR ORDINANCES IN EFFECT AT THE PRESENT TIME SO THAT THEY WILL BE REPEALED BY DEFINITE MENTION</emphasis>] and all other ordinances or parts of ordinances in conflict herewith are hereby repealed.</p>
+          <p><emphasis type="bold">Section 3.</emphasis> That if any section, subsection, sentence, clause or phrase of this ordinance is, for any reason, held to be unconstitutional, such decision shall not affect the validity of the remaining portions of this ordinance. The [<emphasis type="bold">GOVERNING BODY</emphasis>] hereby declares that it would have passed this ordinance, and each section, subsection, clause or phrase thereof, irrespective of the fact that any one or more sections, subsections, sentences, clauses and phrases be declared unconstitutional.</p>
+          <p><emphasis type="bold">Section 4.</emphasis> That nothing in this ordinance or in the standard hereby adopted shall be construed to affect any suit or proceeding impending in any court, or any rights acquired, or liability incurred, or any cause or causes of action acquired or existing, under any act or ordinance hereby repealed as cited in Section 3 of this ordinance; nor shall any just or legal right or remedy of any character be lost, impaired or affected by this ordinance.</p>
+          <p><emphasis type="bold">Section 5.</emphasis> That the <emphasis type="bold">[JURISDICTION'S KEEPER OF RECORDS</emphasis>] is hereby ordered and directed to cause this ordinance to be published. (An additional provision may be required to direct the number of times the ordinance is to be published and to specify that it is to be in a newspaper in general circulation. Posting may also be required.)</p>
+          <p><emphasis type="bold">Section 6.</emphasis> That this ordinance and the rules, regulations, provisions, requirements, orders and matters established and adopted hereby shall take effect and be in full force and effect [<emphasis type="bold">TIME PERIOD</emphasis>] from and after the date of its final passage and adoption.</p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_auto_0007" role="legis-section">
+        <titlegroup>
+          <title>Interpretations</title>
+        </titlegroup>
+        <body>
+          <p>Requests for Formal Interpretations on the provisions of ICC/MBI 1210-202X should be addressed to: ICC, Central Regional Office, 4051 West Flossmoor Road, Country Club Hills, IL 60478.</p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_auto_0008" role="legis-section">
+        <titlegroup>
+          <title>Maintenance—Submittal of Proposals</title>
+        </titlegroup>
+        <body>
+          <p>All ICC standards are periodically updated as required by ANSI. Proposals for revising this edition are welcome. Please visit the ICC website at <url href="https://www.iccsafe.org">www.iccsafe.org</url> for the official “Call for Proposals” announcement. A proposal form and instructions can also be downloaded from <url href="https://www.iccsafe.org">www.iccsafe.org</url>.</p>
+          <p>ICC, its members and those participating in the development of ICC/MBI 1210-202X do not accept any liability resulting from compliance or noncompliance with the provisions of ICC/MBI 1210-202X. ICC does not have the power or authority to police or enforce compliance with the contents of this standard. Only the governmental body that enacts this standard into law has such authority.</p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_auto_0009" role="legis-section">
+        <titlegroup>
+          <title>International Code Council/Modular Building Institute Off-Site Construction Mechanical Electrical and Plumbing Standard Consensus Committee (IS-OSMEP)</title>
+        </titlegroup>
+        <body>
+          <p>Consensus Committee Scope: The ICC/MBI Off-Site Construction Mechanical Electrical and Plumbing Standard Consensus Committee (IS-OSMEP) shall have primary responsibility for minimum requirements to safeguard the public health, safety and general welfare through requirements for the energy efficiency and water conservation of off-site construction projects and the planning, designing, fabricating, transporting and assembling of commercial and residential building MEP system elements.</p>
+          <p>This standard was processed and approved for submittal to ANSI by the ICC/MBI Off-Site Construction Mechanical Electrical and Plumbing Standard Consensus Committee (IS-OSMEP). Committee approval of the standard does not necessarily imply that all committee members voted for its approval.</p>
+          <p>Representatives on the Consensus Committee are classified in one of nine voting interest categories. The committee has been formed to achieve consensus as required by ANSI Essential Requirements. At the time it approved this standard, the IS-OSMEP Consensus Committee consisted of the following members:</p>
+          <p>Manufacturer (a) - Builder (b) - Standards Promulgator/Testing Laboratory (c) - User (d) -</p>
+          <p>Utility (e) - Consumer (f) - Public Segment (g) - Government Regulator (h) - Insurance (I) </p>
+          <p><emphasis type="bold">Amit Ghosh, P.E.</emphasis> [h], City of Columbus, Columbus, OH</p>
+          <p><emphasis type="bold">Jon Hannah-Spacagna</emphasis> [d], Modular Building Institute, Charlottesville, VA</p>
+          <p><emphasis type="bold">Christopher Jensen</emphasis> [c], Underwriters Laboratories LLC, Logan, UT</p>
+          <p><emphasis type="bold">Kevin D. Kalakay</emphasis> [h], State of Michigan Bureau of Constructions, Lansing, MI</p>
+          <p><emphasis type="bold">Lawrence Kotewa, P.E.</emphasis> [d], Elevate, Chicago, IL</p>
+          <p><emphasis type="bold">Kimberly Llewellyn</emphasis> [a], Mitsubishi Electric Trane US, Austin, TX</p>
+          <p><emphasis type="bold">Andie Lorenz, CBO</emphasis> [h], Adams County, Othello, WA</p>
+          <p><emphasis type="bold">James D. Morse, JD</emphasis> [b], Nationwide Homes, Martinsville, VA</p>
+          <p><emphasis type="bold">Shanti Pless, LEED AP</emphasis> [c], National Renewable Energy Laboratory, Golden, CO</p>
+          <p><emphasis type="bold">Ralph Tavares, P.E.</emphasis> [d], R&amp;S Tavares Associates, Inc., San Diego, CA</p>
+          <p><emphasis type="bold">Jeremy Zeedyk</emphasis> [b], National Energy Management Institute Committee, Cromwell, CT</p>
+          <p>Committee Secretary, <emphasis type="bold">Karl Aittaniemi, P.E.</emphasis>, Director of Standards, Codes and Standards Development, International Code Council, Country Club Hills, IL</p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_auto_0010" role="legis-section">
+        <titlegroup>
+          <title>Voting Membership in Each Category</title>
+        </titlegroup>
+        <body>
+          <informal-table role="code">
+            <tgroup cols="2">
+              <colspec colname="col1" colnum="1"/>
+              <colspec colname="col2" colnum="2"/>
+              <thead>
+                <row>
+                  <entry align="center" valign="middle">
+                    <p>
+                      <emphasis type="bold">Category</emphasis>
+                    </p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p>
+                      <emphasis type="bold">Number</emphasis>
+                    </p>
+                  </entry>
+                </row>
+              </thead>
+              <tbody>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>Manufacturer (a)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p>1</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>Builder (b)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p>2</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>Standards Promulgator/Testing Laboratory (c)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p>2</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>User (d)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p>3</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>Utility (e)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p> </p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>Consumer (f)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p> </p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>Public Segment (g)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p> </p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>Government Regulator (h)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p>3</p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>Insurance (i)</p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p> </p>
+                  </entry>
+                </row>
+                <row>
+                  <entry align="left" valign="middle">
+                    <p>
+                      <emphasis type="bold">TOTAL</emphasis>
+                    </p>
+                  </entry>
+                  <entry align="center" valign="middle">
+                    <p>11</p>
+                  </entry>
+                </row>
+              </tbody>
+            </tgroup>
+          </informal-table>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_auto_0011" role="legis-section">
+        <titlegroup>
+          <title>Interest Categories</title>
+        </titlegroup>
+        <body>
+          <p><emphasis type="bold">Manufacturer:</emphasis> Individuals assigned to the Manufacturer Interest category are those who represent the interests of an entity, including an association of such entities that produces an assembly or system subject to the provisions within the committee scope.</p>
+          <p><emphasis type="bold">Builder:</emphasis> Individuals assigned to the Builder Interest category are those who represent the interests of an entity, including an association of such entities that builds, installs or maintains an assembly or system subject to the provisions within the committee scope.</p>
+          <p><emphasis type="bold">Standards Promulgator/Testing Laboratory:</emphasis> Individuals assigned to the Standards Promulgator/Testing Laboratory Interest category are those who represent the interests of an entity, including an association of such entities that provides independent standards promulgation or laboratory testing of an assembly or system subject to the provisions within the committee scope.</p>
+          <p><emphasis type="bold">User:</emphasis> Individuals assigned to the User Interest category are those who represent the interests of an entity, including an association of such entities, which is subject to the provisions or voluntarily utilize the provisions within the committee scope, including designers, architects, consultants and building owners.</p>
+          <p><emphasis type="bold">Utility:</emphasis> Individuals assigned to the Utility Interest category are those who represent the interests of an entity, including an association of such entities, which supplies power or water or accepts wastewater from an assembly or system subject to the provisions within the committee scope.</p>
+          <p><emphasis type="bold">Consumer:</emphasis> Individuals assigned to the Consumer Interest category are those who represent the interests of an entity, including an association of such entities that represent the ultimate purchaser of the assembly or system subject to the provisions within the committee scope.</p>
+          <p><emphasis type="bold">Public Segment:</emphasis> Individuals assigned to the Public Segment Interest category are those who represent the interests of an entity, including an association of such entities, that represent a particular group of the public that benefits from the assembly or system subject to the provisions within the committee scope.</p>
+          <p><emphasis type="bold">Government Regulator:</emphasis> Individuals assigned to the Government Regulator Interest category are those who represent the interests of an entity, including an association of such entities, representing the entities that promulgate or enforce the provisions within the committee scope.</p>
+          <p><emphasis type="bold">Insurance:</emphasis> Individuals assigned to the Insurance Interest category are those who represent the interests of an entity, including an association of such entities, that insure subject to the provisions or voluntarily utilize the provisions within the committee scope, including insurance-related inspection agencies.</p>
+        </body>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch01" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>1</number>
+        <title>APPLICATION AND ADMINISTRATION</title>
+      </titlegroup>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch01_Sec101" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>101</number>
+          <title>ADMINISTRATIVE PROVISIONS</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec101.1">
+          <titlegroup>
+            <number>101.1</number>
+            <title>Purpose.</title>
+          </titlegroup>
+          <body>
+            <p>This standard is intended for adoption by government agencies and organizations for use in conjunction with model codes to achieve uniformity in the inspection and regulatory compliance of mechanical, electrical, and plumbing systems, energy efficiency and water conservation in off-site construction.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec101.2">
+          <titlegroup>
+            <number>101.2</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The scope of this standard is to provide minimum requirements to safeguard the public health, safety, general welfare and address societal and industry challenges for the energy efficiency and water conservation of off-site construction projects and the planning, designing, fabricating, transporting, and assembling of commercial and residential building mechanical, electrical and plumbing (MEP) system elements. This includes the componentization and modularization of elements of MEP systems, the incorporation of MEP systems in componentized, panelized or modularized building elements, and the achievement of energy efficiency and water conservation requirements in off-site construction. This standard shall not apply to manufactured housing under the Federal Manufactured Home Construction and Safety Standards (24 CFR part 3280)(HUD).</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec101.3">
+          <titlegroup>
+            <number>101.3</number>
+            <title>Provisions for compliance.</title>
+          </titlegroup>
+          <body>
+            <p>Where requirements are not provided by this standard, the applicable provisions of the construction codes adopted by the Authority Having Jurisdiction (AHJ) shall apply to the off-site construction. Where these provisions are not applicable, methods and practices in accordance with the appropriate sections of the <publication-ref publication-id="IBC2021V2.0">International Building Code</publication-ref> (<publication-ref publication-id="IBC2021V2.0">IBC</publication-ref>), the <publication-ref publication-id="IRC2021V2.0">International Residential Code</publication-ref> (<publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>) or the applicable adopted codes as identified in the construction documents as applicable for the intended use of the structure shall be used.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec101.4">
+          <titlegroup>
+            <number>101.4</number>
+            <title>Compliance alternative.</title>
+          </titlegroup>
+          <body>
+            <p>Nothing in this standard is intended to prevent the use of designs, technologies or products including listed and labeled modular components as alternatives to any prescriptions in this standard, provided equivalence is demonstrated and approved by the Authority Having Jurisdiction. Listed and labeled modular components shall be installed in accordance with their listing, the manufacturer's installation instructions, and the applicable requirements of the construction codes adopted by the AHJ.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec101.5">
+          <titlegroup>
+            <number>101.5</number>
+            <title>Referenced standards.</title>
+          </titlegroup>
+          <body>
+            <p>The specific year, date and editions of the standards referenced by this standard are listed in <xref rid="ICC12102023V1.0_Vo1_Ch09">Chapter 9</xref>.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch01_Sec102" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>102</number>
+          <title>GENERAL REQUIREMENTS</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec102.1">
+          <titlegroup>
+            <number>102.1</number>
+            <title>General.</title>
+          </titlegroup>
+          <body>
+            <p>Off-site construction shall comply with the general requirements of this chapter.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec102.2">
+          <titlegroup>
+            <number>102.2</number>
+            <title>Planning considerations.</title>
+          </titlegroup>
+          <body>
+            <p>Projects which include off-site construction shall identify and consider the following:</p>
+            <ol type="custom">
+              <li>
+                <label>1.</label>
+                <p>Entities of the AHJ at the manufacturing facility and the project's location.</p>
+              </li>
+              <li>
+                <label>2.</label>
+                <p>The AHJ's specific requirements for review and approval of construction documents of off-site MEP system components, energy efficiency and water conservation.</p>
+              </li>
+              <li>
+                <label>3.</label>
+                <p>The AHJ's specific requirements for inspections of off-site MEP system components.</p>
+              </li>
+              <li>
+                <label>4.</label>
+                <p>Potential restrictions on a project due to manufacturing process of off-site MEP system components.</p>
+              </li>
+              <li>
+                <label>5.</label>
+                <p>Restrictions due to transportation limitations of off-site MEP system components.</p>
+              </li>
+              <li>
+                <label>6.</label>
+                <p>Impacts of sequencing of installation of off-site MEP system components at the project site.</p>
+              </li>
+              <li>
+                <label>7.</label>
+                <p>Restrictions at site on the use of cranes.</p>
+              </li>
+              <li>
+                <label>8.</label>
+                <p>Responsibilities of entities involved, including registered design professionals, manufacturers, installers of off-site components, and general contractors.</p>
+              </li>
+            </ol>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec102.3">
+          <titlegroup>
+            <number>102.3</number>
+            <title>Specific Requirements of Authorities Having Jurisdiction over off-site construction.</title>
+          </titlegroup>
+          <body>
+            <p>The project shall comply with the requirements of the AHJ.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch01_Sec102.3.1">
+            <titlegroup>
+              <number>102.3.1</number>
+              <title>State-wide modular programs.</title>
+            </titlegroup>
+            <body>
+              <p>Where there is an existing state-wide Modular (or Industrialized) Buildings Program, the project shall comply with both state and local jurisdiction's requirements for plan approval and inspections of off-site components in the manufacturing plant and at the project site. Where there is no existing state-wide Modular (or Industrialized) Buildings Program, the AHJ shall determine requirements for plan approval and inspections of off-site components in manufacturing plant and at project site.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec102.4">
+          <titlegroup>
+            <number>102.4</number>
+            <title>Responsible parties.</title>
+          </titlegroup>
+          <body>
+            <p>The AHJ shall request identification of the responsible parties for the following:</p>
+            <ol type="custom">
+              <li>
+                <label>1.</label>
+                <p>Registered design professionals for on-site and off-site MEP system components.</p>
+              </li>
+              <li>
+                <label>2.</label>
+                <p>Manufacturer of off-site construction.</p>
+              </li>
+              <li>
+                <label>3.</label>
+                <p>On-site assembly of off-site MEP system components.</p>
+              </li>
+              <li>
+                <label>4.</label>
+                <p>Construction of site-built MEP system components including any items shipped loose to the site by the off-site manufacturer.</p>
+              </li>
+            </ol>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec102.5">
+          <titlegroup>
+            <number>102.5</number>
+            <title>Qualifications.</title>
+          </titlegroup>
+          <body>
+            <p>References to each chapter and section that has qualification requirements shall pertain to designers and constructors.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch01_Sec103" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>103</number>
+          <title>SUBMITTAL DOCUMENTS</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec103.1">
+          <titlegroup>
+            <number>103.1</number>
+            <title>General requirements.</title>
+          </titlegroup>
+          <body>
+            <p>The submittal documents shall be in accordance with <publication-ref publication-id="IBC2021V2.0" internal-id="IBC2021V2.0_Vo1_Ch01_Sec107">IBC Section 107</publication-ref> - Submittal Documents or <publication-ref publication-id="IRC2021V2.0" internal-id="IRC2021V2.0_Vo1_Pt01_Ch01_SecR105.3">IRC Sections R105.3</publication-ref> and <publication-ref publication-id="IRC2021V2.0" internal-id="IRC2021V2.0_Vo1_Pt01_Ch01_SecR106">R106</publication-ref> where applicable, and the construction documents shall meet the following requirements:</p>
+            <ol type="custom">
+              <li>
+                <label>1.</label>
+                <p>The construction documents shall comply with the requirements of the AHJ regarding off-site MEP system components. The AHJ responsible for approval of submittal documents shall determine where separation of off-site MEP system components from site-built components in a set of construction documents is required.</p>
+              </li>
+              <li>
+                <label>2.</label>
+                <p>Appropriate delineation of off-site and site-built MEP system components shall be achieved. Graphical representations on drawing sheets shall clearly distinguish the off-site components from the site-built components.</p>
+              </li>
+              <li>
+                <label>3.</label>
+                <p>Specifications for off-site MEP system components shall be provided.</p>
+              </li>
+              <li>
+                <label>4.</label>
+                <p>A list of tests required by the applicable codes and standards or manufacturers for both off-site and on-site MEP system components and commissioning shall be provided.</p>
+              </li>
+            </ol>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch01_Sec104" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>104</number>
+          <title>INSPECTIONS</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec104.1">
+          <titlegroup>
+            <number>104.1</number>
+            <title>General.</title>
+          </titlegroup>
+          <body>
+            <p>Inspections shall include in-plant inspections and on-site inspections. Inspections shall be in accordance with the applicable building codes and standards including ICC 1205.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec104.2">
+          <titlegroup>
+            <number>104.2</number>
+            <title>In-plant inspections.</title>
+          </titlegroup>
+          <body>
+            <p>In-plant inspections shall verify that constructions and tests are in compliance with the approved construction documents.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec104.3">
+          <titlegroup>
+            <number>104.3</number>
+            <title>On-site inspections and testing.</title>
+          </titlegroup>
+          <body>
+            <p>On-site inspections of off-site MEP system components shall verify installation is compliant with approved manufacturer's installation instructions and connections performed on-site are compliant with approved construction documents. When on-site inspections and testing are conducted by the AHJ, inspection procedures prescribed by the AHJ shall be followed. When on-site inspections and testing are conducted by other than the AHJ, scope of such inspections shall be consistent with <xref rid="ICC12102023V1.0_Vo1_Ch01_Sec102.4">Section 102.4</xref> Responsible Parties.</p>
+            <p>On-site connections which require inspections shall include:</p>
+            <ol type="custom">
+              <li>
+                <label>1.</label>
+                <p>Inter-connections between off-site components installed on-site.</p>
+              </li>
+              <li>
+                <label>2.</label>
+                <p>Connections between off-site MEP system components and adjoining site-built MEP system components, including the building structure.</p>
+              </li>
+              <li>
+                <label>3.</label>
+                <p>Other connections involving off-site-built MEP system components which require inspections by the AHJ.</p>
+              </li>
+              <li>
+                <label>4.</label>
+                <p>Connections or installation of “shipped loose off-site items” installed on-site.</p>
+              </li>
+              <li>
+                <label>5.</label>
+                <p>Connections between off-site MEP system components and on-site utilities.</p>
+              </li>
+            </ol>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch01_Sec104.4">
+          <titlegroup>
+            <number>104.4</number>
+            <title>Off-Site Inspections.</title>
+          </titlegroup>
+          <body>
+            <p>Mechanical piping shall be tested in accordance with the <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>, <publication-ref publication-id="IMC2021V3.0">International Mechanical Code</publication-ref> (<publication-ref publication-id="IMC2021V3.0">IMC</publication-ref>) and applicable standards. This testing shall be witnessed by the inspector. All mechanical systems shall be inspected in accordance with the off-site construction rules of the AHJ.</p>
+          </body>
+        </level-3>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch02" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>2</number>
+        <title>DEFINITIONS</title>
+      </titlegroup>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch02_Sec201" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>201</number>
+          <title>GENERAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch02_Sec201.1">
+          <titlegroup>
+            <number>201.1</number>
+            <title>General.</title>
+          </titlegroup>
+          <body>
+            <p>For the purposes of this standard, the terms listed in <xref rid="ICC12102023V1.0_Vo1_Ch02_Sec202">Section 202</xref> shall have the indicated meaning.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch02_Sec201.2">
+          <titlegroup>
+            <number>201.2</number>
+            <title>Undefined terms.</title>
+          </titlegroup>
+          <body>
+            <p>The terms not specifically defined in this standard or in standards referenced herein shall have ordinarily accepted meanings such as the context implies.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch02_Sec202" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>202</number>
+          <title>DEFINITIONS</title>
+        </titlegroup>
+        <body>
+          <p><emphasis type="bold">Abbreviations.</emphasis> The following abbreviations, when used in this standard, shall have the following meanings, unless the context clearly indicates otherwise.</p>
+          <ol type="custom">
+            <li>
+              <label>(1)</label>
+              <p><publication-ref publication-id="IBC2021V2.0">IBC</publication-ref> — <publication-ref publication-id="IBC2021V2.0">International Building Code</publication-ref>.</p>
+            </li>
+            <li>
+              <label>(2)</label>
+              <p>ICC — International Code Council, Inc.</p>
+            </li>
+            <li>
+              <label>(3)</label>
+              <p><publication-ref publication-id="IECC2021V1.0">IECC</publication-ref>— <publication-ref publication-id="IECC2021V1.0">International Energy Conservation Code</publication-ref>.</p>
+            </li>
+            <li>
+              <label>(4)</label>
+              <p><publication-ref publication-id="IFC2021V1.0">IFC</publication-ref>— <publication-ref publication-id="IFC2021V1.0">International Fire Code</publication-ref>.</p>
+            </li>
+            <li>
+              <label>(5)</label>
+              <p><publication-ref publication-id="IFGC2021V2.0">IFGC</publication-ref>— <publication-ref publication-id="IFGC2021V2.0">International Fuel Gas Code</publication-ref>.</p>
+            </li>
+            <li>
+              <label>(6)</label>
+              <p><publication-ref publication-id="IPC2021V3.0">IPC</publication-ref> — <publication-ref publication-id="IPC2021V3.0">International Plumbing Code</publication-ref>.</p>
+            </li>
+            <li>
+              <label>(7)</label>
+              <p><publication-ref publication-id="IRC2021V2.0">IRC</publication-ref> — <publication-ref publication-id="IRC2021V2.0">International Residential Code</publication-ref>.</p>
+            </li>
+            <li>
+              <label>(8)</label>
+              <p><publication-ref publication-id="IMC2021V3.0">IMC</publication-ref>— <publication-ref publication-id="IMC2021V3.0">International Mechanical Code</publication-ref>.</p>
+            </li>
+            <li>
+              <label>(9)</label>
+              <p>NFPA —National Fire Protection Association.</p>
+            </li>
+            <li>
+              <label>(10)</label>
+              <p>OEM —Original Equipment Manufacturer.</p>
+            </li>
+            <li>
+              <label>(11)</label>
+              <p>MEP — Mechanical, Electrical and Plumbing.</p>
+            </li>
+            <li>
+              <label>(12)</label>
+              <p>AHJ — Authority Having Jurisdiction.</p>
+            </li>
+          </ol>
+          <def-list>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def1">
+              <term>ALTERATION. </term>
+              <def>
+                <p>Any construction, other than ordinary repairs of the house or building, to an existing modular building, modular component or panelized system after the manufacturer has attached the certification label.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def2">
+              <term>APPLICABLE CODES AND STANDARDS. </term>
+              <def>
+                <p>The versions of the building code and standards that have been adopted by the state or jurisdiction in which an industrialized (off-site modular) house or building is to be installed.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def3">
+              <term>ASSEMBLY. </term>
+              <def>
+                <p>A collection of modular components assembled into a whole or partial module or modular building.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def4">
+              <term>AUTHORITY HAVING JURISDICTION (AHJ). </term>
+              <def>
+                <p>Organization, state agency, political subdivision, local building department, office or individual charged with the responsibility of administering and enforcing the provisions of the applicable building code.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def5">
+              <term>CERTIFICATION LABEL. </term>
+              <def>
+                <p>A decal, insignia, or alteration decal.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def6">
+              <term>COMMISSIONING. </term>
+              <def>
+                <p>The act of putting building systems in operation at the on-site location of the building.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def7">
+              <term>CONSTRUCTION CONTRACTOR. </term>
+              <def>
+                <p>Organization responsible for all on-site construction.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def8">
+              <term>CONSTRUCTION DOCUMENTS. </term>
+              <def>
+                <p>Designs, plans, and specifications, including written, graphic, and pictorial documents, prepared or assembled for describing the design, location and physical characteristics of the off-site construction necessary to show compliance with the applicable building codes.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def9">
+              <term>DECAL. </term>
+              <def>
+                <p>The approved form of certification issued by the Authority Having Jurisdiction, to be permanently attached to the modular building, modular component or panelized system indicating that it has been constructed to meet or exceed the applicable building code requirements.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def10">
+              <term>INDUSTRIALIZED HOUSING. </term>
+              <def>
+                <p>A residential structure that is designed for the occupancy of one or more families, is constructed in one or more modules, or constructed using one or more modular components, built at a location other than the permanent site and is designed to be used as a permanent residential structure when the module or modular component is transported to the permanent site and erected or installed on a permanent foundation system.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def11">
+              <term>INSTALLATION. </term>
+              <def>
+                <p>The assembly of a modular building, modular component or panelized system on-site and the process of affixing the modular building, modular component or panelized system to land, a foundation, footings or an existing building.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def12">
+              <term>LABELED. </term>
+              <def>
+                <p>Equipment, materials or products to which have been affixed a label, seal, symbol or other identifying mark of a nationally recognized testing laboratory, approved agency or other organization concerned with product evaluation that maintains periodic inspection of the production of the above-labeled items and whose labeling indicates either that the equipment, material or product meets identified standards or has been tested and found suitable for a specified purpose.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def13">
+              <term>LISTED. </term>
+              <def>
+                <p>Equipment, materials, products or services included in a list published by an organization acceptable to the building official and concerned with evaluation of products or services that maintains periodic inspection of production of listed equipment or materials or periodic evaluation of services and whose listing states either that the equipment, material, product or service meets identified standards or has been tested and found suitable for a specified purpose.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def14">
+              <term>MANUFACTURER. </term>
+              <def>
+                <p>The entity responsible for the manufacturing of assemblies, panelized systems, modular buildings, or modular components.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def15">
+              <term>MANUFACTURING PLANT (MP). </term>
+              <def>
+                <p>The location other than the building site, at which modular buildings, modular components, modules, or panels are assembled or manufactured prior to transport to the final construction site.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def16">
+              <term>MANUFACTURING PLANT, PRIMARY (MPP). </term>
+              <def>
+                <p>A facility that completes the construction or fabrication of a modular building, modular component, or module which was begun in the subsidiary manufacturing plant.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def17">
+              <term>MANUFACTURING PLANT, SUBSIDIARY (MPS). </term>
+              <def>
+                <p>A facility that constructs or fabricates portions of a modular building, modular component or module before it is transported to the primary manufacturing plant for completion.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def18">
+              <term>MECHANICAL PIPING. </term>
+              <def>
+                <p>Piping within the mechanical scope such as fuel gas piping, hydronic piping and process piping.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def19">
+              <term>MODULAR BUILDING. </term>
+              <def>
+                <p>Industrialized housing and buildings.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def20">
+              <term>MODULAR COMPONENT. </term>
+              <def>
+                <p>A sub-assembly, subsystem, or combination of elements, including panelized systems, building shells or bathroom pods, for use as a part of a modular building that is not structurally independent, but is a part of structural, plumbing, mechanical, electrical, fire protection, or other systems affecting life safety.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def21">
+              <term>MODULE. </term>
+              <def>
+                <p>A three-dimensional, volumetric section of a modular building designed and approved to be transported as a single section independent of other sections, to a site for on-site construction.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def22">
+              <term>OFF-SITE CONSTRUCTION. </term>
+              <def>
+                <p>A modular building, modular component or panelized system which is designed and constructed in compliance with this standard and is wholly or in substantial part fabricated or assembled in manufacturing plants for installation - or assembly and installation - on a separate building site and has been manufactured in such a manner that all parts or processes cannot be inspected at the installation site without disassembly, damage to, or destruction thereof.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def23">
+              <term>PANEL. </term>
+              <def>
+                <p>A distinct, sectional element in a panelized system.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def24">
+              <term>PANELIZED SYSTEM. </term>
+              <def>
+                <p>Wall, roof or floor components that are constructed at a location other than the building site in a manner that prevents the construction from being inspected at the building site without disassembly, damage or destruction thereof.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def25">
+              <term>PERMANENT FOUNDATION SYSTEM. </term>
+              <def>
+                <p>A foundation system for modular buildings designed to meet the applicable building code. In a permanent foundation system, anchorage of the building to the foundation is provided to resist the uplift and sliding forces that result from the application of the prescribed loads. The use of ground anchors or earth augers to resist uplift or sliding forces is not considered a permanent foundation.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def26">
+              <term>PLUMBING. </term>
+              <def>
+                <p>Piping, fixtures, appurtenances, and appliances, such as water supply, disposal systems, drain or waste pipes, medical gas and vacuum, multipurpose residential fire protection sprinkler systems or any combination of these that: supply, distribute, circulate, recirculate, drain, medical gas or eliminate water, gas, medical vacuum, liquids, and sewage; where such supply, distribution, circulation, drain or elimination systems are used by persons to live, work, or assemble for the intention of connecting to the final destination sites internal source of water, gas, or other liquid supply, medical gas and vacuum or combinations of these, or to the premises source of water, gas, medical gas, medical vacuum or other liquid supply, or combinations of these.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def27">
+              <term>PROTECTION OF CONNECTIONS. </term>
+              <def>
+                <p>The physical protection of connections for mechanical equipment or systems which will be made and commissioned upon building installation at the on-site location.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def28">
+              <term>PUBLIC OR PUBLIC UTILIZATION. </term>
+              <def>
+                <p>Fixtures that have unrestricted exposure to walk-in traffic.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def29">
+              <term>PUBLIC. </term>
+              <def>
+                <p>The people of the state, including individuals, companies, corporations, associations or other groups, however organized, and governmental agencies.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def30">
+              <term>REGISTERED DESIGN PROFESSIONAL. </term>
+              <def>
+                <p>An individual who is registered or licensed to practice their design profession as defined by the statutory requirements of the professional registration laws of the state or jurisdiction in which the project is to be constructed.</p>
+              </def>
+            </def-item>
+            <def-item id="ICC12102023V1.0_Vo1_Ch02_Sec202_Def31">
+              <term>TESTING. </term>
+              <def>
+                <p>The physical process of ensuring the integrity of systems, piping, controls, and compliance with applicable codes, manufacturer's instructions and equipment operational parameters.</p>
+              </def>
+            </def-item>
+          </def-list>
+        </body>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch03" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>3</number>
+        <title>DESIGN</title>
+      </titlegroup>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch03_Sec301" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>301</number>
+          <title>GENERAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec301.1">
+          <titlegroup>
+            <number>301.1</number>
+            <title>Application.</title>
+          </titlegroup>
+          <body>
+            <p>Design of off-site construction shall be in accordance with the provisions of the applicable codes and standards adopted by the authority having jurisdiction. The requirements in this standard shall be in addition to the requirements of the applicable codes and standards.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec301.2">
+          <titlegroup>
+            <number>301.2</number>
+            <title>Alternative materials, design and methods of construction and equipment.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this standard are not intended to prevent the use of alternate materials and methods permitted by <publication-ref publication-id="IBC2021V2.0" internal-id="IBC2021V2.0_Vo1_Ch01_Sec104.11">Section 104.11</publication-ref> of the <publication-ref publication-id="IBC2021V2.0">IBC</publication-ref> and <publication-ref publication-id="IRC2021V2.0" internal-id="IRC2021V2.0_Vo1_Pt01_Ch01_SecR104.11">Section R104.11</publication-ref> of the <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref> as permitted by the adopted codes of the AHJ.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec301.3">
+          <titlegroup>
+            <number>301.3</number>
+            <title>Transportation.</title>
+          </titlegroup>
+          <body>
+            <p>Transportation considerations shall be in accordance with <xref rid="ICC12102023V1.0_Vo1_Ch07">Chapter 7</xref>.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch03_Sec302" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>302</number>
+          <title>MECHANICAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec302.1">
+          <titlegroup>
+            <number>302.1</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this section shall govern the design and installation of mechanical and fuel gas systems for off-site construction.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec302.2">
+          <titlegroup>
+            <number>302.2</number>
+            <title>Application.</title>
+          </titlegroup>
+          <body>
+            <p>Design and installation of mechanical and fuel gas systems shall be in accordance with the provisions of the mechanical and fuel gas codes and standards adopted by the Authority Having Jurisdiction. The requirements in this section shall be in addition to the requirements of the applicable codes and standards.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec302.3">
+          <titlegroup>
+            <number>302.3</number>
+            <title>Construction Documents.</title>
+          </titlegroup>
+          <body>
+            <p>The design documentation shall describe and delineate the portions of the systems that are to be constructed off-site from those that are to be constructed on-site and identify the registered design professional responsible for off-site and on-site MEP system components.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec302.4">
+          <titlegroup>
+            <number>302.4</number>
+            <title>Equipment Location.</title>
+          </titlegroup>
+          <body>
+            <p>Equipment shall be installed in accordance with the equipment manufacturer's instructions.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.4.1">
+            <titlegroup>
+              <number>302.4.1</number>
+            </titlegroup>
+            <body>
+              <p>Equipment installed in unconditioned locations shall be listed and labeled for such applications.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.4.2">
+            <titlegroup>
+              <number>302.4.2</number>
+            </titlegroup>
+            <body>
+              <p>Equipment location shall comply with <publication-ref publication-id="IMC2021V3.0" internal-id="IMC2021V3.0_Vo1_Ch03_Sec303">Section 303</publication-ref> of the <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref>.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec302.5">
+          <titlegroup>
+            <number>302.5</number>
+            <title>Controls and Control Wiring.</title>
+          </titlegroup>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.5.1">
+            <titlegroup>
+              <number>302.5.1</number>
+              <title>Location.</title>
+            </titlegroup>
+            <body>
+              <p>Temperature control devices shall be installed in a central location within the habitable space.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec302.6">
+          <titlegroup>
+            <number>302.6</number>
+            <title>Fire and Smoke Damper Installation.</title>
+          </titlegroup>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.6.1">
+            <titlegroup>
+              <number>302.6.1</number>
+              <title>Access.</title>
+            </titlegroup>
+            <body>
+              <p>Access shall be provided for all fire and smoke barrier devices in accordance with the <publication-ref publication-id="IBC2021V2.0">IBC</publication-ref> and <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref>.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.6.2">
+            <titlegroup>
+              <number>302.6.2</number>
+              <title>Identification.</title>
+            </titlegroup>
+            <body>
+              <p>Smoke and fire dampers shall be permanently identified upon installation at the factory.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.6.3">
+            <titlegroup>
+              <number>302.6.3</number>
+              <title>Inspection.</title>
+            </titlegroup>
+            <body>
+              <p>Smoke and fire dampers shall be inspected at the factory upon installation for compliance with applicable codes, standards and the damper manufacturer's instructions.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec302.7">
+          <titlegroup>
+            <number>302.7</number>
+            <title>System Connections.</title>
+          </titlegroup>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.7.1">
+            <titlegroup>
+              <number>302.7.1</number>
+              <title>Identification.</title>
+            </titlegroup>
+            <body>
+              <p>Where commissioning of systems occurs, mechanical system connections for final on-site connection shall be identified with a permanently affixed marking which indicates purpose and intended function of the pipe or duct. Markings shall have letters with a minimum size of <sup>1</sup>/<sub>2</sub> inch (12.7 mm) tall.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.7.2">
+            <titlegroup>
+              <number>302.7.2</number>
+              <title>Location and Access.</title>
+            </titlegroup>
+            <body>
+              <p>Mechanical system connections shall be accessible for connection on site with working space to permit connection methodology and necessary clearances for combustible construction. Stub-out of piping shall provide access for brazing and connection of fittings.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.7.3">
+            <titlegroup>
+              <number>302.7.3</number>
+              <title>Protection of Connections.</title>
+            </titlegroup>
+            <body>
+              <p>Mechanical system connections shall be protected from damage, shearing or compression.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec302.7.4">
+            <titlegroup>
+              <number>302.7.4</number>
+              <title>Preparation for In-Transit Closure of System Components.</title>
+            </titlegroup>
+            <body>
+              <p>System connections shall be sealed in accordance with <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec402">Section 402</xref> of this standard. Piping systems shall be drawn into a vacuum or according to the OEM instructions for the duration of storage and transportation to the on-site location.</p>
+            </body>
+          </level-4>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch03_Sec303" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>303</number>
+          <title>ELECTRICAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec303.1">
+          <titlegroup>
+            <number>303.1</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this section shall govern electrical wiring systems compliance in the design, assembly, installation, equipment, alternative materials and other details of assemblies manufactured in off-site construction that are not otherwise listed products.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec303.2">
+          <titlegroup>
+            <number>303.2</number>
+            <title>Application.</title>
+          </titlegroup>
+          <body>
+            <p>Design and installation of electrical systems shall be in accordance with the provisions of the electrical codes and standards adopted by the authority having jurisdiction. The requirements in this section shall be in addition to the requirements of the applicable codes and standards.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec303.3">
+          <titlegroup>
+            <number>303.3</number>
+            <title>Construction Documents.</title>
+          </titlegroup>
+          <body>
+            <p>The design documentation shall describe and delineate the portions of the systems that are to be constructed off-site from those that are to be constructed on-site and identify the registered design professional responsible for off-site and on-site elements.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4">
+          <titlegroup>
+            <number>303.4</number>
+            <title>Design.</title>
+          </titlegroup>
+          <body>
+            <p>Electrical system design shall comply with the applicable provisions of NFPA 70, or other electrical codes as adopted by the jurisdiction.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.1">
+            <titlegroup>
+              <number>303.4.1</number>
+              <title>Manufactured Buildings.</title>
+            </titlegroup>
+            <body>
+              <p>Electrical systems for manufactured buildings, building components, relocatable structures shall be designed in accordance with Article 545 of NFPA 70.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.2">
+            <titlegroup>
+              <number>303.4.2</number>
+              <title>Emergency Systems.</title>
+            </titlegroup>
+            <body>
+              <p>Emergency systems shall be designed in accordance with the applicable requirements in the <publication-ref publication-id="IFC2021V1.0">IFC</publication-ref>, <publication-ref publication-id="IBC2021V2.0">IBC</publication-ref>, Article 700 of NFPA 70 and the applicable provisions of NFPA 110 and NFPA 111.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.3">
+            <titlegroup>
+              <number>303.4.3</number>
+              <title>Legally Required Systems.</title>
+            </titlegroup>
+            <body>
+              <p>Legally required systems shall be designed in accordance with Article 701 of NFPA 70 and the applicable provisions of NFPA 110 and NFPA 111.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.4">
+            <titlegroup>
+              <number>303.4.4</number>
+              <title>Optional Standby Systems.</title>
+            </titlegroup>
+            <body>
+              <p>Optional standby systems shall be designed in accordance with Article 702 of NFPA 70.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.5">
+            <titlegroup>
+              <number>303.4.5</number>
+              <title>Energy Storage Systems.</title>
+            </titlegroup>
+            <body>
+              <p>Energy storage systems shall be designed in accordance with the appliable provisions of the <publication-ref publication-id="IFC2021V1.0">IFC</publication-ref> or <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6">
+            <titlegroup>
+              <number>303.4.6</number>
+              <title>Solar Photovoltaic Systems.</title>
+            </titlegroup>
+            <body>
+              <p>Solar photovoltaic systems shall be designed in accordance with the applicable provisions of NFPA 70 and the <publication-ref publication-id="IFC2021V1.0">IFC</publication-ref> or <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>.</p>
+            </body>
+            <level-5 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6.1">
+              <titlegroup>
+                <number>303.4.6.1</number>
+                <title>Listing.</title>
+              </titlegroup>
+              <body>
+                <p>Solar photovoltaic systems shall be listed and labeled in accordance with the following standards:</p>
+                <ol type="custom">
+                  <li>
+                    <label>1.</label>
+                    <p>Photovoltaic modules: UL 1703, or with both UL 61730-1 Photovoltaic (PV) Module Safety Qualification - Part 1: Requirements For Construction, and 61730-2 Photovoltaic (PV) Module Safety Qualification - Part 2: Requirements For Testing.</p>
+                  </li>
+                  <li>
+                    <label>2.</label>
+                    <p>Building Integrated Photovoltaic Systems: UL 7103.</p>
+                  </li>
+                  <li>
+                    <label>3.</label>
+                    <p>Inverters: UL 1741.</p>
+                  </li>
+                  <li>
+                    <label>4.</label>
+                    <p>Rapid Shutdown Devices and Systems: UL 1741.</p>
+                  </li>
+                </ol>
+              </body>
+            </level-5>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.7">
+            <titlegroup>
+              <number>303.4.7</number>
+              <title>Modular Data Centers.</title>
+            </titlegroup>
+            <body>
+              <p>Modular data centers shall be designed in accordance with Article 646 of NFPA 70.</p>
+            </body>
+            <level-5 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.7.1">
+              <titlegroup>
+                <number>303.4.7.1</number>
+                <title>Listing.</title>
+              </titlegroup>
+              <body>
+                <p>Modular data centers shall be listed and labeled in accordance with UL 2755 and comply with Articles 646.3(N) and 646.5 through 646.9 of NFPA 70 or comply with Article 646 of NFPA 70.</p>
+              </body>
+            </level-5>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec303.4.8">
+            <titlegroup>
+              <number>303.4.8</number>
+              <title>Health Care Facilities.</title>
+            </titlegroup>
+            <body>
+              <p>Modular buildings, modular components and modules intended for use in health care facilities shall be designed in accordance with Article 517 of NFPA 70 and NFPA 99 Health Care Facilities Code.</p>
+            </body>
+          </level-4>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch03_Sec304" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>304</number>
+          <title>PLUMBING</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec304.1">
+          <titlegroup>
+            <number>304.1</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this section shall govern the design and installation of plumbing systems for off-site construction.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec304.2">
+          <titlegroup>
+            <number>304.2</number>
+            <title>Application.</title>
+          </titlegroup>
+          <body>
+            <p>Design and installation of plumbing systems shall be in accordance with the provisions of the plumbing codes and standards adopted by the authority having jurisdiction. The requirements in this section shall be in addition to the requirements of the applicable codes and standards.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec304.3">
+          <titlegroup>
+            <number>304.3</number>
+            <title>Construction Documents.</title>
+          </titlegroup>
+          <body>
+            <p>The design documentation shall describe and delineate the portions of the systems that are to be constructed off-site from those that are to be constructed on-site. Identify methods of interconnections between on-site and off-site parts, methods of testing and commissioning of the completed system and the approved inspectors responsible for off-site and on-site testing of the plumbing system.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec304.4">
+          <titlegroup>
+            <number>304.4</number>
+            <title>System Connections.</title>
+          </titlegroup>
+          <body>
+            <p>System connections shall be in accordance with <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec304.4.1">Sections 304.4.1</xref> through <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec304.4.3">304.4.3</xref>.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec304.4.1">
+            <titlegroup>
+              <number>304.4.1</number>
+              <title>Identification.</title>
+            </titlegroup>
+            <body>
+              <p>Where commissioning of systems occurs, plumbing system connections for final on-site connection shall be identified with a permanently affixed marking which indicates purpose and intended function of the pipe or duct. Markings shall have letters with a minimum size of <sup>1</sup>/<sub>2</sub> inch (12.7 mm) tall.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec304.4.2">
+            <titlegroup>
+              <number>304.4.2</number>
+              <title>Location and Access.</title>
+            </titlegroup>
+            <body>
+              <p>Plumbing system connections shall be accessible for connection on site with working space to permit connection. Minimum stub-out of all piping shall be 8 inches (203.2 mm) into the exterior, below the bottom of the floor joist, above the insulation line or vapor barrier or above the roof line.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec304.4.3">
+            <titlegroup>
+              <number>304.4.3</number>
+              <title>Protection of Connections.</title>
+            </titlegroup>
+            <body>
+              <p>Plumbing system connections shall be protected from damage, shearing or compression.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec304.4.4">
+            <titlegroup>
+              <number>304.4.4</number>
+              <title>Preparation for In-Transit Closure of System Components.</title>
+            </titlegroup>
+            <body>
+              <p>System connections shall be sealed in accordance with <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec404">Section 404</xref> of this standard.</p>
+            </body>
+          </level-4>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch03_Sec305" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>305</number>
+          <title>(Reserved)</title>
+        </titlegroup>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch03_Sec306" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>306</number>
+          <title>ENERGY CONSERVATION</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec306.1">
+          <titlegroup>
+            <number>306.1</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this section shall govern the design and installation of energy efficient systems for off-site construction.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec306.2">
+          <titlegroup>
+            <number>306.2</number>
+            <title>Application.</title>
+          </titlegroup>
+          <body>
+            <p>Design and installation of MEP elements for energy efficiency shall be in accordance with the provisions of the energy conservations codes and standards adopted by the Authority Having Jurisdiction. The requirements in this section shall be in addition to the requirements of the applicable codes and standards.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec306.3">
+          <titlegroup>
+            <number>306.3</number>
+            <title>Exterior walls.</title>
+          </titlegroup>
+          <body>
+            <p>Exterior walls shall comply with performance requirements in <publication-ref publication-id="IBC2021V2.0" internal-id="IBC2021V2.0_Vo1_Ch14">IBC Chapter 14</publication-ref> for weather protection, structural load resistance, fire resistance, water resistance and flood resistance, where applicable, and <publication-ref publication-id="IECC2021V1.0" internal-id="IECC2021V1.0_Vo1_CE_Ch04_SecC402">IECC Section C402</publication-ref> or <publication-ref publication-id="IRC2021V2.0" internal-id="IRC2021V2.0_Vo1_Pt03_Ch06">IRC Chapter 6</publication-ref> and <publication-ref publication-id="IRC2021V2.0" internal-id="IRC2021V2.0_Vo1_Pt03_Ch07_SecR703">Sections R703</publication-ref> and <publication-ref publication-id="IRC2021V2.0" internal-id="IRC2021V2.0_Vo1_Pt04_Ch11_SecN1102">N1102 (R402)</publication-ref> for building thermal envelope.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec306.3.1">
+            <titlegroup>
+              <number>306.3.1</number>
+              <title>Control layers.</title>
+            </titlegroup>
+            <body>
+              <p>Where applicable, air, vapor and weather barrier systems and flashing shall be designed and installed to provide continuous barriers.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch03_Sec306.3.2">
+            <titlegroup>
+              <number>306.3.2</number>
+              <title>Continuity of exterior insulation.</title>
+            </titlegroup>
+            <body>
+              <p>Exterior insulation systems shall be designed and installed to be continuous.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch03_Sec306.4">
+          <titlegroup>
+            <number>306.4</number>
+            <title>Tapered Roof Insulation.</title>
+          </titlegroup>
+          <body>
+            <p>The tapered roof insulation calculation that uses the average thickness of sloped roof insulation shall be an average across the full building roof area, and not the average calculated separately for each individual module.</p>
+          </body>
+        </level-3>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch04" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>4</number>
+        <title>OFF-SITE INSTALLATION OF MEP COMPONENTS</title>
+      </titlegroup>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch04_Sec401" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>401</number>
+          <title>GENERAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec401.1">
+          <titlegroup>
+            <number>401.1</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this chapter shall govern the construction and installation of MEP systems in offsite and modular construction.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec401.2">
+          <titlegroup>
+            <number>401.2</number>
+            <title>Concealed System Components.</title>
+          </titlegroup>
+          <body>
+            <p>MEP components that are concealed prior to delivery to the on-site location, shall be tested in accordance with the manufacturer's installation instructions or inspections and testing including the applicable sections of NFPA 70, the <publication-ref publication-id="IECC2021V1.0">IECC</publication-ref>, <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref>, <publication-ref publication-id="IFGC2021V2.0">IFGC</publication-ref>, <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref> and <publication-ref publication-id="IPC2021V3.0">IPC</publication-ref> to detect leaks and defects.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch04_Sec402" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>402</number>
+          <title>MECHANICAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec402.1">
+          <titlegroup>
+            <number>402.1</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this section shall govern the construction and installation of mechanical and fuel gas systems in off-site and modular construction.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec402.2">
+          <titlegroup>
+            <number>402.2</number>
+            <title>Mechanical and Fuel Gas Systems and Components.</title>
+          </titlegroup>
+          <body>
+            <p>Mechanical and fuel gas systems and components shall be installed in accordance with the applicable provisions of the <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>, <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref> and <publication-ref publication-id="IFGC2021V2.0">IFGC</publication-ref>.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec402.3">
+          <titlegroup>
+            <number>402.3</number>
+            <title>Listing and Installation of Mechanical and Fuel Gas Appliances and Equipment.</title>
+          </titlegroup>
+          <body>
+            <p>Mechanical and fuel gas appliances and equipment shall be installed in accordance with their listing and labeling and the manufacturer's instructions.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch04_Sec403" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>403</number>
+          <title>ELECTRICAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec403.1">
+          <titlegroup>
+            <number>403.1</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this section shall govern the construction and installation of electrical systems in off-site and modular construction.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec403.2">
+          <titlegroup>
+            <number>403.2</number>
+            <title>Wiring Integrity.</title>
+          </titlegroup>
+          <body>
+            <p>Wiring installations within off-site and modular construction shall be free from short circuits, ground faults, or any connections to ground other than as required or permitted in the adopted electrical code.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec403.3">
+          <titlegroup>
+            <number>403.3</number>
+            <title>Electrical Execution of Work.</title>
+          </titlegroup>
+          <body>
+            <p>Electrical equipment installed in offsite and modular construction shall be installed in accordance with NFPA 70 and this standard.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch04_Sec403.3.1">
+            <titlegroup>
+              <number>403.3.1</number>
+              <title>Integrity of Electrical Equipment and Connections.</title>
+            </titlegroup>
+            <body>
+              <p>Internal parts of electrical equipment, including busbars, wiring terminals, insulators, and other surfaces, shall not be damaged or contaminated by foreign materials such as paint, plaster, cleaners, abrasives, or corrosive residues. There shall be no damaged parts that may adversely affect safe operation or mechanical strength of the equipment such as parts that are broken, bent, cut or deteriorated by corrosion, chemical action, or overheating.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec403.4">
+          <titlegroup>
+            <number>403.4</number>
+            <title>Listing and Installation of Electrical Equipment.</title>
+          </titlegroup>
+          <body>
+            <p>Electrical equipment and wiring methods shall be installed in accordance with their listing and labeling and the manufacturer's instructions.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec403.5">
+          <titlegroup>
+            <number>403.5</number>
+            <title>Interconnection.</title>
+          </titlegroup>
+          <body>
+            <p>Provisions for interconnecting electrical wiring methods between modules, modular components and panelized systems shall be identified in the construction documents. Outlet, device, pull, and junction boxes including conduit bodies shall be installed so that the contained wiring is accessible in accordance with NFPA 70.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch04_Sec403.5.1">
+            <titlegroup>
+              <number>403.5.1</number>
+              <title>Nonmetallic-Sheathed Cable Interconnectors.</title>
+            </titlegroup>
+            <body>
+              <p>Nonmetallic-sheathed cable interconnector devices of insulating material that are listed and labeled to UL 2256 Outline for Nonmetallic Sheathed Cable Interconnects shall be permitted to be used without boxes in accordance with their listing and the manufacturer's installation instructions.</p>
+            </body>
+          </level-4>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch04_Sec404" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>404</number>
+          <title>PLUMBING</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec404.1">
+          <titlegroup>
+            <number>404.1</number>
+            <title>Scope.</title>
+          </titlegroup>
+          <body>
+            <p>The provisions of this section shall govern the construction and installation of plumbing systems in off-site and modular construction.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch04_Sec404.2">
+          <titlegroup>
+            <number>404.2</number>
+            <title>Plumbing Systems and Components.</title>
+          </titlegroup>
+          <body>
+            <p>Plumbing systems and components installed off-site shall meet the applicable requirements outlined in the <publication-ref publication-id="IPC2021V3.0">IPC</publication-ref> or <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>.</p>
+          </body>
+        </level-3>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch05" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>5</number>
+        <title>OFF-SITE TESTING AND INSPECTION</title>
+      </titlegroup>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch05_Sec501" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>501</number>
+          <title>GENERAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec501.1">
+          <titlegroup>
+            <number>501.1</number>
+            <title>General.</title>
+          </titlegroup>
+          <body>
+            <p>Off-site construction, Manufacturing Plants and Manufacturing Plant, Primary shall comply with the provisions of this chapter.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch05_Sec502" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>502</number>
+          <title>MECHANICAL TESTNG</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec502.1">
+          <titlegroup>
+            <number>502.1</number>
+            <title>Concealed System Components.</title>
+          </titlegroup>
+          <body>
+            <p>Mechanical components concealed prior to delivery to the on-site location, shall be tested as prescribed by the manufacturer's installation instructions or Inspections and Testing section of the <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref> to disclose leaks and defects.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch05_Sec503" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>503</number>
+          <title>ELECTRICAL TESTNG</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec503.1">
+          <titlegroup>
+            <number>503.1</number>
+            <title>Dielectric Strength Test.</title>
+          </titlegroup>
+          <body>
+            <p>The wiring concealed within off-site and modular construction shall be subjected to a dielectric strength test in accordance with Section 550.17(A) of NFPA 70.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec503.2">
+          <titlegroup>
+            <number>503.2</number>
+            <title>Continuity and Operational Tests and Polarity Checks.</title>
+          </titlegroup>
+          <body>
+            <p>The off-site and modular construction shall be subjected to continuity and operational tests and polarity checks in accordance with Section 550.17(B) of NFPA 70 and the manufacturer's instructions.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch05_Sec503.2.1">
+            <titlegroup>
+              <number>503.2.1</number>
+              <title>GFCI and AFCI.</title>
+            </titlegroup>
+            <body>
+              <p>Ground-fault circuit-interrupter protection for personnel (GFCI) and Arc-fault circuit-interrupter protection (AFCI) shall be tested in accordance with the manufacturer's instructions.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch05_Sec503.2.2">
+            <titlegroup>
+              <number>503.2.2</number>
+              <title>GFPE.</title>
+            </titlegroup>
+            <body>
+              <p>Where provided, ground-fault protection of equipment (GFPE) shall be performance tested in accordance with NFPA 70 Section 230.95(C).</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec503.3">
+          <titlegroup>
+            <number>503.3</number>
+            <title>Electrical Testing.</title>
+          </titlegroup>
+          <body>
+            <p>Where performed, electrical testing shall be in accordance with the test equipment manufacturer's instructions.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch05_Sec504" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>504</number>
+          <title>PLUMBING TESTNG</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec504.1">
+          <titlegroup>
+            <number>504.1</number>
+            <title>Plumbing Testing.</title>
+          </titlegroup>
+          <body>
+            <p>Plumbing testing shall be performed in accordance with the applicable sections of the <publication-ref publication-id="IPC2021V3.0">IPC</publication-ref>, <publication-ref publication-id="IPC2021V3.0" internal-id="IPC2021V3.0_Vo1_Ch03_Sec312">Section 312</publication-ref> or <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>, <publication-ref publication-id="IRC2021V2.0" internal-id="IRC2021V2.0_Vo1_Pt07_Ch25_SecP2503">Section P2503</publication-ref>.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch05_Sec505" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>505</number>
+          <title>ENERGY EFFICIENCY COMPONENTS TESTNG</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec505.1">
+          <titlegroup>
+            <number>505.1</number>
+            <title>Energy Efficiency Components Testing.</title>
+          </titlegroup>
+          <body>
+            <p>Components described in <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec505.1.1">Sections 505.1.1</xref> and <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec505.1.2">505.1.2</xref> shall be tested.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch05_Sec505.1.1">
+            <titlegroup>
+              <number>505.1.1</number>
+              <title>Air Leakage QA/QC.</title>
+            </titlegroup>
+            <body>
+              <p>Where mechanical elements penetrate or are part of the air barrier, a visual inspection and air leakage testing shall be incorporated into the manufacturing plant QA/QC plan. Testing shall be conducted as specified in the referenced <publication-ref publication-id="IECC2021V1.0">IECC</publication-ref>.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch05_Sec505.1.2">
+            <titlegroup>
+              <number>505.1.2</number>
+              <title>Duct Testing.</title>
+            </titlegroup>
+            <body>
+              <p>Ducts that are concealed prior to delivery to the on-site location, shall be leakage tested in accordance with applicable standards including the testing sections in the <publication-ref publication-id="IECC2021V1.0">IECC</publication-ref> to detect leaks and defects. Duct systems that are fully installed off-site shall be tested, adjusted, and balanced in accordance with the <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref> by a certified TAB technician prior to delivery to the on-site location.</p>
+            </body>
+          </level-4>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch05_Sec506" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>506</number>
+          <title>LOCATION</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec506.1">
+          <titlegroup>
+            <number>506.1</number>
+            <title>Location.</title>
+          </titlegroup>
+          <body>
+            <p>Where plants used to manufacturer or construct MEP system components in accordance with this standard are located directly on-site where the proposed MEP system components are to be installed, they shall not be considered off-site construction and this standard shall not apply.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch05_Sec507" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>507</number>
+          <title>QA/QC PLAN</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec507.1">
+          <titlegroup>
+            <number>507.1</number>
+            <title>QA/QC Plan Requirement.</title>
+          </titlegroup>
+          <body>
+            <p>The plan shall be accordance with Section 503 of ICC 1200. Each Manufacturing Plant, it's primary and subsidiary, shall have an approved QA/QC plan in accordance with Chapter 5 of ICC 1205 prior to commencing fabrication or construction activities.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec507.2">
+          <titlegroup>
+            <number>507.2</number>
+            <title>QA/QC Process.</title>
+          </titlegroup>
+          <body>
+            <p>The process shall be accordance with Section 504 of ICC 1200. Each Manufacturing Plant, its primary and subsidiary, shall have a printed copy of the approved QA/QC plan available for inspection.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch05_Sec508" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>508</number>
+          <title>INSPECTION</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec508.1">
+          <titlegroup>
+            <number>508.1</number>
+            <title>Availability.</title>
+          </titlegroup>
+          <body>
+            <p>Each Manufacturing Plant, its primary and subsidiary, shall not restrict access by the AHJ, or their authorized representative, at any time when manufacturing or construction activities are occurring.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec508.2">
+          <titlegroup>
+            <number>508.2</number>
+            <title>Notification.</title>
+          </titlegroup>
+          <body>
+            <p>Each Manufacturing Plant, its primary and subsidiary, shall notify the AHJ, or their authorized representative, prior to the commencement of fabrication or construction projects in accordance with the approved QA/QC plan.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch05_Sec508.3">
+          <titlegroup>
+            <number>508.3</number>
+            <title>Inspection.</title>
+          </titlegroup>
+          <body>
+            <p>Inspection of MEP systems installed in off-site construction shall be in accordance with the appliable provisions of ICC 1205.</p>
+          </body>
+        </level-3>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch06" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>6</number>
+        <title>OFF-SITE STORAGE</title>
+      </titlegroup>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch06_Sec601" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>601</number>
+          <title>GENERAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch06_Sec601.1">
+          <titlegroup>
+            <number>601.1</number>
+            <title>General.</title>
+          </titlegroup>
+          <body>
+            <p>Off-site construction and MEP system components shall be in accordance with the approved plans and provisions of the applicable codes and standards adopted by the authority having jurisdiction. The requirements in this section shall be in addition to the requirements of the applicable codes and standards.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch06_Sec602" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>602</number>
+          <title>TEMPORARY SUPPORTS AND SHORING</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch06_Sec602.1">
+          <titlegroup>
+            <number>602.1</number>
+            <title>Temporary Supports and Shoring.</title>
+          </titlegroup>
+          <body>
+            <p>Where required by the AHJ, the designer shall provide the details where required to retain the same vertical support arrangement throughout and preserve the integrity of the structure during manufacture, transportation and on-site storage.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch06_Sec603" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>603</number>
+          <title>OFF-SITE STORAGE</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch06_Sec603.1">
+          <titlegroup>
+            <number>603.1</number>
+            <title>Stacking.</title>
+          </titlegroup>
+          <body>
+            <p>The manufacturer shall provide details to address additional vertical or horizontal loading on modules while stacked in temporary storage. These details shall include measures prescribing maximum stacking of modules.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch06_Sec603.2">
+          <titlegroup>
+            <number>603.2</number>
+            <title>Weather Protection.</title>
+          </titlegroup>
+          <body>
+            <p>The manufacturer shall take precautions to protect stored modules from weather.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch06_Sec604" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>604</number>
+          <title>PROTECTION</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch06_Sec604.1">
+          <titlegroup>
+            <number>604.1</number>
+            <title>Materials Protection.</title>
+          </titlegroup>
+          <body>
+            <p>All mechanical, electrical, and plumbing materials, appliances and equipment shall be protected from weather, moisture and contaminant sources in accordance with their manufacturer's recommendations.</p>
+          </body>
+        </level-3>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch07" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>7</number>
+        <title>TRANSPORTATION AND STORAGE</title>
+      </titlegroup>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch07_Sec701" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>701</number>
+          <title>GENERAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch07_Sec701.1">
+          <titlegroup>
+            <number>701.1</number>
+            <title>General.</title>
+          </titlegroup>
+          <body>
+            <p>The purpose of this section is to ensure that equipment and associated components, installed off-site, are protected from damage until final installation and commissioning on-site. Transportation of MEP system components which have been manufactured or constructed off-site shall comply with the provisions of this chapter. The manufacturer shall provide, with each set of MEP system components that is to be installed in the same manner, instructions that include transport, lifting and placement procedures where applicable.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch07_Sec702" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>702</number>
+          <title>ON-SITE STORAGE OF MEP COMPONENTS</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch07_Sec702.1">
+          <titlegroup>
+            <number>702.1</number>
+            <title>On-Site Storage.</title>
+          </titlegroup>
+          <body>
+            <p>The construction contractor shall designate a staging area on-site for MEP components.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch07_Sec702.2">
+          <titlegroup>
+            <number>702.2</number>
+            <title>Stacking.</title>
+          </titlegroup>
+          <body>
+            <p>The construction contractor shall utilize stacking details provided by the manufacturer to counter additional vertical or horizontal loading on the components while stacked in temporary storage. These details shall limit the maximum stacking of components.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch07_Sec702.3">
+          <titlegroup>
+            <number>702.3</number>
+            <title>Weather and Physical Protection.</title>
+          </titlegroup>
+          <body>
+            <p>The construction contractor shall protect stored components from weather and physical damage.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch07_Sec702.4">
+          <titlegroup>
+            <number>702.4</number>
+            <title>Staging.</title>
+          </titlegroup>
+          <body>
+            <p>MEP components that are staged shall be scheduled to minimize the length of time they are on-site.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch07_Sec702.5">
+          <titlegroup>
+            <number>702.5</number>
+            <title>Protection of Systems.</title>
+          </titlegroup>
+          <body>
+            <p>Protection of systems shall be in accordance with <xref rid="ICC12102023V1.0_Vo1_Ch07_Sec702.5.1">Sections 702.5.1</xref> through <xref rid="ICC12102023V1.0_Vo1_Ch07_Sec702.5.6">702.5.6</xref>.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch07_Sec702.5.1">
+            <titlegroup>
+              <number>702.5.1</number>
+              <title>Refrigeration equipment.</title>
+            </titlegroup>
+            <body>
+              <p>Internal and external components of refrigeration systems, including wiring, tubing and drain connections shall be protected from impact, vibration and exposure to corrosive environments. The system shall be sealed from dust, debris, insects and corrosive contaminants during construction processes. Refrigerant ports shall be closed and sealed according to manufacturer's guidelines for transportation and storage.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch07_Sec702.5.2">
+            <titlegroup>
+              <number>702.5.2</number>
+              <title>HVAC and Plumbing Equipment.</title>
+            </titlegroup>
+            <body>
+              <p>Internal and external components of HVAC and plumbing equipment, including wiring and drain connections shall be protected from impact, vibration and exposure to corrosive environments. Packaged and split system outdoor and indoor units shall be sealed from dust, debris, insects and corrosive contaminants during construction processes. Refrigerant ports shall be closed and sealed according to manufacturer's guidelines for transportation and storage.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch07_Sec702.5.3">
+            <titlegroup>
+              <number>702.5.3</number>
+              <title>Exhaust and Ventilation Systems.</title>
+            </titlegroup>
+            <body>
+              <p>Exhaust and ventilation systems shall be protected from damage of duct materials. Openings shall be sealed from foreign objects and substances including insects and rodents.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch07_Sec702.5.4">
+            <titlegroup>
+              <number>702.5.4</number>
+              <title>Ducts.</title>
+            </titlegroup>
+            <body>
+              <p>HVAC ductwork shall be protected from damage of duct construction materials. Openings shall be sealed from foreign objects and substances including insects and rodents.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch07_Sec702.5.5">
+            <titlegroup>
+              <number>702.5.5</number>
+              <title>Piping.</title>
+            </titlegroup>
+            <body>
+              <p>Mechanical, fuel gas, and plumbing piping shall be protected from damage. Openings shall be sealed from foreign objects and substances including insects and rodents. Contractors responsible for installing the fire suppression piping shall cap and strap all open connections.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch07_Sec702.5.6">
+            <titlegroup>
+              <number>702.5.6</number>
+              <title>Electrical Equipment.</title>
+            </titlegroup>
+            <body>
+              <p>Electrical equipment shall be protected from physical damage, contamination by dust and debris, and damage from weather during construction.</p>
+            </body>
+          </level-4>
+        </level-3>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch08" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>8</number>
+        <title>ON-SITE INSTALLATION</title>
+      </titlegroup>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch08_Sec801" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>801</number>
+          <title>GENERAL</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec801.1">
+          <titlegroup>
+            <number>801.1</number>
+            <title>General.</title>
+          </titlegroup>
+          <body>
+            <p>The manufacturer shall provide instructions that include installation procedures and layout information. Building systems shall be installed in accordance with the manufacturer's instructions and the applicable provision of the <publication-ref publication-id="IPC2021V3.0">IPC</publication-ref>, NFPA 70, NFPA 13, NFPA 72, <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref>, <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>, <publication-ref publication-id="IECC2021V1.0">IECC</publication-ref>, <publication-ref publication-id="IFGC2021V2.0">IFGC</publication-ref> and all referenced standards. All on-site work shall be permitted, inspected and approved by the authority having jurisdiction.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch08_Sec802" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>802</number>
+          <title>SOILS AND FOUNDATION</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec802.1">
+          <titlegroup>
+            <number>802.1</number>
+            <title>Foundation.</title>
+          </titlegroup>
+          <body>
+            <p>Where a foundation is installed, a separate plan, prepared where required by a registered design professional, shall be submitted for permit.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec802.2">
+          <titlegroup>
+            <number>802.2</number>
+            <title>Loads.</title>
+          </titlegroup>
+          <body>
+            <p>The foundation shall be designed to support the building, applied loads, and all construction loads. The foundation shall be designed to consider all geotechnical and soil limits places on the building and foundation at the site.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch08_Sec803" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>803</number>
+          <title>INSTALLATION TOLERANCES</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec803.1">
+          <titlegroup>
+            <number>803.1</number>
+            <title>Installation Tolerances.</title>
+          </titlegroup>
+          <body>
+            <p>The registered design professional shall detail in the construction documents the required construction tolerances for fitting each module to each module and to the foundation. Terms shall be as defined in ISO 6707-1:2020.</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch08_Sec804" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>804</number>
+          <title>CONNECTIONS</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec804.1">
+          <titlegroup>
+            <number>804.1</number>
+            <title>Manufacturer Instructions.</title>
+          </titlegroup>
+          <body>
+            <p>The manufacturer shall provide instructions that describe the details for the following:</p>
+            <ol type="custom">
+              <li>
+                <label>1.</label>
+                <p>Connecting the modules or panelized systems to provide the required structural strength and stiffness.</p>
+              </li>
+              <li>
+                <label>2.</label>
+                <p>Maintaining the integrity of the air barrier system, vapor barrier, insulation, sheathing membrane, cladding, roofing and flashing at the joints between each module or panelized system.</p>
+              </li>
+              <li>
+                <label>3.</label>
+                <p>Connecting ducting, piping and wiring, and maintaining the integrity of sealing and insulation.</p>
+              </li>
+              <li>
+                <label>4.</label>
+                <p>Maintaining the integrity of fire separations and providing fire blocking and firestopping between modules where required.</p>
+              </li>
+              <li>
+                <label>5.</label>
+                <p>Foundation loads, anchorage details and required capacity of anchorage devices.</p>
+              </li>
+              <li>
+                <label>6.</label>
+                <p>Maximum foundation support, spacings, and any additional information necessary for the proper support of the modular building.</p>
+              </li>
+              <li>
+                <label>7.</label>
+                <p>Information on the connection of services for MEP systems.</p>
+              </li>
+              <li>
+                <label>8.</label>
+                <p>Installation of all other items to be installed or completed on site.</p>
+              </li>
+              <li>
+                <label>9.</label>
+                <p>Connections of nonstructural components including MEP systems shall also be seismically braced in accordance with ASCE/SEI 7 where required by the applicable building code if the on-site building location is in a seismic region.</p>
+              </li>
+            </ol>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch08_Sec805" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>805</number>
+          <title>ON-SITE TESTING AND COMMISSIONING</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec805.1">
+          <titlegroup>
+            <number>805.1</number>
+            <title>On-Site Testing and Commissioning of Mechanical Systems.</title>
+          </titlegroup>
+          <body>
+            <p>On-site testing and commissioning shall be conducted by the licensed mechanical contractor. Commissioning shall be in accordance with the manufacturer's start-up and testing requirements and to include integration of off-site and on-site assembled components, and, where applicable, follow the commissioning guidelines in the referenced <publication-ref publication-id="IECC2021V1.0">IECC</publication-ref>.</p>
+          </body>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec805.2">
+          <titlegroup>
+            <number>805.2</number>
+            <title>Mechanical Components.</title>
+          </titlegroup>
+          <body>
+            <p>Mechanical components, appliances and equipment that have been altered, extended, or repaired shall be tested in accordance with the manufacturer's installation instructions or Inspections and Testing section of the <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref>, <publication-ref publication-id="IFGC2021V2.0">IFGC</publication-ref> or <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref> as applicable to disclose leaks and defects.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch08_Sec805.2.1">
+            <titlegroup>
+              <number>805.2.1</number>
+              <title>Reconditioning and Repair.</title>
+            </titlegroup>
+            <body>
+              <p>Damaged mechanical components, appliances and equipment shall be reconditioned or repaired in accordance with the applicable requirements in the <publication-ref publication-id="IMC2021V3.0">IMC</publication-ref>, <publication-ref publication-id="IFGC2021V2.0">IFGC</publication-ref> or <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref> as applicable and the equipment manufacturer's instructions.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec805.3">
+          <titlegroup>
+            <number>805.3</number>
+            <title>On-Site Testing of Electrical Systems.</title>
+          </titlegroup>
+          <body>
+            <p>Where required by the AHJ, electrical wiring and equipment shall be tested on-site in accordance with <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec503">Section 503</xref> and the manufacturer's instructions.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch08_Sec805.3.2">
+            <titlegroup>
+              <number>805.3.2</number>
+              <title>On-Site Commissioning of Electrical Systems.</title>
+            </titlegroup>
+            <body>
+              <p>Electrical equipment and wiring shall be commissioned in accordance with the manufacturer's instructions.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch08_Sec805.3.3">
+            <titlegroup>
+              <number>805.3.3</number>
+              <title>Reconditioning and Repair.</title>
+            </titlegroup>
+            <body>
+              <p>Damaged electrical equipment and wiring shall be reconditioned or repaired in accordance with the applicable requirements in NFPA 70 and the electrical equipment manufacturer's instructions. Electrical equipment prohibited from being reconditioned in accordance with NFPA 70 shall not be used.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec805.4">
+          <titlegroup>
+            <number>805.4</number>
+            <title>Plumbing Systems.</title>
+          </titlegroup>
+          <body>
+            <p>Plumbing systems shall be tested in accordance with the following:</p>
+            <ol type="custom">
+              <li>
+                <label>1.</label>
+                <p>Plumbing systems shall be suitable for on-site testing.</p>
+              </li>
+              <li>
+                <label>2.</label>
+                <p>Plumbing piping systems shall be capped concurrent with the piping system material and to withstand the testing pressures applied to the piping system.</p>
+              </li>
+              <li>
+                <label>3.</label>
+                <p>Plumbing installations shall be visually inspected and pressure tested to determine that the materials, design, fabrication and installation practices comply with the requirements of this standard.</p>
+              </li>
+              <li>
+                <label>4.</label>
+                <p>Where approved, plumbing systems can be concealed.</p>
+              </li>
+              <li>
+                <label>5.</label>
+                <p>Tests shall be maintained at initial test pressures for the duration of the construction.</p>
+              </li>
+              <li>
+                <label>6.</label>
+                <p>The plumbing systems shall withstand the test pressure specified without showing any evidence of leakage or other defects.</p>
+              </li>
+              <li>
+                <label>7.</label>
+                <p>Where leakage or other defects are located, the affected portion of the plumbing system shall be repaired or replaced and retested.</p>
+              </li>
+              <li>
+                <label>8.</label>
+                <p>Test pressure shall be measured with a pressure-measuring device designed and calibrated to read, record or indicate a pressure loss caused by leakage during the pressure test period.</p>
+                <ol type="custom">
+                  <li>
+                    <label>8.1.</label>
+                    <p>Mechanical gauges used to measure positive test pressures shall have a range such that the highest end of the scale is not greater than five times the test pressure.</p>
+                  </li>
+                  <li>
+                    <label>8.2</label>
+                    <p>Mechanical gauges used to measure vacuum test pressures shall have a range such that the gauge does not read a vacuum greater than -25 per square inch or a negative 50 inches of mercury column (-169 kPa).</p>
+                  </li>
+                </ol>
+              </li>
+              <li>
+                <label>9.</label>
+                <p>Testing of plumbing systems shall be performed to protect the safety of employees and the public during the test.</p>
+              </li>
+              <li>
+                <label>10.</label>
+                <p>Where required, expansion joints shall be provided with temporary restraints for the additional thrust load under test.</p>
+              </li>
+              <li>
+                <label>11.</label>
+                <p>Tests shall be maintained at initial test pressures in transportation to the final site destination.</p>
+              </li>
+              <li>
+                <label>12.</label>
+                <p>Testing concludes once test pressures are verified at the final delivery site by means of special inspection.</p>
+              </li>
+              <li>
+                <label>13.</label>
+                <p>Special inspection shall be performed as follows:</p>
+                <ol type="custom">
+                  <li>
+                    <label>13.1</label>
+                    <p>A 3rd party agency shall provide information to the Authority Having Jurisdiction that the agency meets the applicable requirements to perform the special inspection.</p>
+                  </li>
+                  <li>
+                    <label>13.2</label>
+                    <p>The 3rd party agency shall be independent from the contractor responsible for the work being inspected. The agency shall disclose to the Authority Having Jurisdiction possible conflicts of interest.</p>
+                  </li>
+                  <li>
+                    <label>13.3</label>
+                    <p>Where leakage or other defects are located, the affected portion of the plumbing system shall be repaired or replaced and retested.</p>
+                  </li>
+                  <li>
+                    <label>13.4</label>
+                    <p>Where on-site repairs are required, they shall be subject to local permitting, inspection and licensing requirements for plumbing installations. Documentation of special inspection shall be provided to the Authority having Jurisdiction.</p>
+                  </li>
+                </ol>
+              </li>
+            </ol>
+            <p>Test reports that verify plumbing system test pressures conducted by the agency in accordance with this standard shall be provided to the Authority Having Jurisdiction.</p>
+          </body>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch08_Sec805.4.1">
+            <titlegroup>
+              <number>805.4.1</number>
+              <title>Rough Piping Installation.</title>
+            </titlegroup>
+            <body>
+              <p>For completed rough piping installations; water, drain waste and venting systems shall be tested in accordance with the applicable requirements of the <publication-ref publication-id="IPC2021V3.0">IPC</publication-ref> or the <publication-ref publication-id="IRC2021V2.0">IRC</publication-ref>.</p>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch08_Sec805.4.2">
+            <titlegroup>
+              <number>805.4.2</number>
+              <title>Fuel Gas Piping.</title>
+            </titlegroup>
+            <body>
+              <p>Fuel gas piping shall be tested by one of the following:</p>
+              <ol type="custom">
+                <li>
+                  <label>1.</label>
+                  <p><emphasis type="bold">Positive Pressure:</emphasis> Pressure not less than 11/2 times the proposed maximum working pressure, but not less than 3 pounds per square inch gauge (20 kPa gauge), irrespective of design pressure. Where the test pressure exceeds 125 pounds per square inch gauge (862 kPa gauge), the test pressure shall not exceed a value that produces a hoop stress in the piping greater than 50 percent of the specified minimum yield strength of the pipe. The test medium shall be air, nitrogen, carbon dioxide or an inert gas. Oxygen shall not be used as a test medium.</p>
+                </li>
+                <li>
+                  <label>2.</label>
+                  <p><emphasis type="bold">Vacuum:</emphasis> The portion under test shall be evacuated of air by a vacuum-type pump to achieve a uniform gauge pressure of -5 pounds per square inch (-34 kPa) or -10 inches of mercury column.</p>
+                </li>
+              </ol>
+            </body>
+          </level-4>
+          <level-4 id="ICC12102023V1.0_Vo1_Ch08_Sec805.4.3">
+            <titlegroup>
+              <number>805.4.3</number>
+              <title>Medical Gas and Vacuum Systems.</title>
+            </titlegroup>
+            <body>
+              <p>Medical gas and vacuum systems shall be tested in accordance with NFPA 99.</p>
+            </body>
+          </level-4>
+        </level-3>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec805.5">
+          <titlegroup>
+            <number>805.5</number>
+            <title>Energy Efficiency Systems.</title>
+          </titlegroup>
+          <body>
+            <p>Energy efficiency systems shall be tested in accordance with the following:</p>
+          </body>
+        </level-3>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch08_Sec806" role="legis-section">
+        <titlegroup>
+          <label>SECTION</label>
+          <number>806</number>
+          <title>DISINFECTION OF POTABLE WATER SYSTEM</title>
+        </titlegroup>
+        <level-3 id="ICC12102023V1.0_Vo1_Ch08_Sec806.1">
+          <titlegroup>
+            <number>806.1</number>
+            <title>New Potable Water Systems.</title>
+          </titlegroup>
+          <body>
+            <p>New potable water systems shall be purged of deleterious matter and disinfected prior to utilization. The method shall be prescribed by the health authority or water purveyor having jurisdiction or, in the absence of a prescribed method, the procedure described in either AWWA C651 or AWWA C652 or as described in this section. This requirement shall apply to on-site or in-plant fabrication of a system of to a modular portion of a system. The method is as follows:</p>
+            <ol type="custom">
+              <li>
+                <label>1.</label>
+                <p>The pipe system shall be flushed with clean, potable water until dirty water does not appear at the points of outlet.</p>
+              </li>
+              <li>
+                <label>2.</label>
+                <p>The system or part thereof shall be filled with a water/chlorine solution containing not less than 50 parts per million (50 mg/L) of chlorine, and the system or part thereof shall be valved off and allowed to stand for 24 hours; or the system or part thereof shall be filled with a water/chlorine solution containing not less than 200 parts per million (200 mg/L) of chlorine and allowed to stand for 3 hours.</p>
+              </li>
+              <li>
+                <label>3.</label>
+                <p>Following the required standing time, the system shall be flushed with clean potable water until the chlorine is purged from the system.</p>
+              </li>
+              <li>
+                <label>4.</label>
+                <p>The procedure shall be repeated where shown by a bacteriological examination that contamination remains present in the system.</p>
+              </li>
+            </ol>
+          </body>
+        </level-3>
+      </level-2>
+    </level-1>
+    <level-1 id="ICC12102023V1.0_Vo1_Ch09" role="chapter">
+      <titlegroup>
+        <label>CHAPTER</label>
+        <number>9</number>
+        <title>REFERENCED STANDARDS</title>
+      </titlegroup>
+      <body>
+        <p>This chapter lists the standards that are referenced in various sections of this document. The standards are listed herein by the promulgating agency of the standard, the standard identification, the effective date and title, and the section or sections of this document that reference the standard.</p>
+      </body>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch09_PromASCE-SEI" role="legis-section">
+        <titlegroup>
+          <title/>
+        </titlegroup>
+        <body>
+          <p>
+            <url href="http://www.asce-sei.org">ASCE/SEI</url>
+          </p>
+          <p>ASCE/SEI 7 -22</p>
+          <p>Minimum Design Loads and Associated Criteria for Buildings and Other Structures</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec804.1">804.1</xref>
+          </p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch09_PromAWWA" role="legis-section">
+        <titlegroup>
+          <title/>
+        </titlegroup>
+        <body>
+          <p>
+            <url href="http://www.awwa.org">AWWA</url>
+          </p>
+          <p>AWWA C651</p>
+          <p>Disinfecting Water Mains</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec806.1">806.1</xref>
+          </p>
+          <p>AWWA C652</p>
+          <p>Disinfecting of Water Storage Facilities</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec806.1">806.1</xref>
+          </p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch09_PromICC" role="legis-section">
+        <titlegroup>
+          <title/>
+        </titlegroup>
+        <body>
+          <p>
+            <url href="http://www.iccsafe.org">ICC</url>
+          </p>
+          <p>IBC - 2021</p>
+          <p>International Building Code</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch01_Sec101.3">101.3</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch01_Sec103.1">103.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec301.2">301.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec302.6.1">302.6.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.2">303.4.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec306.3">306.3</xref></p>
+          <p>IECC- 2021</p>
+          <p>International Energy Conservation Code</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch03_Sec302.4">302.4</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec306.3">306.3</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec401.2">401.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec505.1.1">505.1.1</xref>, 501.1.2, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec801.1">801.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.1">805.1</xref></p>
+          <p>IFC - 2021</p>
+          <p>International Fire Code</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.2">303.4.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.5">303.4.5</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6">303.4.6</xref></p>
+          <p>IFGC- 2021</p>
+          <p>International Fuel Gas Code</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch04_Sec401.2">401.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec402.2">402.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec801.1">801.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.2">805.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.2.1">805.2.1</xref></p>
+          <p>IMC - 2021</p>
+          <p>International Mechanical Code</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch01_Sec104.4">104.4</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec302.4.2">302.4.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec302.6.1">302.6.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec401.2">401.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec402.2">402.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec502.1">502.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec505.1.2">505.1.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec801.1">801.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.2">805.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.2.1">805.2.1</xref></p>
+          <p>IPC - 2021</p>
+          <p>International Plumbing Code</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch04_Sec401.2">401.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec404.2">404.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec504.1">504.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec801.1">801.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.4.1">805.4.1</xref></p>
+          <p>IRC - 2021</p>
+          <p>International Residential Code</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch01_Sec101.3">101.3</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch01_Sec103.1">103.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch01_Sec104.4">104.4</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec301.2">301.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.5">303.4.5</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6">303.4.6</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec306.3">306.3</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec401.2">401.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec402.2">402.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec404.2">404.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec504.1">504.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec801.1">801.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.2">805.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.2.1">805.2.1</xref>, 804.4.1</p>
+          <p>ICC 1200 - 2021</p>
+          <p>Standard for Off-Site Construction: Planning, Design, Fabrication and Assembly</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch05_Sec507.1">507.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec507.2">507.2</xref></p>
+          <p>ICC 1205 -2021</p>
+          <p>Standard for Off-Site Construction: Inspection and Regulatory Compliance</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch01_Sec104.1">104.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec507.1">507.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec508.3">508.3</xref></p>
+          <p>ISO 6707-1:2020</p>
+          <p>Buildings and Civil Engineering Works - Vocabulary</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec803.1">803.1</xref>
+          </p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch09_PromNFPA" role="legis-section">
+        <titlegroup>
+          <title/>
+        </titlegroup>
+        <body>
+          <p>
+            <url href="http://www.nfpa.org">NFPA</url>
+          </p>
+          <p>NFPA 13</p>
+          <p>Standard for the Installation of Sprinkler Systems</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec801.1">801.1</xref>
+          </p>
+          <p>NFPA 70</p>
+          <p>National Electric Code</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4">303.4</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.1">303.4.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.2">303.4.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.3">303.4.3</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.4">303.4.4</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6">303.4.6</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.7">303.4.7</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.7.1">303.4.7.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.8">303.4.8</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec401.2">401.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec403.3">403.3</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec403.5">403.5</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec503.1">503.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec503.2">503.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch05_Sec503.2.2">503.2.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec801.1">801.1</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.3.3">805.3.3</xref></p>
+          <p>NFPA 72</p>
+          <p>National Fire Alarm and Signaling Code</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec801.1">801.1</xref>
+          </p>
+          <p>NFPA 99</p>
+          <p>Health Care Facilities Code</p>
+          <p>303.4.9, <xref rid="ICC12102023V1.0_Vo1_Ch08_Sec805.4.3">805.4.3</xref></p>
+          <p>NFPA 110</p>
+          <p>Standard for Emergency and Standby Power Systems</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.2">303.4.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.3">303.4.3</xref></p>
+          <p>NFPA 111</p>
+          <p>Standard on Stored Electrical Energy Emergency and Standby Power Systems</p>
+          <p><xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.2">303.4.2</xref>, <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.3">303.4.3</xref></p>
+        </body>
+      </level-2>
+      <level-2 id="ICC12102023V1.0_Vo1_Ch09_PromUL" role="legis-section">
+        <titlegroup>
+          <title/>
+        </titlegroup>
+        <body>
+          <p>
+            <url href="http://www.ul.org">UL</url>
+          </p>
+          <p>UL 1703</p>
+          <p>Standard for Flat-Plate Photovoltaic Modules and Panels</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6.1">303.4.6.1</xref>
+          </p>
+          <p>UL 1741</p>
+          <p>Inverters, Converters, Controllers and Interconnection System Equipment for Use with Distributed Energy Resources</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6.1">303.4.6.1</xref>
+          </p>
+          <p>UL 2256</p>
+          <p>Outline for Nonmetallic Sheathed Cable Interconnects</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch04_Sec403.5.1">403.5.1</xref>
+          </p>
+          <p>UL 2755</p>
+          <p>Outline of Investigation for Modular Data Centers</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.7.1">303.4.7.1</xref>
+          </p>
+          <p>UL 61730-1</p>
+          <p>Photovoltaic (PV) Module Safety Qualification - Part 1: Requirements For Construction</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6.1">303.4.6.1</xref>
+          </p>
+          <p>UL 61730-2</p>
+          <p>Photovoltaic (PV) Module Safety Qualification - Part 2: Requirements For Testing</p>
+          <p>
+            <xref rid="ICC12102023V1.0_Vo1_Ch03_Sec303.4.6.1">303.4.6.1</xref>
+          </p>
+        </body>
+      </level-2>
+    </level-1>
+  </volume>
+</publication>

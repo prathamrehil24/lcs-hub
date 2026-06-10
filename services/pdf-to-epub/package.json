@@ -1,0 +1,11 @@
+{
+  "name": "pdf2epub-studio",
+  "version": "1.0.0",
+  "description": "PDF to ePub conversion tool",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./static/css/tailwind.css --minify"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  }
+}

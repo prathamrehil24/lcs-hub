@@ -1,0 +1,4385 @@
+<xs:schema elementFormDefault="qualified" targetNamespace="https://schema.iccsafe.org/book/schema/1.0" version="1.31.00" xmlns="https://schema.iccsafe.org/book/schema/1.0" xmlns:m="http://www.w3.org/1998/Math/MathML" xmlns:xi="http://www.w3.org/2001/XInclude" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <!-- ========================================================================== -->
+  <!-- Version         1.0                                                        -->
+  <!--                                                                            -->
+  <!--                 Copyright (C) 2022, International Code Council Inc (ICC)   -->
+  <!--                 All rights reserved.                                       -->
+  <!--                                                                            -->
+  <!-- Schema name     icc-schema.xsd                                             -->
+  <!--                                                                            -->
+  <!-- Purpose         The current state of ICC XML (xHTML) is inconsistent       -->
+  <!--                 in structure across the organization. In support of        -->
+  <!--                 the internal Content Hub initiative, ICC requires an       -->
+  <!--                 updated XML schema for the management of its diverse       -->
+  <!--                 commercialized content                                     -->
+  <!--                                                                            -->
+  <!-- Developed by    Schema Development Cell, Aptara Inc.                       -->
+  <!--                                                                            -->
+  <!-- Reviewed by     International Code Council Inc. (ICC)                      -->
+  <!--                                                                            -->
+  <!-- Creation date   November 10, 2021                                          -->
+  <!--                                                                            -->
+  <!-- Last modified   March 16, 2026                                             -->
+  <!-- ========================================================================== -->
+  <!-- ========================================================================== -->
+  <!-- Schema Version/Change History                                              -->
+  <!--                                                                            -->
+  <!-- mm-dd-yyyy: Change descriptions                                            -->
+  <!--                                                                            -->
+  <!-- 11-10-2022 - BH:  Added element 'figure-note' to element 'figure'.         -->
+  <!-- 11-10-2022 - BH:  Modified version number of schema to '1.01'.             -->
+  <!-- 03-02-2023 - BH:  Added QR-Code Structure.   (ver. 1.02)                   -->
+  <!--                        Version 1.03                                        -->
+  <!-- 04-04-2023 - BH:  Replaced 'para-elements' and 'block-level' elements      -->
+  <!--============================================================================-->
+  <!--                        Version 1.04                                        -->
+  <!-- 05-09-2023 - BH:  Modified attributes on the 'publication' element.        -->
+  <!--                     Removed attribute 'version'.                           -->
+  <!--                     Added required attributes 'schema-version'.            -->
+  <!--                     Added document-version to root (publication) element.  -->
+  <!-- ========================================================================== -->
+  <!--                        Version 1.05                                        -->
+  <!-- 06-06-2023  -BH:  Added element 'book-icon' to 'QR-Code'.                  -->
+  <!--                   Added attribute 'display' with values 'yes' and 'no'     -->
+  <!--                     to 'QR-Code' element.                                  -->
+  <!-- ========================================================================== -->
+  <!--                        Version 1.06                                        -->
+  <!-- 06-14-2023 - BH:  Added element 'part' at same level as division and       -->
+  <!--                   Level-1. Used a substitutionGroup.                       -->
+  <!-- ========================================================================== -->
+  <!--                        Version 1.07                                        -->
+  <!-- 07-13-2023 - BH:  Modified 'figure' to remove 'figure-note' and replace    -->
+  <!--                   with 'figure-notes'.  Added 'figure-notes' element.      -->
+  <!-- ========================================================================== -->
+  <!--                        Version 1.08                                        -->
+  <!-- 08-09-2023 -BH:  Added 'titlegroup' to 'errata'.                           -->
+  <!-- ========================================================================== -->
+  <!--                        Version 1.09                                        -->
+  <!-- 09-30-2023 -BH:  Added 'maths-elements' to element group 'exception'       -->
+  <!--                  Add 'boxed-text' to 'copyright-page'.  We needed a place  -->
+  <!--                    to put information about modifications in the design    -->
+  <!--                    of the book.                                            -->
+  <!--                  Modified the following elements from plain text to inline -->
+  <!--                    elements.                                               -->
+  <!--                    <committee-desig>, <issn>, <isbn>, <copyright-statement>-->
+  <!--                    <publication-date>, <firstname>, <lineage>, <orgname>,  -->
+  <!--                    <honorific>, <surname>, <street>, <state>, <country>,   -->
+  <!--                    <postalcode>, <email>, <loclaw>, <customer-id>,         -->
+  <!--                    <record-id>, <short-code>                               -->
+  <!-- ========================================================================== -->
+  <!--                    Version 1.10                                            -->
+  <!-- 11-26-2023 -BH: Added element 'publication-ref' to serve as a link to      -->
+  <!--                  external publications.                                    -->
+  <!--                 Added element 'publication-ref' to element group           -->
+  <!--                  'linking-elements'.                                       -->
+  <!--                 Added element 'number' to 'table-note' and 'equation'      -->
+  <!--                  elements.                                                 -->
+  <!--                 Created a new element 'relocated-to' to indicate when      -->
+  <!--                  structural components are moved to a new location in the  -->
+  <!--                  document.                                                 -->
+  <!--                 Added a new attribute 'relocated-from' in the revision-    -->
+  <!--                  attributes group.                                         -->
+  <!-- 12-18-2023      Added new element 'relocated-from'.                        -->
+  <!-- 01-24-2024  Added elements 'relocated-to' and 'relocated-from' to          -->
+  <!--                'def-list'                                                  -->
+  <!-- ========================================================================== -->
+  <!-- 02-14-2024 Steve Nebes found a spelling error.  Updated definition to      -->
+  <!--            definition.  The attribute has not been used to date in         -->
+  <!--            converted text.                                                 -->
+  <!-- ========================================================================== -->
+  <!-- 2-28-2024 - Removed block elements and put a body element instead.  The    -->
+  <!--             was a CCT recommendation.                                      -->
+  <!--           - Added new element 'publishers-note' after the 'copyright-page' -->
+  <!--             This new element will be used to describe new features of the  -->
+  <!--             publication.                                                   -->
+  <!-- ========================================================================== -->
+  <!-- 03-06-2024 - Modified book-icon occurrence from 1 to 0 in QR-Code.         -->
+  <!-- 04-17-2024 - Added body to <section> to make it consistent with other      -->
+  <!--              levels.                                                       -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.11                              -->
+  <!-- ========================================================================== -->
+  <!-- 04-19-2024 - Restructured the equation element to include add elements     -->
+  <!--              <var-def> and <var-entries>.                                  -->
+  <!-- 04-26-2024 - Added the ability to have 'where-list' and 'informal-equation'-->
+  <!--              to 'equation' element.                                        -->
+  <!-- 04-26-2024 - Changed 'sansarif' to the correctly spelled 'sans-serif'      -->
+  <!--              under the 'emphasis-attributes' attribute group.              -->
+  <!-- 04-29-2024 - Added 'p' to 'informal-figure'.                               -->
+  <!-- 05-27-2024 - Removed the restriction for creation of spanspec.  The facet  -->
+  <!--              restricted the name to 'col#' which isn't appropriate.        -->
+  <!--            - Added attribute 'spanname' to entry.  It was missing from the -->
+  <!--              table model.                                                  -->
+  <!-- 05-29-2024 - Added optional attribute 'errata' (yes/no) to 'insert'        -->
+  <!--              element.                                                      -->
+  <!-- 06-09-2024 - Modified the 'header-element' group to make the elements      -->
+  <!--              into a sequence and allow only 1 element. This was a          -->
+  <!--              recommendation by Steve Nebes.  I reorganized to the          -->
+  <!--              'history' and 'objective' elements to accommodate the tagging -->
+  <!--              in IPC.                                                       -->
+  <!--07-17-2024 -  Added the capability of using XInclude in documents.   This   -->
+  <!--              is initially being used for the Ipsum Lorem document.         -->
+  <!--08-06-2024 -  Added attribute 'text-color'.  The 'background-attribute was  -->
+  <!--              included on the <entry> element.  Created a attribute-group   -->
+  <!--              which included 'background-color' and 'text-color' and        -->
+  <!--              included them in 'row', 'entry', 'tr', 'td' and 'th' elements.-->
+  <!--09-16-2024 -  Added element 'table-group'. Container element for a group of -->
+  <!--              table that are to be displayed together.                      -->
+  <!--09-17-2024 -  Added elements 'warning', 'caution' and 'note'.               -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.12                              -->
+  <!-- ========================================================================== -->
+  <!--01-31-2025 -  Merged modifications to data models to support commentaries.  -->
+  <!--              Left inline comments in the schema to show where the          -->
+  <!--              Modifications were made.                                      -->
+  <!--02-10-2025 -  Added values of '1', '2', '3' to correlated-types attribute   -->
+  <!--              values.                                                       -->
+  <!--02-23=2025 -  Added value '4' to correlated-type.                           -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.13                              -->
+  <!-- ========================================================================== -->
+  <!--03-05-2025 - Removed the correlation-type and correlation-target attributes -->
+  <!--             from the schema.                                               -->
+  <!--           - Added <correlated-sections> element to the schema which allows-->
+  <!--             multiple <correlated-section> elements to define multiple      -->
+  <!--             relationships.                                                 -->
+  <!--03-07-2025 - Renamed values 'yes' and 'no' in attribute 'errata' to 'list'  -->
+  <!--             'nonlist'.  Made 'nonlist' the default value.                  -->
+  <!--           - Added 'list-elements' group to the 'note' element.             -->
+  <!--03-10-2025 - Reversed the change for attribute 'errata' to put the values   -->
+  <!--             back to yes/no.                                                -->
+  <!--03-12-2025 - Created an attribute group called 'errata-attributes'.  Added  -->
+  <!--             'errata' and 'errata-list' to the group.  Replaced the errata  -->
+  <!--             attribute with the the attribute group.                        -->
+  <!--03-20-2025 - Relocated-to and relocated-from moved up for DC compliance     -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.15                              -->
+  <!-- ========================================================================== -->
+  <!-- 04-01-2025 - Added 'relocated-to' to all levels.                           -->
+  <!-- 04-01-2025 - Added 'delete' to block elements.  This was needed for        -->
+  <!--              converted files.                                              -->
+  <!-- 04-01-2025 - Added 'delete' to 'def-list'.                                 -->
+  <!-- 04-03-2025 - Made <header-group> group a choice instead of a sequence to   -->
+  <!--              enable the elements to be created in any order.               -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.16                              -->
+  <!-- ========================================================================== -->
+  <!-- 06-09-2025 - Moved 'foreword' to before 'preface'. (JIRA: X2S-12)          -->
+  <!--            - Added elements 'insert' and 'delete' to 'xref'. (JIRA: X2S-6) -->
+  <!--            - Removed 'delete' as a block element. (JIRA: X2S-7)            -->
+  <!--            - Added 'schematron-version' attribute to 'publication' element -->
+  <!--            -   (JIRA: X2S-11)                                              -->
+  <!-- 2025-06-10 - Created element 'correlated' and used it in 'titlegroup' after-->
+  <!--              the 'number' element.  Usage: 0 to unbounded.  (JIRA S2X-5)   -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.17                              -->
+  <!-- ========================================================================== -->
+  <!-- 07-13-2025 - Added 'phrase' element to 'xref'. (JIRA: X2S-4)               -->
+  <!-- 07-15-2025 - Modified 'no-break' element to allow all inline elements.     -->
+  <!--                (JIRA X2S-17)                                               -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.18                              -->
+  <!-- ========================================================================== -->
+  <!-- 07-26-2925 - Added element 'block-insert' to schema with the ability to    -->
+  <!--              show revision of m:math.                                      -->
+  <!-- 08-01-2925 - Added element 'block-delete' to schema with the ability to    -->
+  <!--              show revision of m:math.                                      -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.19                              -->
+  <!-- ========================================================================== -->
+  <!-- 11-7-2025   MM   <relocated-from> added as a child for <def-item>          -->
+  <!--                   (JIRA X2S-29)                                            -->
+  <!-- 11-13-2025  MM   ID changed from 'optional' to 're  required' on <def-item>-->
+  <!--                   (JIRA X2S-37)                                            -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.20                              -->
+  <!-- ========================================================================== -->
+  <!-- 12-2-2025   GS   <relocated-from> added as child for <block-element>       -->
+  <!--                   (JIRA X2S-45)                                            -->
+  <!-- 12-4-2025   MM   Schematron-verion "type" in <publication> changed from    -->
+  <!--                  "xs:decimal" to "xs:string" to allow for multiple decimals-->
+  <!--                   (JIRA X2S-46)                                            -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.21                              -->
+  <!-- ========================================================================== -->
+  <!-- 1-16-2026   MM   added "ref-text" as an attribute on <ref> (JIRA X2S-47)   -->
+  <!-- 1-23-2026   GS   add history to figure and equation;                       -->
+  <!--                  remove legistlative history from history                  -->
+  <!-- 1-23-2026   GS   allow "bibliography" in "commentary"                      -->
+  <!-- 1-26-2026   MM   changed publication/@schema-version from decimal to token;-->
+  <!--                  publication/@schematron-version from string to token      -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.22                             -->
+  <!-- ========================================================================== -->
+  <!-- 2-02-2026   GS   JIRA X2S-49 Production Schema                             -->
+  <!--                  remove unused elements                                    -->
+  <!--                  id attributes either required or not present              -->
+  <!-- 2-04-2026   GS   id on frontmatter                                         -->
+  <!-- 2-06-2026   GS   restore block-insert and block-delete                     -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.23                              -->
+  <!-- ========================================================================== -->
+  <!-- 2-09-2026   GS   JIRA X2S-61 Schema adjustments for commentary             -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.24                              -->
+  <!--   GS   split publication-ref into publication-ref and ICC-publication-ref  -->
+  <!--   GS   remove id from secondaryie and tertiaryie                           -->
+  <!--   GS   require id attribute on publication, backmatter                     -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.25                              -->
+  <!-- ========================================================================== -->
+  <!-- 2-24-2026   GS   enumerate (or remove) roles                               -->
+  <!-- 2-24-2026   GS   add new element aside                                     -->
+  <!-- 2-24-2026   GS   only permit where-list in block equations                 -->
+  <!-- 3-02-2026   GS   allow block-insert, block-delete in informal-equation     -->
+  <!-- 3-04-2026   GS   JIRA X2S-91 rearrange relocated-from and relocated-to     -->
+  <!-- 3-06-2026   GS   JIRA X2S-92 add change attributes on delete, block-delete -->
+  <!-- 3-09-2026   GS   JIRA X2S-94 block-delete before block-insert              -->
+  <!-- 3-10-2026   GS   JIRA X2S-95 drop role from unordered and ordered lists    -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.26                              -->
+  <!-- ========================================================================== -->
+  <!-- 3-10-2026   GS   JIRA X2S-96 block-insert, block-delete for mediaobject    -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.27                              -->
+  <!-- ========================================================================== -->
+  <!-- 3-16-2026   GS   JIRA X2S-101 commentary in table, figure, equation        -->
+  <!-- 3-19-2026   GS   JIRA CH-396  add article, division as big level labels    -->
+  <!-- 3-19-2026   GS   JIRA PRAC-4629 make references optional in promulgator    -->
+  <!-- 3-25-2026   GS   JIRA X2S-107 allow optional rid on phrase                 -->
+  <!-- 3-31-2026   GS   JIRA X2S-114 make titlegroup optional in ref              -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.28                              -->
+  <!-- ========================================================================== -->
+  <!-- 4-01-2026   GS   JIRA X2S-115 other-model content as legislative sublevel  -->
+  <!-- 4-01-2026   GS   JIRA X2S-116 list item commentary                         -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.29                              -->
+  <!-- ========================================================================== -->
+  <!-- 4-13-2026   GS   JIRA X2S-143 add revision, revision-list, instruction,    -->
+  <!--                   and revision-description to the model for ref            -->
+  <!-- 4-13-2026   GS   JIRA X2S-144 add preamble to numbered levels              -->
+  <!-- 4-14-2026   GS   JIRA X2S-146 add relocation-table                         -->
+  <!-- 4-14-2026   GS   JIRA X2S-147 add editorial-commentary                     -->
+  <!-- 4-14-2026   GS   JIRA X2S-153 text-color attribute on boxed-text and aside -->
+  <!-- 4-20-2026   GS   JIRA X2S-168 allow multiple relocated-from                -->
+  <!-- 4-22-2026   GS   JIRA CHWG-2320 bibliography contains editorial-commentary -->
+  <!-- 4-24-2026   GS   JIRA X2S-186 allow url in correlated                      -->
+  <!-- 5-13-2026   GS   JIRA X2S-194 require body wrapper for block element       -->
+  <!--                   content in blocks-then-sections elements                 -->
+  <!-- 5-13-2026   GS   JIRA X2S-195 change boxed-text content model              -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.30                              -->
+  <!-- ========================================================================== -->
+  <!-- 5-15-2026   GS   JIRA X2S-197 fixed child element order in titlegroup      -->
+  <!-- ========================================================================== -->
+  <!--                                  Version 1.31                              -->
+  <!-- ========================================================================== -->
+  <!-- 5-22-2026   GS   JIRA X2S-200 replace footnote content model               -->
+  <!-- ========================================================================== -->
+  <xs:import namespace="http://www.w3.org/1998/Math/MathML" schemaLocation="mathml3.0/mathml3.xsd" />
+  <xs:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="http://www.w3.org/2001/xml.xsd" />
+  <!-- ========================================================================== -->
+  <!-- Group Definitions                                                          -->
+  <!-- ========================================================================== -->
+  <xs:group name="frontmatter-elements">
+    <xs:choice>
+      <xs:element ref="titlegroup" />
+      <xs:element ref="address" />
+      <xs:element ref="mediaobject-group" />
+      <xs:element ref="mediaobject" />
+      <xs:element ref="url" />
+      <xs:element ref="isbn" />
+      <xs:element ref="copyright" />
+      <xs:element ref="legalnotice" />
+      <xs:element ref="trademarks" />
+      <xs:element ref="history" />
+      <xs:element ref="publication-history" />
+      <xs:element ref="printing-location" />
+      <xs:element ref="cover-image" />
+      <xs:element ref="boxed-text" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="header-elements">
+    <xs:sequence>
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element maxOccurs="1" minOccurs="0" ref="QR-code" />
+        <xs:element maxOccurs="1" minOccurs="0" ref="toc" />
+        <xs:element maxOccurs="1" minOccurs="0" ref="history" />
+        <xs:element maxOccurs="1" minOccurs="0" ref="objectives" />
+        <xs:element maxOccurs="1" minOccurs="0" ref="note" />
+        <xs:element maxOccurs="1" minOccurs="0" ref="prefatory-commentary" />
+      </xs:choice>
+    </xs:sequence>
+  </xs:group>
+  <xs:element name="footnote-list">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>A footnote list occurs as a child of the element with an associated id attribute which forms the footnote scope. 
+          This is presently expected to be a level-1 numbered level (conceptual chapter) but could in the future be a different numbered 
+          level, frontmatter, or a volume.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <!-- if we add endnote, sidenote, hovernote, etc. they would go in the choice. -->
+      <xs:choice maxOccurs="unbounded">
+        <xs:element ref="footnote"/>
+      </xs:choice>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="footnote">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>A footnote is block text which is accessed out of the main text flow by means of a callout value.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="number"/> <!-- FIXME number or label? do we expect dagger, double-dagger, etc? -->
+        <xs:choice maxOccurs="unbounded">
+        <xs:element ref="p"/>
+        <xs:group ref="list-elements"/>
+      </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes"/>
+      <xs:attributeGroup ref="common-attributes"/>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:group name="level-1-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-2" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-2-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-3" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-3-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-4" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-4-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-5" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-5-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-6" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-6-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-7" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-7-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-8" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-8-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-9" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-9-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-10" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-10-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="level-11" />
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="level-11-bodymatters">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="body" />
+      <xs:element minOccurs="0" ref="commentary" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:group ref="other-model" />
+        <xs:element ref="relocated-to" />
+      </xs:choice>
+      <xs:element minOccurs="0" ref="closing-commentary" />
+    </xs:sequence>
+  </xs:group>
+  <!-- ****************** -->
+  <xs:group name="cals-or-html-group">
+    <xs:choice>
+      <xs:element maxOccurs="unbounded" minOccurs="0" ref="tgroup" />
+      <xs:group maxOccurs="unbounded" minOccurs="0" ref="html-table-group" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="html-table-group">
+    <xs:sequence>
+      <xs:choice minOccurs="0">
+        <xs:element maxOccurs="unbounded" ref="col" />
+        <xs:element maxOccurs="unbounded" ref="colgroup" />
+      </xs:choice>
+      <xs:element minOccurs="0" name="thead">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Table Head: A container element for the table header rows of a table.
+            The thead container identifies the rows of a table that form the head of the table, as
+            distinct from the body (tbody) rows. Header rows are always rendered at the beginning of
+            the table. This element is expected to obey the semantics described in Tables, as
+            specified in XHTML.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element maxOccurs="unbounded" ref="tr" />
+          </xs:sequence>
+          <xs:attributeGroup ref="common-attributes" />
+          <xs:attributeGroup ref="revision-attributes" />
+          <xs:attribute name="valign" type="vertical-alignment" />
+        </xs:complexType>
+      </xs:element>
+      <xs:element maxOccurs="unbounded" name="tbody">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Table Body: A container for the body rows of a table. The tbody
+            container identifies the rows of a table that form the body of the table, as distinct
+            from the header (thead) and footer (tfoot) rows. This element is expected to obey the
+            semantics described in Tables, as specified in XHTML.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element maxOccurs="unbounded" ref="tr" />
+          </xs:sequence>
+          <xs:attributeGroup ref="common-attributes" />
+          <xs:attributeGroup ref="revision-attributes" />
+          <xs:attribute name="valign" type="vertical-alignment" />
+        </xs:complexType>
+      </xs:element>
+      <xs:element minOccurs="0" name="tfoot">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Table Footer: A container for the footer rows of a table. The tfoot
+            container identifies the rows of a table that form the footer of the table, as distinct
+            from the header (thead) and body (tbody) rows. This element is expected to obey the
+            semantics described in Tables, as specified in XHTML.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element maxOccurs="unbounded" ref="tr" />
+          </xs:sequence>
+          <xs:attributeGroup ref="common-attributes" />
+          <xs:attributeGroup ref="revision-attributes" />
+          <xs:attribute name="valign" type="vertical-alignment" />
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="block-elements">
+    <xs:choice>
+      <xs:group ref="alert-elements" />
+      <xs:group ref="figure-elements" />
+      <xs:group ref="list-elements" />
+      <xs:group ref="maths-elements" />
+      <xs:group ref="para-elements" />
+      <xs:element ref="promulgator" />
+      <xs:group ref="publishing-elements" />
+      <xs:group ref="table-elements" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="para-elements">
+    <xs:choice>
+      <xs:element ref="aside" />
+      <xs:element ref="exception" />
+      <xs:element ref="p" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="list-elements">
+    <xs:choice>
+      <xs:element ref="ol" />
+      <xs:element ref="ul" />
+      <xs:element ref="def-list" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="table-elements">
+    <xs:choice>
+      <xs:element ref="table" />
+      <xs:element ref="informal-table" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="figure-elements">
+    <xs:choice>
+      <xs:element ref="figure" />
+      <xs:element ref="informal-figure" />
+      <xs:element ref="mediaobject-group" />
+      <xs:element ref="mediaobject" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="maths-elements">
+    <xs:choice>
+      <xs:element ref="equation" />
+      <xs:element ref="informal-equation" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="publishing-elements">
+    <xs:choice>
+      <xs:element ref="boxed-text" />
+      <xs:element ref="address" />
+      <xs:element ref="note" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="other-model">
+    <xs:choice>
+      <xs:element ref="table" />
+      <xs:element ref="figure" />
+      <xs:element ref="equation" />
+    </xs:choice>
+  </xs:group>
+  <!-- ****************** -->
+  <xs:group name="block-math">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="m:math" />
+      <xs:element minOccurs="0" ref="mediaobject" />
+      <xs:element minOccurs="0" ref="mediaobject-group" />
+    </xs:sequence>
+  </xs:group>
+  <xs:group name="inline-math">
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="m:math" />
+      <xs:element minOccurs="0" ref="inline-mediaobject" />
+    </xs:sequence>
+  </xs:group>
+  <!-- ****************** -->
+  <xs:group name="inline-elements">
+    <xs:choice>
+      <xs:group ref="formatting-elements" />
+      <xs:group ref="linking-elements" />
+      <xs:group ref="track-change-elements" />
+      <xs:element ref="inline-equation" />
+      <xs:element ref="inline-mediaobject" />
+      <xs:element ref="acronym" />
+      <xs:element ref="callout" />
+      <xs:element ref="phrase" />
+      <xs:element ref="history" />
+      <xs:element ref="no-break" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="formatting-elements">
+    <xs:choice>
+      <xs:element ref="emphasis" />
+      <xs:element ref="sub" />
+      <xs:element ref="sup" />
+      <xs:element ref="br" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="linking-elements">
+    <xs:choice>
+      <xs:element ref="xref" />
+      <xs:element ref="url" />
+      <xs:element ref="ICC-publication-ref" />
+      <xs:element ref="publication-ref" />
+    </xs:choice>
+  </xs:group>
+  <xs:group name="track-change-elements">
+    <xs:choice>
+      <xs:element ref="insert" />
+      <xs:element ref="delete" />
+    </xs:choice>
+  </xs:group>
+  <!-- ========================================================================== -->
+  <!-- Element definitions                                                        -->
+  <!-- ========================================================================== -->
+  <xs:element name="publication">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Publication: Container for entire publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element maxOccurs="unbounded" ref="volume" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attribute name="schema-version" type="xs:token" use="required" />
+      <xs:attribute name="schematron-version" type="xs:token" use="optional" />
+      <xs:attribute name="document-version" type="xs:decimal" use="optional" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="volume">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Volume: Container for volumes of a publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:element minOccurs="0" ref="frontmatter" />
+        <xs:choice maxOccurs="unbounded">
+          <xs:element ref="level-1" />
+        </xs:choice>
+        <xs:element minOccurs="0" ref="backmatter" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="volume-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="metadata">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Metadata: Container for meta information of associate element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded" minOccurs="1">
+        <xs:element ref="meta" />
+        <xs:element ref="isbn" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="frontmatter">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Front Matter: Container for all front matter components for a publication
+        such as titlepage, copyright page, preface, foreword, toc etc.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlepage" />
+        <xs:element minOccurs="0" ref="copyright-page" />
+        <xs:element minOccurs="0" ref="publisher-note" />
+        <xs:element minOccurs="0" ref="foreword" />
+        <xs:element minOccurs="0" ref="preface" />
+        <xs:element minOccurs="0" ref="relocation-table" />
+        <xs:choice maxOccurs="unbounded" minOccurs="0">
+          <xs:element ref="section" />
+          <xs:element ref="editorial-commentary" />
+        </xs:choice>
+        <xs:element minOccurs="0" ref="toc" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-1">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 1: This is a top-level element to capture chapter or chapter-like
+        environments of the publication. Attribute role identifies the type of the element. The
+        possible value of role is 'chapter'.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:element minOccurs="0" ref="footnote-list" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-1-bodymatters" />
+        <xs:element minOccurs="0" ref="conclusion" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-2">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 2: This is a second-level element to capture part- or article-like
+        environments of the publication. Attribute role identifies the type of the element. The
+        possible value of role is 'part' or 'article'.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-2-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-3">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 3</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-3-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <!--<xs:attributeGroup ref="correlated-attributes" />-->
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-4">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 4: This is a forth-level element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-4-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-5">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 5: This is a fifth-level element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-5-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-6">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 6: This is a sixth-level element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-6-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-7">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 7: This is a seventh-level element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-7-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-8">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 8: This is an eighth-level element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-8-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-9">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 9: This is an ninth-level element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-9-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-10">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 10: This is an tenth-level element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-10-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="level-11">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Level 11: This is a eleventh-level element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-11-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attribute name="role" type="legis-roles" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+      <xs:attribute name="reservecount" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="meta">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Meta: Name of a single piece of metadata</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attribute name="name" use="required" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="titlegroup">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Title Group: Container element to hold the various titles such as super
+        title, title and sub-title for a book component such as a chapter.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="super-title" />
+        <xs:element minOccurs="0" ref="committee-desig" />
+        <xs:element minOccurs="0" ref="label" />
+        <xs:element minOccurs="0" ref="number" />
+        <xs:element minOccurs="0" ref="correlated" />
+        <xs:element minOccurs="0" ref="title" />
+        <xs:element minOccurs="0" ref="sub-title" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="super-title">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Super Title: Super title represents the category of the whole document.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attribute name="role" type="generic-roles" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="committee-desig">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Committee Designation: The bracketed letter designations for committees
+        responsible for portions of the code in front of a code section number.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attribute name="responsible-for" type="xs:string" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="label" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Label: Any prefix word associated with a number, for example, the title of
+        a figure, such as "Figure 1".</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="number" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Number: The number or letter designating the sequence.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="title">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Title: The title element holds the title for a hierarchical section (book,
+        chapter, section, etc.).</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attribute name="title-abbreviation" type="xs:string" />
+          <xs:attribute name="title-year" type="xs:string" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="sub-title" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Sub Title: The subtitle element holds the subtitle for a hierarchical
+        section (book, chapter, section etc.).</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="titlepage">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Title Page: Container for title page of the publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group maxOccurs="unbounded" ref="frontmatter-elements" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="copyright-page">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Copyright Page: Container for copyright page of the publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group maxOccurs="unbounded" ref="frontmatter-elements" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="isbn">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>ISBN: Used to capture an international standard book number.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attribute name="role" type="isbn-roles" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="copyright">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Copyright: The copyright element holds information about the date(s) and
+        holder(s) of a publication. If an extended block of text describing the copyright or other
+        legal status is required, use legal notice.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element ref="copyright-statement"/>
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes"/>
+      <xs:attribute name="year" type="xs:integer"/>
+      <xs:attribute name="holder" type="xs:string"/>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="copyright-statement" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Copyright Statement: The copyright statement element holds information
+        formal copyright statement. If an extended block of text describing the copyright or other
+        legal status is required, use legal notice.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="legalnotice">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Legal Notice: A legalnotice identifies a statement of legal obligation,
+        requirement, or warranty. It is formatted as a displayed block. It occurs in the
+        meta-information for a document in which it frequently explains copyright, trademark, and
+        other legal formalities of a document.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="p" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="trademarks">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Trademarks: A trademark statement identifies a legal trademark in the
+        copyright page.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="p" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="publication-history">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Publication History: The publication history of a document identifies
+        print mode of the publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element maxOccurs="unbounded" ref="p" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attribute name="type">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="print" />
+            <xs:enumeration value="pdf" />
+            <xs:enumeration value="html" />
+            <xs:enumeration value="ePubs" />
+            <xs:enumeration value="other" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="publication-ref" type="pub-ref-type">
+    <xs:annotation>
+      <xs:documentation>A reference to a publication produced by an entity which is not ICC.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="ICC-publication-ref" type="pub-ref-type">
+    <xs:annotation>
+      <xs:documentation>A reference to a publication produced by ICC.</xs:documentation>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="printing-location">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Printing Location: It is used to capture the printing location of a
+        document.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="p" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="cover-image">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Cover Image: It is used to capture cover image of the publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice>
+        <xs:element maxOccurs="unbounded" ref="mediaobject" />
+        <xs:element maxOccurs="unbounded" ref="mediaobject-group" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="preamble">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The preamble appears before the title of a numbered level. This is not common and preambles are optional elements.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice>
+        <xs:element ref="instruction" />
+        <xs:sequence>
+          <xs:element minOccurs="0" ref="titlegroup" />
+          <xs:choice maxOccurs="unbounded">
+            <xs:group ref="block-elements" />
+          </xs:choice>
+        </xs:sequence>
+      </xs:choice>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="tocentry" type="yesorno" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="preface" type="blocks-then-sections-with-id">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Preface: Preface is an introductory content prior to the first chapter in
+        the publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="relocation-table" type="blocks-then-sections-with-id">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Relocation tables allow direct management of change information for a volume.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:attributeGroup name="section-attributes">
+    <xs:attribute name="disp-level" type="xs:integer" />
+    <xs:attribute name="indexnum" type="xs:string" />
+    <xs:attribute name="reservecount" type="xs:integer" />
+  </xs:attributeGroup>
+  <!-- ****************** -->
+  <xs:element name="foreword" type="blocks-then-sections-with-id">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Foreword: A section at the beginning of a book that introduces the book
+        and is usually written by someone other than the book's author.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="publisher-note" type="blocks-then-sections-with-id">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Publisher Note: A section at the beginning of a book that provides further
+        information about the publication from the publisher. For example, new design features of
+        the book. </xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="toc">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table of Contents: The toc element defines a Table of Contents, or more
+        generally, a List of Titles in a document. Often an empty toc is used to indicate where the
+        automatically generated toc should be rendered.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:choice maxOccurs="unbounded" minOccurs="0">
+          <xs:element ref="tocdiv" />
+          <xs:element ref="toc-entry" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="tocdiv">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>TOC Division: A tocdiv is a division in a manually constructed Table of
+        Contents, or more generally, a List of Titles.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element ref="tocdiv" />
+        <xs:element ref="toc-entry" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="toc-entry">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>TOC Entry: A toc-entry is an entry in a manually constructed Table of
+        Contents, or more generally, a List of Titles. Formatted as a displayed block.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="label" />
+        <xs:element ref="title" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attribute name="pagenum" type="xs:string" />
+      <xs:attributeGroup ref="optional-rid-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="orgname" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Organization Name: An orgname identifies the name of an organization or
+        corporation.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="address">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Addess: Container element for contact information such as a postal address
+        for a person or organization.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element ref="orgname" />
+        <xs:element ref="phone" />
+        <xs:element ref="street" />
+        <xs:element ref="city" />
+        <xs:element ref="state" />
+        <xs:element ref="country" />
+        <xs:element ref="postalcode" />
+        <xs:element ref="url" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="city" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>City: The name of a city in an address.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="country" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Country: The name of a country, typically in an address.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="postalcode" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Postal Code: A postal code (in the United States, a ZIP code) in an
+        address.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="phone" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Phone: A phone identifies a telephone number in an address.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="state" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>State: A state is the name or postal abbreviation for a state (or
+        province) in an address.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="street" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Street: In postal addresses, the street element contains the street
+        address portion of the address.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="objectives">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Objectives: Provides useful supplementary information such as a "User
+        note" ("help").</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element maxOccurs="1" ref="body" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="history">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>History: An element used to describe the history of specific pieces of
+        content. The history is used to describe the history of a law. For example, when the law was
+        adopted or repealed.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:group ref="formatting-elements" />
+        <xs:group ref="linking-elements" />
+        <xs:group ref="track-change-elements" />
+        <xs:element ref="callout" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="body">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Body: It is a container for body matter of levels.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group maxOccurs="unbounded" ref="block-elements" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="section">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Section: A recursive section. A section is one of the top-level sectioning
+        elements in a component. It is used to represent hierarchy within a preface, chapter,
+        appendix, or another section. The id attribute is used to give the section a unique id for
+        linking purposes.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="blocks-then-sections-with-id">
+          <xs:attributeGroup ref="section-attributes" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="editorial-commentary" type="blocks-then-sections">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The various flavours of regular commentary are text about legislative content
+          (= content expressed in numbered levels). There's a parallel requirement to add comments on
+          editorial content (= content in frontmatter, as broadly constructed.) This is being expressed
+          by creating an element which has (minus @id and some attributes specific to section-the-element)
+          the same content model as section.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="ol">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Ordered List: A list in which each entry is marked with a sequentially
+        incremented label. In an ordered list, each member of the list is marked with a numeral,
+        letter, or other sequential symbol (such as roman numerals).</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element maxOccurs="unbounded" ref="li" />
+      </xs:sequence>
+      <xs:attribute default="custom" name="type">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>List Type: Indicates the desired numeration type.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="arabic" />
+            <xs:enumeration value="upper-alpha" />
+            <xs:enumeration value="lower-alpha" />
+            <xs:enumeration value="upper-roman" />
+            <xs:enumeration value="lower-roman" />
+            <xs:enumeration value="custom" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="prefix" type="xs:string" />
+      <xs:attribute name="suffix" type="xs:string" />
+      <xs:attribute name="start" type="xs:integer" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ul">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Unordered List: A list in which each entry is marked with a bullet, dash
+        or other dingbat/symbol.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element maxOccurs="unbounded" ref="li" />
+      </xs:sequence>
+      <xs:attribute default="disc" name="type">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>List Type: Indicates the desired symbol type. The allowed values are:
+            disc, square, gray-square, circle, check, hyphen, none.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="disc" />
+            <!-- U+2022 -->
+            <xs:enumeration value="square" />
+            <xs:enumeration value="gray-square" />
+            <xs:enumeration value="circle" />
+            <xs:enumeration value="check" />
+            <xs:enumeration value="hyphen" />
+            <!-- U+002D, U+2010 -->
+            <xs:enumeration value="custom" />
+            <xs:enumeration value="none" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="li">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>List Item: The li element is used to represent an item within an ordered
+        or unordered list. In an unordered list or an ordered list, the li surrounds the entire list
+        item.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="label" />
+        <xs:group maxOccurs="unbounded" ref="block-elements" />
+        <xs:element minOccurs="0" ref="list-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="where-list">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Where List: A where-list typically used to document variables in a display
+        equations.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <!-- GS 2026-02-24 IRC2025V2 has a second var-def -->
+        <xs:choice maxOccurs="unbounded" minOccurs="0">
+          <xs:element ref="var-def" />
+          <!--BH:  made this minOccurs="0" because found a where clause without a var-entries structure.-->
+          <xs:element minOccurs="0" ref="var-entries" />
+        </xs:choice>
+        <!--Added
+        the ability to have an informal equation or a where-list in a where-list
+        based on findings of PDF generation and confirmation by Jen Fitzsimmons.-->
+        <xs:choice maxOccurs="unbounded" minOccurs="0">
+          <xs:element ref="informal-equation" />
+          <xs:element ref="where-list" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="var-def">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Variable Definition: This element provides a definition for the variable
+        entries.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="informal-equation" />
+        <xs:element ref="p" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="para-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="var-entries">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Variable Entires: A container element for all the var-entry elements in a
+        where-list.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="1" ref="var-entry" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="var-entry">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Variable Entry: A var-entry is an entry in a variable list. Each var-entry
+        contains term (variable name) and their description or definition.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="varname" />
+        <xs:element minOccurs="0" ref="vardesc" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="varname" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Variable Name: The word or phrase being defined or described in a variable
+        list.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="vardesc">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Variable Description: As the definition, description, or other explanation
+        of a variable a two-part list, which is called a where-list.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:group ref="block-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="def-list">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Definition List: A list in which each item consists of two parts: a word,
+        phrase or term with one of more descriptions, discussions, explanations, or definitions of
+        it.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <!--BH - Added commentary to make data parse.  This commentary would be against the entire def-list.
+    I found this scenario in IMC id ='IMCComm2024P1_Ch02_Sec202_Comment'.-->
+        <!--BH - Added commentary to make data parse.  This commentary would be against the entire def-list.-->
+        <!-- GS 2026-02-02 put the commentary in the choice -->
+        <xs:choice maxOccurs="unbounded">
+          <xs:element ref="commentary" />
+          <xs:element ref="def-item" />
+          <xs:element ref="relocated-to" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="def-item">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Definition Item: It is a container of the term and definition. The
+        def-item holds a term and the definitions/descriptions of that term an any reloated-from information.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="relocated-from" />
+        <xs:element minOccurs="0" ref="committee-desig" />
+        <xs:element ref="term" />
+        <xs:sequence minOccurs="0">
+          <xs:element ref="def" />
+          <!--This commentary would be against a single def-item-->
+          <xs:element minOccurs="0" ref="commentary" />
+        </xs:sequence>
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="term">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Term: The object being defined or described with a definition in a
+        two-part list where the term occupies the first column and is the subject of the definition
+        or description, which occupies the second column.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:group ref="formatting-elements" />
+        <xs:group ref="linking-elements" />
+        <xs:group ref="track-change-elements" />
+        <xs:element ref="inline-mediaobject" />
+        <xs:element ref="acronym" />
+        <xs:element ref="phrase" />
+        <xs:element ref="callout" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="def">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Definition: As the definition, description, or other explanation of a term
+        a two-part list, which is called a definition list.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group maxOccurs="unbounded" ref="block-elements" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="equation">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Equation: A displayed mathematical equation. An equation is a formal
+        mathematical equation with a required label. A mathematical equation, expression that is to
+        be displayed as a block (callout) within the narrative flow.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="label" />
+        <xs:element minOccurs="0" ref="number" />
+        <xs:element minOccurs="0" ref="title" />
+        <xs:element minOccurs="0" ref="block-delete" />
+        <xs:element minOccurs="0" ref="block-insert" />
+        <xs:group ref="block-math" />
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="where-list" />
+        <xs:element minOccurs="0" ref="equation-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="tocentry" type="yesorno" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="informal-equation">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Informal Equation: A displayed mathematical equation without label. A
+        mathematical equation, expression that is to be displayed as a block within the narrative
+        flow.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="block-delete" />
+        <xs:element minOccurs="0" ref="block-insert" />
+        <xs:group ref="block-math" />
+        <xs:element minOccurs="0" ref="where-list" />
+        <xs:element minOccurs="0" ref="equation-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="inline-equation">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Inline Equation: A mathematical equation or expression occurring as
+        inline. These equations are expressions (usually mathematical) that occur in the text flow.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group ref="inline-math" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="block-insert">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Block Insert: The ability to include an insert at the block level. The "block-math" group includes MathML and mediaobject. (Because sometimes equations are images, but this means it also works for figure.)</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:group ref="block-math" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="data-changed-group" />
+      <xs:attributeGroup ref="errata-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="block-delete">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Block Delete: The ability to include an delete at the block level.Block Insert: The ability to include an insert at the block level. The "block-math" group includes MathML and mediaobject. (Because sometimes equations are images, but this means it also works for figure.)</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:group ref="block-math" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="data-changed-group" />
+      <xs:attributeGroup ref="errata-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="figure">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Figure: A formal figure with a label and title. Figures often contain
+        media objects. Frequently they are given IDs and referenced from the text with link.
+        11-10-2022 - added 'figure-note' element to the model.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:element minOccurs="0" ref="history" />
+        <xs:element minOccurs="0" ref="block-delete" />
+        <xs:element minOccurs="0" ref="block-insert" />
+        <xs:choice minOccurs="0">
+          <xs:element ref="mediaobject" />
+          <xs:element ref="mediaobject-group" />
+          <xs:element ref="table" />
+          <xs:element ref="informal-table" />
+        </xs:choice>
+        <xs:element minOccurs="0" ref="caption" />
+        <xs:element minOccurs="0" ref="figure-notes" />
+        <xs:element minOccurs="0" ref="figure-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="float" type="float" />
+      <xs:attribute default="port" name="orient">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Orientation: Specifies the orientation of the associate element.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="port" />
+            <xs:enumeration value="land" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="figure-note">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Figure Note: Identifies the figure-note of a figure that form the end of
+        the figure. NOTE: Added 'figure-note' element 2022-10-11.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="label" />
+        <xs:choice maxOccurs="unbounded">
+          <xs:group ref="para-elements" />
+          <xs:group ref="list-elements" />
+          <xs:group ref="maths-elements" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="figure-notes">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table Notes: The table-notes wrapper identifies the table-note of a table
+        that form the end of the table.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element maxOccurs="unbounded" ref="figure-note" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="informal-figure">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Informal Figure: A figure without label and title. It is often contain
+        media objects.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="p" />
+        <xs:element minOccurs="0" ref="block-delete" />
+        <xs:element minOccurs="0" ref="block-insert" />
+        <xs:choice minOccurs="0">
+          <xs:element ref="mediaobject" />
+          <xs:element ref="mediaobject-group" />
+        </xs:choice>
+        <xs:element minOccurs="0" ref="caption" />
+        <xs:element minOccurs="0" ref="figure-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute default="port" name="orient">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Orientation: Specifies the orientation of the associate element.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:enumeration value="port" />
+            <xs:enumeration value="land" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="mediaobject-group">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Mediaobject Group: Container element for a group of mediaobject that are
+        to be displayed together.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element maxOccurs="unbounded" ref="mediaobject" />
+        <xs:element minOccurs="0" ref="caption" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="mediaobject">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Mediaobject: Container displayed media object (video, audio and image).
+        Additional textual descriptions may be provided with caption.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:choice maxOccurs="unbounded">
+          <xs:element ref="img" />
+        </xs:choice>
+        <xs:element minOccurs="0" ref="caption" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="inline-mediaobject">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Inline Mediaobject: A container inline media object (video, audio, image
+        etc). Additional textual descriptions may be provided with caption.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element minOccurs="0" ref="caption" />
+        <xs:choice maxOccurs="unbounded">
+          <xs:element ref="img" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="img">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Image: Pointer to external image data. This element points to an external
+        entity containing graphical image data. The src attribute is used to indicate the location
+        of the image being referenced. May be formatted inline or as a displayed block, depending on
+        context.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="media-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="book-icon">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The book icon is a unique graphic that is specific for every book that is
+        used in the QR-Code generation.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="media-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="caption">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Caption: Container element for the textual description that is associated
+        with an object such as figure, table or mediaobjects.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group maxOccurs="unbounded" ref="para-elements" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="table">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table: A formal table in a document with label and title. The table can be
+        HTML, Cals, or a reference to an external document. Cals table is expected to obey the
+        semantics of the Cals Table Model. HTML table is expected to obey the semantics described as
+        specified in XHTML. The rows and columns part of a full table.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element ref="titlegroup" />
+        <xs:element minOccurs="0" ref="footnote-list" />
+        <xs:element minOccurs="0" ref="history" />
+        <xs:element minOccurs="0" ref="QR-code" />
+        <xs:choice>
+          <xs:group ref="cals-or-html-group" />
+          <xs:element ref="mediaobject" />
+          <xs:element ref="mediaobject-group" />
+        </xs:choice>
+        <xs:element minOccurs="0" ref="caption" />
+        <xs:element minOccurs="0" ref="table-notes" />
+        <xs:element minOccurs="0" ref="table-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attribute name="role" type="table-roles" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="cals-table-attributes" />
+      <xs:attributeGroup ref="html-table-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="informal-table">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Informal Table: An isolated group of tabular content without associated
+        elements like table number, title, etc. The table can be either HTML, Cals, or a reference
+        to an external document. Cals table is expected to obey the semantics of the Cals Table
+        Model. HTML table is expected to obey the semantics described as specified in XHTML. The
+        rows and columns part of a full table.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element minOccurs="0" ref="caption" />
+        <xs:choice>
+          <xs:group ref="cals-or-html-group" />
+          <xs:element ref="mediaobject" />
+          <xs:element ref="mediaobject-group" />
+        </xs:choice>
+        <xs:element minOccurs="0" ref="table-notes" />
+        <xs:element minOccurs="0" ref="table-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attribute name="role" type="table-roles" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="cals-table-attributes" />
+      <xs:attributeGroup ref="html-table-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="tgroup">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation> Table Group: A container for the main content of a table, or part of a
+        table. A tgroup surrounds a logically complete portion of a table. Most tables consist of a
+        single tgroup, but complex tables with widely varying column specifications may be easier to
+        code using multiple tgroups. The tgroup specifies the number of columns in the table, and
+        contains all of the header, body and footnotes, along with any additional column or span
+        specifications necessary to express the geometry of the table. </xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="colspec" />
+        <xs:element minOccurs="0" ref="thead" />
+        <xs:element maxOccurs="unbounded" ref="tbody" />
+      </xs:sequence>
+      <xs:attributeGroup ref="align-attributes" />
+      <xs:attribute name="cols" type="xs:integer" use="required">
+        <xs:annotation>
+          <xs:documentation> Columns: If the value is 1 then column separators are turned on. If the
+            value is 0 then column separators are turned off. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="colsep" type="zeroorone">
+        <xs:annotation>
+          <xs:documentation> Column Separator: If the value is 1 then column separators are turned
+            on. If the value is 0 then column separators are turned off. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="rowsep" type="zeroorone">
+        <xs:annotation>
+          <xs:documentation> Row Separator: If the value is 1 then row separators (the line that
+            separates the rows) are turned on (i.e. they are visible). If the value is 0 then row
+            separators are turned off (i.e. they are hidden). </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="role" type="xs:string" use="optional">
+        <xs:annotation>
+          <xs:documentation> Role: An optional attribute to specify the role or function of the
+            tgroup (e.g., use 'header' if the table is supplementary information for the following
+            tgroup. See IFGC2024, section 402). </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="layout" type="xs:integer" use="optional">
+        <xs:annotation>
+          <xs:documentation> Layout: An optional attribute to specify the number of columns to be
+            used for displaying the table content in the output. This is intended for formatting
+            purposes. </xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="colspec">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Column Specification: Specifications for a column in a table. The
+        attributes of this empty element specify the presentation characteristics of entries in a
+        column of a table. Each colspec refers to a single column. Columns are numbered sequentially
+        from left to right in the table. If the column attribute is not specified, the colspec is
+        for the next column after the preceding colspec or column 1 if it is the first colspec. This
+        element is expected to obey the semantics of the Cals Table Model.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:attributeGroup ref="align-attributes" />
+      <xs:attribute name="colnum">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Column Number: Provides a number for a column specification (1, 2
+            etc).</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="([0-9]+)" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="colname">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Column Name: Provides a name for a column specification (col1, col2
+            etc).</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="(col[0-9]+)" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="colsep" type="zeroorone">
+        <xs:annotation>
+          <xs:documentation>Column Separator: If the value is 1 then column separators are turned
+            on. If the value is 0 then column separators are turned off.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="rowsep" type="zeroorone">
+        <xs:annotation>
+          <xs:documentation>Row Separator: If the value is 1 then row separators (the line that
+            separates the rows) are turned on (i.e. they are visible). If the value is 0 then row
+            separators are turned off (i.e. they are hidden).</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="colwidth" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Column Width: Specifies the width of the column.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="colgroup">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Column Group: Identifies a column group in an HTML table. Processed like
+        an HTML colgroup.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="col" />
+      </xs:sequence>
+      <xs:attributeGroup ref="align-attributes" />
+      <xs:attribute name="class" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Class: This attribute assigns a class name or set of class names to an
+            element. Any number of elements may be assigned the same class name or names. Multiple
+            class names must be separated by white space characters.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="title" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Title: This attribute offers advisory information about the element
+            for which it is set.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="span" type="xs:integer">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Span: This attribute, which must be an integer, specifies the number
+            of columns in a column group. In the absence of a span attribute, each colgroup defines
+            a column group containing one column.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="width" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Width: This attribute specifies a default width for each column in the
+            current column group. In addition to the standard pixel, percentage, and relative
+            values, this attribute allows the special form "0*" which means that the width of the
+            each column in the group should be the minimum width necessary to hold the column's
+            contents. This implies that a column's entire contents must be known before its width
+            may be correctly computed. Authors should be aware that specifying "0*" will prevent
+            visual user agents from rendering a table incrementally. This attribute is overridden
+            for any column in the column group whose width is specified via a col element.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="col">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Column: Identifies a column specification in an HTML table. Processed like
+        an HTML col.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:attributeGroup ref="align-attributes" />
+      <xs:attribute name="class" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Class: This attribute assigns a class name or set of class names to an
+            element. Any number of elements may be assigned the same class name or names. Multiple
+            class names must be separated by white space characters.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="title" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Title: This attribute offers advisory information about the element
+            for which it is set.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="span" type="xs:integer">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Span: This attribute, which must be an integer, specifies the number
+            of columns in a column group. In the absence of a span attribute, each colgroup defines
+            a column group containing one column.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="width" type="xs:string">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Width: This attribute specifies a default width for each column in the
+            current column group. In addition to the standard pixel, percentage, and relative
+            values, this attribute allows the special form "0*" which means that the width of the
+            each column in the group should be the minimum width necessary to hold the column's
+            contents. This implies that a column's entire contents must be known before its width
+            may be correctly computed. Authors should be aware that specifying "0*" will prevent
+            visual user agents from rendering a table incrementally. This attribute is overridden
+            for any column in the column group whose width is specified via a col element.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <!-- ************* -->
+  <xs:element name="thead">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table Head: A container element for the table header rows of a table. The
+        thead container identifies the rows of a table that form the head of the table, as distinct
+        from the body (tbody) rows. Header rows are always rendered at the beginning of the table.
+        This element is expected to obey the semantics of the Cals Table Model.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="row" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="valign" type="vertical-alignment" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="tbody">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table Body: A container for the body rows of a table. The tbody container
+        identifies the rows of a table that form the body of the table, as distinct from the header
+        (thead) and footer (tfoot) rows. In most tables, the tbody contains most of the rows. This
+        element is expected to obey the semantics of the CALS Table Model.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="row" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="valign" type="vertical-alignment" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="row">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Row: A row in a table. It contains all of the cells (entries) that appear
+        in that row. This element is expected to obey the semantics of the Cals Table Model. Within
+        a row, cells are arranged horizontally from the start of the row to the end. Cells can, but
+        are not required to, specify the column in which they occur, so it is possible for a row to
+        contain fewer cells than there are columns in the table. This introduces missing cells,
+        which are assumed to be empty. These missing cells can occur anywhere in the row.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="entry" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="cell-color-attributes" />
+      <xs:attribute name="rowsep" type="zeroorone">
+        <xs:annotation>
+          <xs:documentation>Row Separator: If the value is 1 then row separators (the line that
+            separates the rows) are turned on (i.e. they are visible). If the value is 0 then row
+            separators are turned off (i.e. they are hidden).</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="tr">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table Row: Identifies a row in an HTML table. This element is expected to
+        obey the semantics described in Tables, as specified in XHTML.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice>
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="th" />
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="td" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="cell-color-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="entry">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Entry: A cell in a table. Each entry may specify its starting column.
+        Entries that do not explicitly specify a starting column begin implicitly in the column that
+        is immediately adjacent to the preceding cell. Note that entries with the @morerows
+        attribute from preceding rows implicitly occupy cells in the succeeding rows. It is legal
+        for some entries to be completely absent (at the beginning, middle, or end of a row). This
+        element is expected to obey the semantics of the Cals Table Model.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:group ref="para-elements" />
+        <xs:group ref="list-elements" />
+        <xs:group ref="figure-elements" />
+        <xs:group ref="maths-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="align-attributes" />
+      <xs:attribute name="colname">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Column Name: Provides a name for a column specification (col1, col2
+            etc).</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="(col[0-9]+)" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="spanname">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Column Name: Provides a name for a column specification (col1, col2
+            etc).</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string"> </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="namest">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Name Start: Specifies an starting column by name (col1, col2 etc).</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="(col[0-9]+)" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="nameend">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Name End: Specifies an starting column by name (col1, col2 etc).</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:pattern value="(col[0-9]+)" />
+          </xs:restriction>
+        </xs:simpleType>
+      </xs:attribute>
+      <xs:attribute name="morerows" type="xs:integer">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>More Rows: Specifies the number of additional rows which this entry
+            occupies. Defaults to zero.</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="colsep" type="zeroorone">
+        <xs:annotation>
+          <xs:documentation>Column Separator: If the value is 1 then column separators are turned
+            on. If the value is 0 then column separators are turned off.</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attribute name="rowsep" type="zeroorone">
+        <xs:annotation>
+          <xs:documentation>Row Separator: If the value is 1 then row separators (the line that
+            separates the rows) are turned on (i.e. they are visible). If the value is 0 then row
+            separators are turned off (i.e. they are hidden).</xs:documentation>
+        </xs:annotation>
+      </xs:attribute>
+      <xs:attributeGroup ref="cell-color-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="cell-color-attributes">
+    <xs:attribute name="background-color" type="xs:string" use="optional">
+      <xs:annotation>
+        <xs:documentation>Background Color: Specifies the background color of the entry.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="text-color" type="xs:string" use="optional">
+      <xs:annotation>
+        <xs:documentation>Color of Text: Specifies the background color of the entry.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:element name="td">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table Data: Identifies an entry in an HTML table. This element is expected
+        to obey the semantics described in Tables, as specified in XHTML.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:group ref="para-elements" />
+        <xs:group ref="list-elements" />
+        <xs:group ref="table-elements" />
+        <xs:group ref="figure-elements" />
+        <xs:group ref="maths-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="align-attributes" />
+      <xs:attributeGroup ref="td-attributes" />
+      <xs:attributeGroup ref="cell-color-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="th">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table Head: Identifies a "head" entry in an HTML table. This element is
+        expected to obey the semantics described in Tables, as specified in XHTML.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:group ref="para-elements" />
+        <xs:group ref="list-elements" />
+        <xs:group ref="table-elements" />
+        <xs:group ref="figure-elements" />
+        <xs:group ref="maths-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="align-attributes" />
+      <xs:attributeGroup ref="td-attributes" />
+      <xs:attributeGroup ref="cell-color-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="table-notes">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table Notes: The table-notes wrapper identifies the table-note of a table
+        that form the end of the table.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element maxOccurs="unbounded" ref="table-note" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="table-note">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Table Note: Identifies the table-note of a table that form the end of the
+        table.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="label" />
+        <xs:element minOccurs="0" ref="number" />
+        <xs:choice maxOccurs="unbounded">
+          <xs:group ref="para-elements" />
+          <xs:group ref="list-elements" />
+          <xs:group ref="table-elements" />
+          <xs:group ref="figure-elements" />
+          <xs:group ref="maths-elements" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:simpleType name="zeroorone">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="0">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>No</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="1">
+        <xs:annotation>
+          <xs:appinfo>
+            <xs:documentation>Yes</xs:documentation>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <!-- ****************** -->
+  <!-- ****************** -->
+  <xs:element name="boxed-text">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Boxed Text: Textual material that is part of the body of text but outside
+        the flow of the narrative text, for example caution, tip, note box, etc.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:group ref="block-elements" />
+      </xs:choice>
+      <xs:attribute name="role" type="generic-roles" />
+      <xs:attributeGroup ref="para-attributes" />
+      <xs:attribute ref="background-color" />
+      <xs:attribute ref="text-color" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="note">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Note: A note is an admonition set off from the main text. Often outputs
+        the generated text "Note".</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:choice maxOccurs="unbounded" minOccurs="1">
+          <xs:group ref="para-elements" />
+          <xs:group ref="list-elements" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="p">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Paragraph: A part of a piece of writing that consists of one or more
+        sentences. It always starts on a new line and formatted as a displayed block. The role
+        attribute is used to subclass the paragraph to achieve variations in presentation.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attribute name="role" type="paragraph-roles" />
+          <xs:attributeGroup ref="para-attributes" />
+          <xs:attribute default="no" name="vertical">
+            <xs:annotation>
+              <xs:appinfo>
+                <xs:documentation> Vertical: Specifies the text orientation of the associated element.
+            Allowed values: - "no" (default): No vertical text. - "yes": Text is vertical. -
+            "up-side-down": Text is vertical, starting from the bottom. </xs:documentation>
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:enumeration value="no" />
+                <xs:enumeration value="yes" />
+                <xs:enumeration value="up-side-down" />
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="aside">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Aside: A minimal editorial note; same content model as a paragraph. These get distinct formatting and the text is semantically distinct from the legislative content around it. No associated id so an aside cannot be referenced.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attributeGroup ref="para-attributes" />
+          <xs:attribute ref="background-color" />
+          <xs:attribute ref="text-color" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="relocated-to">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>relocated-to: An element used to show where a major chunk of content has
+        been relocated to another place in the document. The id attribute of the relocated-to element is the id which corresponds to what it used to be (so it sorts with its legislative level siblings); the rid attribute corresponds to where it is now.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attributeGroup ref="id-attributes" />
+          <xs:attributeGroup ref="para-attributes" />
+          <xs:attributeGroup ref="rid-attributes" />
+          <xs:attribute name="formerly" type="xs:string" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="relocated-from">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>relocated-from: ~metadata on the legislative level that has been moved. Indicates that this content has been moved. The associated rid attribute points back to the relocated-to element located where this content used to be.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attributeGroup ref="para-attributes" />
+          <xs:attributeGroup ref="rid-attributes" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <!-- standard model commentary elements -->
+  <xs:element name="commentary" type="commentary-type"><!-- after body; "regular" commentary --></xs:element>
+  <xs:element name="prefatory-commentary" type="commentary-type"><!-- in the header --></xs:element>
+  <xs:element name="closing-commentary" type="commentary-type"><!-- after the child legislative levels --></xs:element>
+  <xs:element name="concluding-commentary" type="commentary-type"><!-- in the conclusion --></xs:element>
+  <xs:element name="list-commentary" type="commentary-type"><!-- last thing in a list item --></xs:element>
+  <!-- other-model commentary elements -->
+  <xs:element name="equation-commentary" type="other-model-commentary-type" />
+  <xs:element name="figure-commentary" type="other-model-commentary-type" />
+  <xs:element name="table-commentary" type="other-model-commentary-type" />
+  <xs:element name="exception">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Exception: A container for an exception to what is stated in a given
+        section, considered part of that section. It consists of one or more paragraphs, the first
+        of which begins with 'Exception'.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:group ref="para-elements" />
+        <xs:group ref="list-elements" />
+        <xs:group ref="table-elements" />
+        <xs:group ref="maths-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="bibliography">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Bibliography: Its main content is a set of bibliography entries. List of
+        references (citations) for a book or book component (e.g., a chapter), which is often called
+        References, Bibliography, or Additional Reading.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:choice maxOccurs="unbounded" minOccurs="0">
+          <xs:element ref="objectives" />
+        </xs:choice>
+        <xs:choice maxOccurs="unbounded" minOccurs="0">
+          <xs:group ref="para-elements" />
+        </xs:choice>
+        <xs:element minOccurs="0" ref="editorial-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="promulgator">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Promulgator: Container for a given organization that promulgates standards
+        and citations of its standards that are referenced in the present publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="acronym" />
+        <xs:element minOccurs="0" ref="address" />
+        <xs:element minOccurs="0" ref="references" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="references">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>References: Container for citations of the promulgator's referenced
+        standards that appear in the present publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="ref" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ref">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Reference: Container for the citation of one standard referenced in the
+        present publication.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element minOccurs="0" ref="nav-pointer-group" />
+        <xs:element minOccurs="0" ref="revision-list" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="ref-text" type="xs:string" use="optional" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="revision-list">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Sometimes a reference comes with descriptive text detailing what changes are to be made. The revision list is the wrapper containing one or more individual descriptions.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element maxOccurs="unbounded" ref="revision" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="revision">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The descriptive text describing one change associated with a ref.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="instruction" />
+        <xs:element maxOccurs="unbounded" minOccurs="0" ref="revision-description" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="instruction">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The type and location of the change the reader is expected to make; "delete", "revise", etc. It gets its own element as an aide to formatting.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attributeGroup ref="para-attributes" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="revision-description">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The text which details the change contained in the revision.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:group maxOccurs="unbounded" ref="block-elements" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="emphasis">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Emphasis: The emphasis element is used to indicate text that should be
+        emphasized. The type attribute can be used to influence the type of emphasis that should be
+        applied. Italic is the default presentation. The other possible values of type are
+        bold-italic, underline, smallcaps, monospace, double-underline, strikethrough, overline,
+        sanserif, other-style and roman.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attributeGroup ref="emphasis-attributes" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="sub" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Subscript: A number or expression that is set lower than the baseline and
+        slightly smaller, to act as an inferior or subscript. A subscript identifies text that is to
+        be displayed as a subscript when rendered.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="sup" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Superscript: A number or expression that is set higher than the baseline
+        and slightly smaller, to act as a superior or superscript. Superscripts are usually printed
+        in a smaller font and shifted up with respect to the baseline.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="br">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Break: Break is defined to allow a user to break a paragraph or title.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="acronym">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Acronym: An acronym is often pronounceable word made from the initial
+        letters of a name or phrase. It is often printed in all capitals or small capitals, although
+        this is sometimes incorrect (consider dpi or bp).</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:group ref="formatting-elements" />
+        <xs:group ref="linking-elements" />
+        <xs:group ref="track-change-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="no-break" type="mixed-content-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>No-break: wraps text that must have no line break.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="phrase">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Phrase: The phrase is used to represent a span of text. The phrase element
+        in ICC Schema has no specific semantic. It is provided as a container around a selection of
+        words smaller than a paragraph so that it is possible to provide attributes for them.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attribute name="role" type="phrase-roles" />
+          <xs:attributeGroup ref="optional-rid-attributes" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="xref">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>eXternal Reference: xref is used for any kind of internal
+        cross-referencing. This element may be used to reference anything that has an ID attribute.
+        It takes the place of the many named types of references (such as figure references, table
+        references, equation references, footnote references etc.).</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:group ref="formatting-elements" />
+        <xs:element ref="phrase" />
+        <xs:group ref="track-change-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="rid-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="url">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Uniform Resource Locator: The url element represents a link to a URL. The
+        href attribute is used to indicate the destination URL for the link. It identifies url in
+        content which generally starts with www or http.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:group ref="formatting-elements" />
+        <xs:group ref="track-change-elements" />
+        <xs:element ref="inline-mediaobject" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="href" type="xs:string" use="required" />
+      <xs:attribute fixed="blank" name="target" />
+      <xs:attribute name="alt" type="xs:string" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="callout">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The callout element points to an out-of-text-flow note. These notes customarily have a chapter-scale scope.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:attributeGroup ref="rid-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="correlated">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The correlated element captures location information for content that is Correlated with content from another publication, where "Correlated" has a specific business meaning.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="publication-ref" />
+        <xs:element ref="ICC-publication-ref" />
+        <xs:element ref="url" />
+        <xs:group ref="track-change-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attributeGroup ref="errata-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="insert">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Insert: It is used to capture inserted text of track change.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attributeGroup ref="data-changed-group" />
+          <xs:attributeGroup ref="revision-attributes" />
+          <xs:attributeGroup ref="errata-attributes" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="errata-attributes">
+    <xs:attribute default="no" name="errata" use="optional">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="no" />
+          <xs:enumeration value="yes" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute default="no" name="errata-list" use="optional">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="no" />
+          <xs:enumeration value="yes" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:element name="delete">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Delete: It is used to capture deleted text of track change.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attributeGroup ref="data-changed-group" />
+          <xs:attributeGroup ref="revision-attributes" />
+          <xs:attribute name="role" type="delete-roles" />
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="backmatter">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Back Matter: Container for all back matter components for a publication.
+        Ancillary or supporting material that is not included as part of the main textual content of
+        a book but that follows the body of material that composes the book. Back Matter, for
+        example, might include: appendices, glossaries, and bibliographic reference lists.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:choice maxOccurs="unbounded">
+        <xs:element ref="appendix" />
+        <xs:element ref="level-1" />
+        <xs:element ref="index" />
+      </xs:choice>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="conclusion">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Conclusion: a conclusion is material at the end of a legislative level larger than a section. 
+          This material describes the entire level and may include a bibliography for sources possibly followed by 
+          commentary providing an editorial description of the content.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="bibliography" />
+        <xs:element minOccurs="0" ref="concluding-commentary" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!-- ****************** -->
+  <xs:element name="appendix">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Appendix: Appendixes are usually additional material added to end of a
+        document. It is formatted as a displayed block. Typically, appendixes are lettered rather
+        than numbered, and appear in the table of contents. The id attribute is used to give the
+        appendix a unique id for linking purposes.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="metadata" />
+        <xs:element minOccurs="0" ref="preamble" />
+        <xs:element ref="titlegroup" />
+        <xs:element minOccurs="0" ref="footnote-list" />
+        <xs:group ref="header-elements" />
+        <xs:group ref="level-1-bodymatters" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="indexnum" type="xs:string" />
+      <xs:attribute name="tocentry" type="yesorno" />
+      <xs:attribute name="tocautoadd" type="yesorno" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="index">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Index: An index to a book or part of a book. An index contains the
+        formatted index of a document.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:choice>
+          <xs:element maxOccurs="unbounded" minOccurs="0" ref="indexdiv" />
+          <xs:element maxOccurs="unbounded" minOccurs="0" ref="index-entry" />
+        </xs:choice>
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="tocentry" type="yesorno" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="indexdiv">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Index Division: An indexdiv is a section of an index. A index might be
+        divided into sections, like A, B, C, and so on. A indexdiv may contain any number of
+        index-entry elements.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" ref="titlegroup" />
+        <xs:element maxOccurs="unbounded" ref="index-entry" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="index-entry">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Index Entry: An index-entry wraps the entire index terms associated with a
+        particular primary index term. This includes an arbitrary list of secondary and tertiary
+        elements as well as See and SeeAlso elements.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="primaryie" />
+        <xs:sequence maxOccurs="unbounded" minOccurs="0">
+          <xs:element ref="secondaryie" />
+          <xs:choice maxOccurs="unbounded" minOccurs="0">
+            <xs:element ref="tertiaryie" />
+          </xs:choice>
+        </xs:sequence>
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="primaryie">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Primary Index Entry: A primaryie identifies the most significant word or
+        words in an index-entry. The index-entries occur in an index, not in the flow of the text.
+        They are part of a formatted index, not markers for indexing. If a document includes both
+        index-terms and index-entries, the index-entries are usually constructed from the
+        index-terms by some external process.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="term" />
+        <xs:element minOccurs="0" ref="nav-pointer-group" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="secondaryie">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Secondary Index Entry: A secondaryie identifies a secondary word or words
+        in an index-entry. In index-entries, you can specify as many secondary terms that are
+        necessary. Secondary and tertiary terms can be mixed, following the primary.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="term" />
+        <xs:element minOccurs="0" ref="nav-pointer-group" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="tertiaryie">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Tertiary Index Entry: A tertiaryie identifies a third-level word or words
+        in an index-entry. In index-entries, you can specify as many tertiary terms that are
+        necessary. Secondary and tertiary terms can be mixed, following the primary.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element ref="term" />
+        <xs:element minOccurs="0" ref="nav-pointer-group" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="nav-pointer-group">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Navigation Pointer Group: Container for nav-pointer.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="unbounded" ref="nav-pointer" />
+      </xs:sequence>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="nav-pointer">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Navigation Pointer: The cross-reference-like element used to point from an
+        Index Entry to the place in the text being referenced.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType mixed="true">
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:group ref="formatting-elements" />
+        <xs:group ref="track-change-elements" />
+      </xs:choice>
+      <xs:attributeGroup ref="common-attributes" />
+      <xs:attributeGroup ref="revision-attributes" />
+      <xs:attribute name="type" type="generic-roles" />
+      <xs:attributeGroup ref="optional-rid-attributes" />
+    </xs:complexType>
+  </xs:element>
+  <!--==========================================================================-->
+  <!-- QR Codes                                                                 -->
+  <!--==========================================================================-->
+  <xs:element name="QR-code">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The "QR-code" element defines the structure that includes links to the
+        graphical QR-code and text links to the URL. It also provides information about why the
+        QR-code has been created.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element maxOccurs="1" minOccurs="1" ref="img" />
+        <xs:element maxOccurs="1" minOccurs="1" ref="short-code" />
+        <xs:element maxOccurs="1" minOccurs="0" ref="book-icon" />
+      </xs:sequence>
+      <xs:attributeGroup ref="id-attributes" />
+      <xs:attributeGroup ref="QR-code" />
+    </xs:complexType>
+  </xs:element>
+  <xs:attributeGroup name="QR-code">
+    <xs:attribute name="display" use="required">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>The "display" attribute whether the QR code should be displayed in the
+          PDF file. </xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="yes" />
+          <xs:enumeration value="no" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="levelref" type="xs:string" use="required">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>The "levelref" attribute defines a mandatory ID of the component that
+          the QR code is being defined. </xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="purpose" use="required">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>The "purpose" attribute defines the purpose for which the QR code is
+          being defined. The values are a defined set of values. </xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="add" />
+          <xs:enumeration value="change" />
+          <xs:enumeration value="relocated_from" />
+          <xs:enumeration value="relocated_to" />
+          <xs:enumeration value="delete" />
+          <xs:enumeration value="table" />
+          <xs:enumeration value="appendix" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <!-- ========================================================================== -->
+  <!-- Attributes Group Definition                                                -->
+  <!-- ========================================================================== -->
+  <xs:element name="short-code">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>The "shortcode" element is a short mnemonic that is used to resolve the
+        url on Digital Codes. For example: 'abcde'. The shortcode will be created programmatically. </xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:complexContent>
+        <xs:extension base="mixed-content-type">
+          <xs:attribute name="short-url" type="xs:string" use="required">
+            <xs:annotation>
+              <xs:appinfo>
+                <xs:documentation>The "short-url" element is a url that links to Digital Codes and gets
+            resolved on the backend to the full-url, i.e., http://short.iccsafe.org/abcde. </xs:documentation>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:attribute>
+        </xs:extension>
+      </xs:complexContent>
+    </xs:complexType>
+  </xs:element>
+  <xs:simpleType name="yesorno">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="yes" />
+      <xs:enumeration value="no" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="alignment">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="left" />
+      <xs:enumeration value="center" />
+      <xs:enumeration value="right" />
+      <xs:enumeration value="justify" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="vertical-alignment">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="top" />
+      <xs:enumeration value="bottom" />
+      <xs:enumeration value="middle" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="float">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="top" />
+      <xs:enumeration value="bottom" />
+      <xs:enumeration value="margin" />
+    </xs:restriction>
+  </xs:simpleType>
+  <!-- ****************** -->
+  <xs:attributeGroup name="volume-attributes">
+    <xs:attribute name="customer-id" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Customer ID: Specify customer identity.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="title-type">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Title Type: Specification of the publication type.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="code" />
+          <xs:enumeration value="landuse" />
+          <xs:enumeration value="manual" />
+          <xs:enumeration value="personnel" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="governing-type">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Governing Type: Specification of the governing type.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="authority" />
+          <xs:enumeration value="borough" />
+          <xs:enumeration value="city" />
+          <xs:enumeration value="country" />
+          <xs:enumeration value="municipality" />
+          <xs:enumeration value="town" />
+          <xs:enumeration value="township" />
+          <xs:enumeration value="townvillage" />
+          <xs:enumeration value="village" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="id-attributes">
+    <xs:attribute name="id" type="xs:ID" use="required">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Identifier: Identifies the unique identifier value of the associated
+          element, so that the element's content may be cross-referenced. IDs must be unique inside
+          their document (not just within their element type). It is required to provide an ID for
+          that associated element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute ref="xml:base">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>The xml:base attribute was added to support XInclude. This attribute is
+          not used or seen by the user, only the application of XInclude.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="optional-rid-attributes">
+    <xs:attribute name="rid" type="xs:IDREF" use="optional">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>"Reference Identifier". An internal link to an identifier (that is, id attribute value) in this document. The parent element does not require but does allow the reference.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="rid-attributes">
+    <xs:attribute name="rid" type="xs:IDREF" use="required">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>"Reference Identifier". An internal link to an identifier (that is, id attribute value) in this document.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="common-attributes">
+    <xs:attribute name="display" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Display: The display attribute specifies how the element should be styled.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="verbatim" type="yesorno">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Verbatim: Used to denote that the content must remain exactly as written
+          and represented.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute default="en-us" name="lang" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Language: Specifies the natural language of the element and its
+          descendants. Default value is en-us.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="add-info" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Additional Information: Provides additional, user-specified information
+          for an element if any.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="revision-attributes">
+    <xs:attribute name="revision-by" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Revision By: Indicates the editorial revised by to which the element
+          belongs.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="revision-datetime" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Revision Date Time: Indicates the editorial revision date time to which
+          the element belongs.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="revision">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Revision: Indicates the editorial revision to which the element belongs.
+          Identifies the revision status of the element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="added" />
+          <xs:enumeration value="deleted" />
+          <xs:enumeration value="changed" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="revision-group" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Revision Group: Indicates the revision group to which the element
+          belongs.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="data-changed-group">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Data-changed information is specific to insertions.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:attribute name="data-changed" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Data Changed: Specifies data changed of the element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="data-changed-in" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Data Changed In: Specifies data changed in of the element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="para-attributes">
+    <xs:attribute default="no" name="indent" type="yesorno">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Indent: Specifies indentation of the paragraph.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="align" type="alignment">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Alignment: Sets the horizontal (line) alignment of the paragraph.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="media-attributes">
+    <xs:attribute name="src" type="xs:string" use="required">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Source: Identifies the location of the data by URI.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="align" type="alignment">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Alignment: Sets the horizontal (line) alignment of the mediaobject.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="valign" type="vertical-alignment">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Vertical Alignment: Sets the vertical alignment of the mediaobject.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="alt" type="xs:string" use="required">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Alternate: Specifies an alternate text for the image, if the image for
+          some reason cannot be displayed. In other words alt text is for accessibility and would
+          provide the same information as the graphic itself and could be used in place of it.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="rendition" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Rendition: To specify about the resolution type of the image.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="mime-type" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Mime Type: The mime type for a graphic, multimedia object, or piece of
+          supplementary material.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="width" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Width: Specifies the width of the element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="depth" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Depth: Specifies the depth of the element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="contentwidth" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Content Width: Specifies the width of the content rectangle.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="contentdepth" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Content Depth: Specifies the depth of the content rectangle.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="scale" type="xs:NMTOKEN">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Scale: Specifies the scaling factor.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="pgwide" type="yesorno">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Pagewide: Indicates if the element is rendered across the column or the
+          page.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute default="1" name="scalefit" type="zeroorone">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Scalefit: Specify the vertical position of the contents.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="cals-table-attributes">
+    <xs:attribute default="topbot" name="frame">
+      <xs:annotation>
+        <xs:documentation>Frame: Specifies which sides of the table should be given rules, making a
+          box or frame of lines around the table.</xs:documentation>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <!-- Applied on Cals Table -->
+          <xs:enumeration value="topbot" />
+          <xs:enumeration value="top" />
+          <xs:enumeration value="bottom" />
+          <xs:enumeration value="none" />
+          <xs:enumeration value="all" />
+          <xs:enumeration value="sides" />
+          <!-- Applied on HTML Table -->
+          <xs:enumeration value="void" />
+          <xs:enumeration value="above" />
+          <xs:enumeration value="below" />
+          <xs:enumeration value="hsides" />
+          <xs:enumeration value="lsides" />
+          <xs:enumeration value="lhs" />
+          <xs:enumeration value="rhs" />
+          <xs:enumeration value="box" />
+          <xs:enumeration value="border" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute default="port" name="orient">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Orientation: Specifies the orientation of the associate element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="port" />
+          <xs:enumeration value="land" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="colsep" type="zeroorone">
+      <xs:annotation>
+        <xs:documentation>Column Separator: If the value is 1 then column separators are turned on.
+          If the value is 0 then column separators are turned off.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="rowsep" type="zeroorone">
+      <xs:annotation>
+        <xs:documentation>Row Separator: If the value is 1 then row separators (the line that
+          separates the rows) are turned on (i.e. they are visible). If the value is 0 then row
+          separators are turned off (i.e. they are hidden).</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="float" type="float">
+      <xs:annotation>
+        <xs:documentation>Float: Specifies style information to be used when rendering the float.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute ref="background-color">
+      <xs:annotation>
+        <xs:documentation>Background Color: Specifies the background color of the table.</xs:documentation>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="tabstyle" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Table Style: Specifies the table style.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="tocentry" type="yesorno">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>TOC Entry: Indicates, if the element should appear in a TOC. A TOC can
+          be auto-generated containing title of divisions, chapters, articles and sections.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="pgwide" type="yesorno">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Pagewide: Indicates if the element is rendered across the column or the
+          page.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <!-- GDS 2026-04-14 used several places outside of table cells;
+    want to keep it singly defined should we start to restrict it -->
+  <xs:attribute name="background-color" type="xs:string" />
+  <xs:attribute name="text-color" type="xs:string" />
+  <xs:attributeGroup name="html-table-attributes">
+    <xs:attribute name="class" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Class: This attribute assigns a class name or set of class names to an
+          element. Any number of elements may be assigned the same class name or names. Multiple
+          class names must be separated by white space characters.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="title" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Title: This attribute offers advisory information about the element for
+          which it is set.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="summary" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Summary: Provides a summary of the table's purpose and structure for
+          user agents rendering to non-visual media such as speech and Braille.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="width" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Width: Specifies the width (in pixels only) of the frame around a table.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="border" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Border: Specifies the width (in pixels only) of the frame around a
+          table.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="cellspacing" type="xs:integer">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Cell Spacing: Specifies how much space the user agent should leave
+          between the left side of the table and the left-hand side of the leftmost column, the top
+          of the table and the top side of the topmost row, and so on for the right and bottom of
+          the table. The attribute also specifies the amount of space to leave between cells.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="cellpadding" type="xs:integer">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Cell Padding: Specifies the amount of space between the border of the
+          cell and its contents. If the value of this attribute is a pixel length, all four margins
+          should be this distance from the contents. If the value of the attribute is a percentage
+          length, the top and bottom margins should be equally separated from the content based on a
+          percentage of the available vertical space, and the left and right margins should be
+          equally separated from the content based on a percentage of the available horizontal
+          space.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="rules">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Rules: Specifies which rules will appear between cells within a table.
+          The rendering of rules is user agent dependent.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="none" />
+          <xs:enumeration value="groups" />
+          <xs:enumeration value="rows" />
+          <xs:enumeration value="cols" />
+          <xs:enumeration value="all" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="td-attributes">
+    <xs:attribute name="class" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Class: This attribute assigns a class name or set of class names to an
+          element. Any number of elements may be assigned the same class name or names. Multiple
+          class names must be separated by white space characters.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="title" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Title: This attribute offers advisory information about the element for
+          which it is set.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="headers" type="xs:IDREFS">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Headers: List of ids for table data and header cells. Points to
+          (contains) a list of one or more IDs of rows and columns that supply header information.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="rowspan" type="xs:integer">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Row Span: The number of rows a cell spans, in other words, a vertical
+          span (The table cell content will be tagged with a td or th element.)</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="colspan" type="xs:integer">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Column Span: Horizontal spanning. The attribute specifies the number of
+          columns that a table cell will span (The table cell will be tagged with a td or th
+          element.)</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="scope">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Scope: Specifies the cells for which the td element provides header
+          information. This provides an alternative to using headers (th) if the arrangement of
+          header cells is not complex.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:token">
+          <xs:enumeration value="col" />
+          <xs:enumeration value="colgroup" />
+          <xs:enumeration value="row" />
+          <xs:enumeration value="rowgroup" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attribute default="port" name="orient">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Orientation: Specifies the orientation of the associate element.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:simpleType>
+      <xs:restriction base="xs:string">
+        <xs:enumeration value="port" />
+        <xs:enumeration value="land" />
+      </xs:restriction>
+    </xs:simpleType>
+  </xs:attribute>
+  <xs:attributeGroup name="align-attributes">
+    <xs:attribute name="align">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Alignment: Sets the horizontal (line) alignment of the associate
+          element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="left" />
+          <xs:enumeration value="center" />
+          <xs:enumeration value="right" />
+          <xs:enumeration value="justify" />
+          <xs:enumeration value="char" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attribute name="char" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Character: This attribute specifies a single character within a text
+          fragment to act as an axis for alignment.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="charoff" type="xs:string">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Character Offset: When present, this attribute specifies the offset to
+          the first occurrence of the alignment character on each line. If a line doesn't include
+          the alignment character, it should be horizontally shifted to end at the alignment
+          position. When charoff is used to set the offset of an alignment character, the direction
+          of offset is determined by the current text direction (set by the dir attribute). In
+          left-to-right texts (the default), offset is from the left margin. In right-to-left texts,
+          offset is from the right margin. User agents are not required to support this attribute.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="valign" type="vertical-alignment">
+      <xs:annotation>
+        <xs:appinfo>
+          <xs:documentation>Vertical Alignment: Sets the vertical alignment of the associate
+          element.</xs:documentation>
+        </xs:appinfo>
+      </xs:annotation>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <xs:attributeGroup name="emphasis-attributes">
+    <xs:attribute default="italic" name="type">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="bold" />
+          <xs:enumeration value="italic" />
+          <xs:enumeration value="bold-italic" />
+          <xs:enumeration value="underline" />
+          <xs:enumeration value="double-underline" />
+          <xs:enumeration value="small-caps" />
+          <xs:enumeration value="monospace" />
+          <xs:enumeration value="strikethrough" />
+          <xs:enumeration value="overline" />
+          <xs:enumeration value="sans-serif" />
+          <xs:enumeration value="roman" />
+          <xs:enumeration value="other-style" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:attributeGroup>
+  <!-- role attributes -->
+  <xs:simpleType name="delete-roles">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>There's only one role known for delete but it's expected by downstream processing.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="deletion-marker" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="generic-roles">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Any role we have not yet enumerated is uncontrolled</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string" />
+  </xs:simpleType>
+  <xs:simpleType name="legis-roles">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Roles for numbered levels representing legislative content</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="appendix" />
+      <xs:enumeration value="article" />
+      <xs:enumeration value="chapter" />
+      <xs:enumeration value="division" />
+      <xs:enumeration value="errata" />
+      <xs:enumeration value="in-legis-section" />
+      <xs:enumeration value="legis-section" />
+      <xs:enumeration value="part" />
+      <xs:enumeration value="references" />
+      <!--<xs:enumeration value="referenced_standards_chapter"/>-->
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="isbn-roles">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Roles for the isbn child element of copyright-page; effectively printable metadata.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PDF" />
+      <xs:enumeration value="loose-leaf" />
+      <xs:enumeration value="pdf-download" />
+      <xs:enumeration value="soft-cover" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="paragraph-roles">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Sometimes a paragraph is special; we should consider an element for at least rights-ICC.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="no-text-change" />
+      <xs:enumeration value="rights-ICC" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="phrase-roles">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Phrase is sub-para text; sometimes the function should be identified.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="jurisdiction-insert" />
+      <xs:enumeration value="keyterm" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="table-roles">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Downstream processing is used to having tables with a code role.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="code" />
+    </xs:restriction>
+  </xs:simpleType>
+  <!--Warnings, Cautions, and Notes-->
+  <xs:group name="alert-elements">
+    <xs:choice>
+      <xs:element ref="warning" />
+      <xs:element ref="caution" />
+    </xs:choice>
+  </xs:group>
+  <xs:element name="warning" type="block-element-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>A warning is a statement used to alert the to user potential hazards that
+        could result in severe personal injury or death if not avoided.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <xs:element name="caution" type="block-element-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>A caution is a statement used to alert the to user potential harm that
+        could to either a person or equipment.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+  </xs:element>
+  <!-- complex type definitions -->
+  <xs:complexType mixed="true" name="mixed-content-type">
+    <xs:choice maxOccurs="unbounded" minOccurs="0">
+      <xs:group ref="inline-elements" />
+    </xs:choice>
+    <xs:attributeGroup ref="common-attributes" />
+  </xs:complexType>
+  <xs:complexType name="pub-ref-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Publication Reference: This element is used as a reference to other
+        publications.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:complexContent>
+      <xs:extension base="mixed-content-type">
+        <xs:attribute name="publication-id" type="xs:string" />
+        <xs:attribute name="internal-id" type="xs:string" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="blocks-then-sections">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>This is a common pattern for front matter, broadly constructed.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="metadata" />
+      <xs:element minOccurs="0" ref="titlegroup" />
+      <xs:element minOccurs="0" ref="body" />
+      <xs:choice maxOccurs="unbounded" minOccurs="0">
+        <xs:element ref="section" />
+        <xs:element ref="editorial-commentary" />
+      </xs:choice>
+    </xs:sequence>
+    <xs:attributeGroup ref="common-attributes" />
+    <xs:attributeGroup ref="revision-attributes" />
+    <xs:attribute name="tocentry" type="yesorno" />
+  </xs:complexType>
+  <xs:complexType name="blocks-then-sections-with-id">
+    <xs:complexContent>
+      <xs:extension base="blocks-then-sections">
+        <xs:attributeGroup ref="id-attributes" />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="block-element-type">
+    <xs:sequence>
+      <xs:group maxOccurs="unbounded" ref="para-elements" />
+    </xs:sequence>
+    <xs:attribute name="type">
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="extract" />
+          <xs:enumeration value="display-quote" />
+          <xs:enumeration value="epigraph" />
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+    <xs:attributeGroup ref="common-attributes" />
+    <xs:attributeGroup ref="revision-attributes" />
+  </xs:complexType>
+  <xs:complexType name="commentary-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Commentary: The format of the Commentary includes the full text of each
+        section, table and figure in the code, followed immediately by the commentary applicable to
+        that text.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element minOccurs="0" ref="titlegroup" />
+      <xs:choice maxOccurs="unbounded" minOccurs="1">
+        <!--BH - added section to commentary-->
+        <xs:element ref="section" />
+        <xs:element ref="bibliography" />
+        <xs:group ref="block-elements" />
+      </xs:choice>
+    </xs:sequence>
+    <xs:attributeGroup ref="id-attributes" />
+    <xs:attributeGroup ref="common-attributes" />
+    <xs:attributeGroup ref="revision-attributes" />
+  </xs:complexType>
+  <xs:complexType name="other-model-commentary-type">
+    <xs:annotation>
+      <xs:appinfo>
+        <xs:documentation>Commentary added in content in other models (tables, whether HTML or CALS; equations,
+          whether images or MathML; figures, in whatever format) should not allow other-model block elements
+          (figure, equation, or table) in its content model lest we introduce a complex way to do unwanted
+          content nesting. Which means no sections as well as no table, equation, or figure children.</xs:documentation>
+      </xs:appinfo>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:choice maxOccurs="unbounded" minOccurs="1">
+        <xs:element ref="bibliography" />
+        <xs:group ref="para-elements" />
+        <xs:group ref="list-elements" />
+        <xs:element ref="note" />
+        <xs:element ref="promulgator" />
+        <xs:group ref="alert-elements" />
+      </xs:choice>
+    </xs:sequence>
+    <xs:attributeGroup ref="common-attributes" />
+    <xs:attributeGroup ref="revision-attributes" />
+  </xs:complexType>
+</xs:schema>

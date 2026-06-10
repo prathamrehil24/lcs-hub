@@ -1,0 +1,386 @@
+# AI Agent Context - ICC XML Conversion Project
+
+> **Quick reference guide for AI agents picking up this project**  
+> Read this first, then check DEVELOPMENT.md and PROGRESS.md for details
+
+---
+
+## 🎯 Project Mission
+
+Convert ICC building code documents from XML v1.0 (XHTML/ePub) to XML v2.0 (ICC semantic schema) using AI-powered pipeline.
+
+**Tech Stack**: Python 3.11 + FastAPI + React + Claude Sonnet 4 + LangGraph
+
+---
+
+## 📂 Critical Files to Read
+
+| Priority | File | Purpose |
+|----------|------|---------|
+| **1** | `PROGRESS.md` | Session-by-session changelog (actively updated) |
+| **2** | `docs/Project_Overview_Architecture.md` | Complete architecture design |
+| **3** | `guides/DEVELOPMENT.md` | Project status and roadmap |
+| **4** | `guides/COST_TRACKING_GUIDE.md` | AI cost tracking quick reference |
+| **5** | `docs/Project_Overview_Architecture.md` | Complete architecture design |
+| **5** | `docs/ICC_XML2_Agent_Standard.md` | XML 2.0 rules (268+ Schematron rules) |
+| **6** | `docs/ICC_XML2_Tech_Stack.md` | Technology specifications |
+
+---
+
+## 🏗️ Architecture Summary
+
+**6-Stage Pipeline** (orchestrated by LangGraph):
+
+```
+XML v1.0 → Parse → Normalize → Classify (AI) → Transform → Enrich (AI) → Validate → XML v2.0
+```
+
+1. **Parse**: Load XML v1.0 with lxml
+2. **Normalize**: Create Canonical Intermediate (CI) tree (Pydantic models)
+3. **Classify**: Claude API determines target elements/roles (batch 20 nodes)
+4. **Transform**: Build XML v2.0 from CI tree (lxml element builders)
+5. **Enrich**: Claude validates edge cases (correlated content, where-lists)
+6. **Validate**: XSD + Schematron (268+ rules must pass)
+
+---
+
+## 🚨 Critical Rules - NEVER BREAK THESE
+
+### Conversion Rules
+1. ❌ **NEVER generate MathML** - use `<image>` elements for equations
+2. ❌ **NEVER modify image files** - only copy to `outputs/Images/`
+3. ❌ **NEVER change text casing** unless explicitly required by schema
+4. ✅ **ALWAYS transform IDs**: `P1`/`P2` → `V1.0`/`V2.0`
+5. ✅ **ALWAYS update `rid` attributes** (they don't auto-refresh)
+6. ✅ **ALWAYS preserve exact content** from source
+
+### ID Transformation Examples
+```
+IBC2024P1_Ch08           → IBC2024V1.0_Vo1_Ch08
+IBC2024P2_Ch08_Sec802    → IBC2024V2.0_Vo1_Ch08_Sec802
+IRC2021P1_Pt03_Ch03      → IRC2021V1.0_Vo1_Pt03_Ch03
+```
+
+### Common Element Mappings
+```
+<section class="chapter">        → <level-1 role="chapter">
+<section class="section">         → <level-2>, <level-3>, etc.
+<h2> with spans                   → <titlegroup> with <label>, <number>, <title>
+<span class="italic">             → <emphasis>
+<table> with number               → <table role="code"> (CALS format)
+<img src="...">                   → <figure><image href="..."/></figure>
+```
+
+---
+
+## 🔧 Current Status
+
+**Phase**: 5 (Testing & Deployment) - System Complete & Operational  
+**Last Session**: 14 May 2026 (Session 7 - Cache, AI Learning, Docs & Transformer Fix)  
+**Current State**: Production-ready with cost optimization, cache system, and complete pipeline  
+
+**System Status**:
+- ✅ Backend API: Running on http://localhost:8000
+  - 10 REST + WebSocket endpoints (126 tests passing, 86% coverage)
+  - **NEW**: WebSocket real-time progress streaming (`/api/ws/{job_id}`)
+  - **NEW**: Logs API endpoint (`/api/logs/{job_id}`)
+  - **NEW**: AI cost tracking with automatic reports (`outputs/costs/`)
+  - Background job processing with detailed error handling
+- ✅ Frontend UI: Running on http://localhost:5173
+  - React + TypeScript + Vite, fully functional
+  - **NEW**: Real-time progress bar (0-100%) via WebSocket
+  - **NEW**: Live stage indicator (parsing → classifying → transforming)
+  - **NEW**: Expandable log viewer with color-coded levels
+  - **NEW**: Immediate error visibility with stack traces
+  - File upload/download, drag-and-drop, statistics display
+- ✅ Complete conversion pipeline operational (Parse → Normalize → Classify → Transform → Validate)
+- ✅ Real-time job status updates (WebSocket + HTTP polling)
+- ✅ Error handling with detailed logging
+- ✅ **Token usage and cost tracking** (JSON reports + CSV log)
+- ✅ Company proxy credentials configured (OPENAI_API_KEY, OPENAI_BASE_URL)
+- ✅ CORS configured for frontend
+- ⚠️ Schema files pending (icc-schema.xsd, bc-schematron.sch)
+
+**Completed Phases**:
+- ✅ Phase 1: Foundation (100%)
+- ✅ Phase 2: Core Pipeline (100%)
+- ✅ Phase 3: API Layer (100%)
+- ✅ Phase 4: Frontend UI (100%)
+- 🔄 Phase 5: Testing & Deployment (In Progress - 60% complete)
+
+**Recent Bug Fixes** (Session 5):
+- ✅ Fixed system hanging: Filter to structural nodes (was 483K → now 1,495)
+- ✅ Fixed Pydantic error: Added CINode.model_rebuild()
+- ✅ Added 30-minute timeout protection
+- ✅ Reduced API cost: ~$22 per conversion (was $7,251)
+- ✅ Fixed AI model name: claude-4-sonnet-20250514
+- ✅ Fixed browser hanging: 5s polling, 50MB/500KB limits, max 10 retries
+- ✅ Memory leak fixes: Proper cleanup, disabled log auto-refresh
+
+**Recent Bug Fixes** (Session 7):
+- ✅ **Transformer error #1**: Fixed `'XMLTransformer' object has no attribute 'transform_from_source'`
+  - Changed orchestrator to use `transform_and_update_references(classified_tree)` method
+  - File: `backend/app/pipeline/orchestrator.py` line 410
+  - Applied via hot reload at 21:36-21:42
+- ✅ **Transformer error #2**: Fixed `'XMLTransformer' object has no attribute 'XML_V2_NAMESPACE'`
+  - Added missing class attributes: `XML_V2_NAMESPACE` and `NAMESPACES` dictionary
+  - File: `backend/app/pipeline/transformer.py` lines 58-68
+  - Applied via hot reload at 21:54:16
+  - Verified with `test_transformer_complete.py` - all tests passed
+- ✅ **Cache path issue**: Fixed double "backend" in cache directory path
+  - Changed from `Path("backend/cache/classifications")` to `Path("cache/classifications")`
+  - Moved existing cache to correct location
+- ✅ **Cache CLI tool**: Fixed working directory handling for manage_cache.py
+  - Uses explicit paths: `Path(__file__).parent / "backend" / "cache" / "classifications"`
+
+**Testing Status**:
+- ✅ Classification cache saves successfully ($2.19 cached)
+- ✅ Cache persists across restarts
+- ✅ Transformer complete and verified (all attributes present)
+- ✅ Complete pipeline operational (Parse → Normalize → Classify → Transform → Validate)
+- 🔍 Cache usage under investigation: Exists but not being used on re-upload
+  - Debug logging added to track use_cache parameter
+  - Expected: Should use cache and cost $0.00 on next upload
+
+**Current Issue**:
+- Cache file exists (5f4565a0a7b9.../classified_tree.pkl - 70MB)
+- Re-uploads still trigger fresh classification (~$2.19 cost)
+- Frontend sends use_cache=true, but logs show "cache disabled"
+- Debug logging added at orchestrator.py:277 to trace parameter flow
+
+**Next Steps**:
+1. **IMMEDIATE**: Upload test file to verify cache usage with debug logs
+2. Download schema files for full validation (icc-schema.xsd, bc-schematron.sch)
+3. Implement few-shot learning for accuracy improvement (85% → 95%)
+4. Production deployment configuration
+
+---
+
+## 💰 AI Cost Management
+
+**Model**: Claude Sonnet 4 (claude-sonnet-4-20250514)
+- **Input**: $3 per million tokens
+- **Output**: $15 per million tokens
+
+**Batching Strategy**:
+- 20 nodes per API call
+- 5 batches concurrent (asyncio.gather)
+- Estimated cost: ~$0.01-$0.20 per conversion (typical)
+- Target: < $0.50 per conversion total
+
+**Cost Tracking** (Automatic):
+- Per-conversion JSON reports: `outputs/costs/{job_id}_cost_report.json`
+- Cumulative CSV log: `outputs/costs/conversion_costs.csv`
+- Cost data included in API responses (see `statistics.cost_report`)
+- Run `python3 test_cost_tracking.py` to view summary
+
+**Classification Cache** (Saves Money!):
+- Automatic caching after AI classification
+- Cache key: SHA256 hash of file content (not filename)
+- Reuse cached results on re-upload (FREE!)
+- Manage: `python3 manage_cache.py list|delete|clear`
+- API: http://localhost:8000/docs#/Cache%20Management
+- See `guides/CACHE_MANAGEMENT.md` for complete guide
+
+**API Key**: Set `ANTHROPIC_API_KEY` in .env file
+
+---
+
+## 🗂️ Project Structure
+
+```
+LCS-hub-v1/
+├── README.md                   ← Unified entry point
+├── DOCUMENTATION_MAP.md        ← Docs navigation
+├── PROGRESS.md                 ← Session changelog
+├── .aicontext                  ← This file
+│
+├── services/                   ← Platform services
+│   ├── icc-xml-api/            ← main FastAPI backend (formerly backend/)
+│   ├── frontend/               ← React dashboard UI (formerly frontend/)
+│   ├── pdf-alt-text/           ← PDF alt-text service
+│   ├── epub-alt-text/          ← EPUB alt-text service
+│   └── pdf-to-epub/            ← PDF to EPUB converter
+│
+├── nginx/                      ← Gateway proxy configurations
+├── docs/                       ← Tech specs
+├── guides/                     ← User guides
+└── scripts/                    ← Centralized CLI and scripts
+```
+
+---
+
+## 🛠️ Development Commands
+
+### Poetry (Dependency Management)
+```bash
+# Install Poetry
+curl -sSL https://install.python-poetry.org | python3 -
+
+# Initialize project
+poetry init
+
+# Install dependencies
+poetry install
+
+# Add new dependency
+poetry add <package>
+
+# Run Python in virtual env
+poetry run python script.py
+
+# Activate shell
+poetry shell
+```
+
+### Backend (FastAPI)
+```bash
+# Run development server
+poetry run uvicorn app.main:app --reload --port 8000
+
+# Run tests
+poetry run pytest
+
+# Check types
+poetry run mypy app/
+```
+
+### Frontend (React + Vite)
+```bash
+# Install dependencies
+npm install
+
+# Run development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+---
+
+## 📋 Validation Requirements
+
+### XSD Validation
+- **Schema**: icc-schema.xsd v1.29.04
+- **Target**: 100% pass rate
+- **Tool**: lxml.etree.XMLSchema
+
+### Schematron Validation
+- **Ruleset**: BC01.00.07 (268+ rules)
+- **Target**: 90%+ pass rate
+- **Tool**: pyschematron
+
+### Common Failures to Avoid
+1. Missing `<body>` element after `<titlegroup>`
+2. Incorrect `role` attribute casing (must be lowercase)
+3. Invalid `rid` references (old P1/P2 format)
+4. Titlegroup elements out of order (number must come before title)
+5. Nested titlegroups (invalid)
+
+---
+
+## 🐛 Troubleshooting
+
+### If Poetry Not Found
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+source ~/.bashrc  # or ~/.zshrc
+```
+
+### If Python Version < 3.11
+```bash
+# Ubuntu/Debian
+sudo apt update
+sudo apt install python3.11 python3.11-venv
+
+# macOS
+brew install python@3.11
+```
+
+### If API Calls Failing
+1. Check `.env` file exists (copy from `.env.example`)
+2. Verify `OPENAI_API_KEY` and `OPENAI_BASE_URL` are set correctly
+3. Check internet connection and proxy accessibility
+4. Verify model name is correct: `claude-sonnet-4-20250514`
+5. Test the proxy endpoint manually with curl
+
+### If Validation Failing
+1. Check XSD file path is correct (`schemas/icc-schema.xsd`)
+2. Verify Schematron file exists (`schemas/bc-schematron.sch`)
+3. Run validation in stages (XSD first, then Schematron)
+4. Log errors to file for analysis
+
+### If Frontend Shows Blank Screen
+**Most Common Issue**: TypeScript type imports treated as runtime imports
+
+**Symptom**: Browser console shows: "The requested module does not provide an export named 'AxiosInstance'"
+
+**Solution**: Use type-only imports in TypeScript:
+```typescript
+// ❌ Wrong - tries to import as runtime value
+import axios, { AxiosInstance } from 'axios';
+
+// ✅ Correct - imports as type only
+import axios, { type AxiosInstance } from 'axios';
+```
+
+**Other Fixes**:
+- Hard refresh browser: `Ctrl+Shift+R` (Windows/Linux) or `Cmd+Shift+R` (Mac)
+- Clear Vite cache: `cd frontend && rm -rf node_modules/.vite && npm run dev`
+- Check browser console (F12) for JavaScript errors
+- Verify TypeScript compiles: `cd frontend && npx tsc --noEmit`
+
+### If Backend CORS Errors
+1. Ensure `.env` has: `cors_origins=http://localhost:5173,http://localhost:5174`
+2. Restart backend after changing .env
+3. Check browser network tab for preflight OPTIONS requests
+
+---
+
+## 📝 Quick Start for New Sessions
+
+1. **Read files in this order**:
+   - `.aicontext` (this file) ← You are here
+   - `DEVELOPMENT.md` (current status)
+   - `PROGRESS.md` (latest session entry)
+
+2. **Check environment**:
+   ```bash
+   python3 --version   # Should be 3.11+
+   poetry --version    # Should be 1.8+
+   ```
+
+3. **Review current phase** in `DEVELOPMENT.md`
+
+4. **Continue from "Next Steps"** in `DEVELOPMENT.md`
+
+5. **When done, update**:
+   - `PROGRESS.md` with new session entry
+   - `DEVELOPMENT.md` with completed tasks
+   - Session memory: `/memories/session/icc-xml-conversion-project.md`
+
+---
+
+## 🎓 Key Concepts
+
+### Canonical Intermediate (CI) Tree
+Normalized JSON representation of XML v1.0 structure that decouples parsing from transformation. Uses Pydantic models for type safety.
+
+### CALS Table Model
+XML table format required by XML v2.0 (vs HTML tables in v1.0). Complex conversion required for tables with role="code".
+
+### Correlated Content
+Pattern where two numbers appear together (e.g., "802.1 (E802.1)") and must be split into `<number>` and `<correlated-number>`.
+
+### Where-Lists
+Special list type following "where:" text, containing definitions. Must be detected and converted to `<where-list>` element.
+
+### Schematron
+Rule-based validation language. BC01.00.07 contains 268+ business rules that pure XSD cannot express.
+
+---
+
+**Created**: 13 May 2026  
+**For**: AI agents continuing this project  
+**Owner**: ICC XML Conversion Team

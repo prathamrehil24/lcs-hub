@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PDF to ePUB</title>
+    <link rel="stylesheet" href="/static/css/tailwind.css">
+    <script src="/static/js/lucide.min.js"></script>
+</head>
+
+<body class="bg-gradient-to-br from-brand-primary-lighter via-white to-brand-primary-light min-h-screen w-full flex items-center justify-center p-4">
+
+    <div class="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-md border border-brand-border">
+        <div class="text-center mb-8">
+            <div class="flex items-center justify-center mb-6">
+                <img src="/static/assets/pdftoepub.svg" alt="PDF to ePUB" class="h-20 w-auto">
+            </div>
+            <p class="text-gray-600 text-sm">Sign in to access your workspace</p>
+        </div>
+
+        <form id="loginForm" class="space-y-5">
+            <div>
+                <label for="username" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">Username</label>
+                <input type="text" id="username" name="username" required
+                    class="w-full px-4 py-3 rounded-lg bg-white border border-brand-border focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition text-gray-900 placeholder-gray-400"
+                    placeholder="admin">
+            </div>
+
+            <div>
+                <label for="password" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-2">Password</label>
+                <input type="password" id="password" name="password" required
+                    class="w-full px-4 py-3 rounded-lg bg-white border border-brand-border focus:border-brand-primary focus:ring-2 focus:ring-brand-primary/20 outline-none transition text-gray-900 placeholder-gray-400"
+                    placeholder="••••••••">
+            </div>
+
+            <div id="errorMsg"
+                class="hidden flex items-center gap-2 text-red-700 text-sm bg-red-50 p-3 rounded-lg border border-red-200">
+                <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                <span>Invalid username or password</span>
+            </div>
+
+            <button type="submit"
+                class="w-full bg-brand-primary hover:bg-brand-primary-dark text-white font-semibold py-3.5 px-4 rounded-lg transition-all duration-200 flex justify-center items-center gap-2 shadow-lg hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]">
+                <span>Sign In</span>
+                <i data-lucide="log-in" class="w-4 h-4"></i>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const errorMsg = document.getElementById('errorMsg');
+            const submitBtn = e.target.querySelector('button');
+            const btnContent = submitBtn.innerHTML;
+
+            errorMsg.classList.add('hidden');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="animate-spin mr-2">⟳</span> Signing in...';
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    body: formData,
+                    credentials: 'include'
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    window.location.href = '/';
+                } else {
+                    errorMsg.querySelector('span').textContent = data.message || 'Invalid credentials';
+                    errorMsg.classList.remove('hidden');
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = btnContent;
+                    lucide.createIcons();
+                }
+            } catch (err) {
+                console.error(err);
+                errorMsg.querySelector('span').textContent = 'Connection error. Please try again.';
+                errorMsg.classList.remove('hidden');
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = btnContent;
+                lucide.createIcons();
+            }
+        });
+    </script>
+</body>
+
+</html>
